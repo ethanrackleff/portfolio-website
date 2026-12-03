@@ -5,17 +5,32 @@
                 --prompt: #000;
                 --cursor: #000;
                 --shadow: #000;
+                --pointer: url("cursors/eink.png") 3 23, default;
+            }
+            :root[data-theme="matrix"] {
+                --pointer: url("cursors/matrix.png") 8 10, default;
+            }
+            :root[data-theme="softWhite"] {
+                --pointer: url("cursors/soft-white.png") 3 2, default;
             }
             /* Page */
             * {
                 font-size: 15px;
                 font-family: monospace, sans-serif;
                 font-weight: normal;
-                /*Have to fix scrolling before I get rid of cursor: cursor: none;*/
             }
             html, body {
                 height: 100%;
                 margin: 0px;
+            }
+            html {
+                cursor: var(--pointer);
+            }
+            html.is-typing:has(.cmd:focus) {
+                cursor: none;
+            }
+            input, a {
+                cursor: inherit;
             }
             body {
                 background: var(--bg) fixed;
@@ -66,16 +81,63 @@
             }
             .line input {
                 flex: 1;
+                min-width: 0;
                 border: none;
                 outline: none;
                 background: inherit;
                 color: inherit;
+                caret-color: var(--cursor);
+                caret-shape: block;
                 margin: 0px;
                 padding: 0px;
             }
-            input:disabled {
+            .line > .command-entry {
+                position: relative;
+                display: flex;
+                flex: 1;
+                min-width: 0;
+                padding: 0;
+                overflow: hidden;
+            }
+            .command-entry input {
+                caret-color: transparent;
+                padding-right: 1ch;
+            }
+            .command-caret {
+                display: none;
+                position: absolute;
+                inset-block: 0;
+                width: max-content;
+                white-space: pre;
+                color: transparent;
+                pointer-events: none;
+            }
+            .command-entry:focus-within .command-caret:not([hidden]) {
+                display: block;
+            }
+            .command-caret::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 100%;
+                transform: translateY(-50%);
+                width: 1ch;
+                height: 1em;
+                background: var(--cursor);
+                animation: blink-caret 1s step-end infinite;
+            }
+            @keyframes blink-caret {
+                50% { opacity: 0; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .command-caret::after {
+                    animation: none;
+                }
+            }
+            .cmd:disabled {
                 color: inherit;
                 font-size: inherit;
+                pointer-events: none;
             }
             strong {
                 font-weight: bold;

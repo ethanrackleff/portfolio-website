@@ -3,8 +3,10 @@
             const themes = new Map();
             themes.set("matrix", ["#000", "#b7ffb7", "#7ccc7c","22ff88", "#00ff99", "#b7ffb7"]);
             themes.set("eink", ["#fff", "#000", "#ccc", "#000", "#000", "#000"]);
-            themes.set("softWhite", ["#f9f6f1", "#211e1c", "211e1c", "#f9f6f1", "#f9f6f1", "#f9f6f1"]);
+            themes.set("softWhite", ["#f9f6f1", "#211e1c", "211e1c", "#f9f6f1", "#211e1c", "#f9f6f1"]);
+            const screen = document.getElementById("screen");
             const term = document.getElementById("term");
+            const supportsBlockCaret = CSS.supports("caret-shape", "block");
 
             const bootMessage = ["Welcome to my portfolio", 
                 "My name is Ethan Rackleff", 
@@ -48,11 +50,6 @@
                 if (prev) {
                     prev.blur();
                     prev.disabled = true;
-                    prev.removeEventListener("keydown", (event) => {
-                    if (event.key === "Enter") {
-                        runCommand(input.value);
-                        }
-                    }); 
                 }
                 id++; 
                 const cmdPrompt = document.createElement("div");
@@ -62,8 +59,7 @@
                 cmd.className = "cmd";
                 const line = document.createElement("div");
                 line.className = "line";
-                line.appendChild(cmdPrompt);
-                line.appendChild(cmd); 
+                line.append(cmdPrompt, supportsBlockCaret ? cmd : wrapInputWithBlockCaret(cmd));
                 line.id = `${id}`;
                 term.appendChild(line);
                 cmd.focus();
@@ -72,7 +68,27 @@
                         runCommand(cmd);
                     }
                 });
+            }
 
+            function wrapInputWithBlockCaret(cmd) {
+                const entry = document.createElement("div");
+                entry.className = "command-entry";
+                const caret = document.createElement("span");
+                caret.className = "command-caret";
+                caret.setAttribute("aria-hidden", "true");
+                entry.append(cmd, caret);
+
+                function updateCaret() {
+                    caret.hidden = cmd.selectionStart !== cmd.selectionEnd;
+                    caret.textContent = cmd.value.slice(0, cmd.selectionStart);
+                    caret.style.left = `${-cmd.scrollLeft}px`;
+                }
+
+                for (const event of ["focus", "input", "selectionchange", "scroll"]) {
+                    cmd.addEventListener(event, updateCaret);
+                }
+
+                return entry;
             }
 
             function setTheme(cmd) {
@@ -92,12 +108,13 @@
                     else {
                         let theme = cmd.slice(4);
                         if (themes.has(theme)) {
-                        document.documentElement.style.setProperty("--bg", themes.get(theme)[0]);
-                        document.documentElement.style.setProperty("--text", themes.get(theme)[1]);
-                        document.documentElement.style.setProperty("--accent", themes.get(theme)[2]);
-                        document.documentElement.style.setProperty("--prompt", themes.get(theme)[3]);
-                        document.documentElement.style.setProperty("--cursor", themes.get(theme)[4]);
-                        document.documentElement.style.setProperty("--shadow", themes.get(theme)[5]);
+                            document.documentElement.style.setProperty("--bg", themes.get(theme)[0]);
+                            document.documentElement.style.setProperty("--text", themes.get(theme)[1]);
+                            document.documentElement.style.setProperty("--accent", themes.get(theme)[2]);
+                            document.documentElement.style.setProperty("--prompt", themes.get(theme)[3]);
+                            document.documentElement.style.setProperty("--cursor", themes.get(theme)[4]);
+                            document.documentElement.style.setProperty("--shadow", themes.get(theme)[5]);
+                            document.documentElement.dataset.theme = theme;
                         }
                         else {
                             print([`theme set: ${theme} not a valid theme (type theme list to see available themese`]);                  
@@ -335,5 +352,30 @@
                 newInput(cmd);
             }
 
-            
+            screen.addEventListener("mousedown", (event) => {
+                const prompt = document.activeElement;
+                if (event.button === 0 && prompt?.matches("#term .cmd") && event.target !== prompt) {
+                    event.preventDefault();
+                }
+            });
+
+            screen.addEventListener("click", (event) => {
+                if (event.target.closest("a, input") || window.getSelection()?.isCollapsed === false) {
+                    return;
+                }
+
+                term.querySelector(".cmd:enabled")?.focus();
+            });
+
+            term.addEventListener("input", () => {
+                document.documentElement.classList.add("is-typing");
+            });
+
+            function showPointer() {
+                document.documentElement.classList.remove("is-typing");
+            }
+
+            document.addEventListener("pointerdown", showPointer);
+            document.addEventListener("pointermove", showPointer);
+
             boot(bootMessage);
