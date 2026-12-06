@@ -1,11 +1,10 @@
-            //To-do: implement gui, experience
             const COMMANDS = ["help", "about", "experience", "projects", "skills", "clear", "theme", "activities", "interests"];
             const themes = new Map();
             themes.set("matrix", ["#000", "#b7ffb7", "#7ccc7c","22ff88", "#00ff99", "#b7ffb7"]);
             themes.set("eink", ["#fff", "#000", "#ccc", "#000", "#000", "#000"]);
             themes.set("softWhite", ["#f9f6f1", "#211e1c", "211e1c", "#f9f6f1", "#211e1c", "#f9f6f1"]);
             const screen = document.getElementById("screen");
-            const term = document.getElementById("term");
+            const term = document.getElementById("terminal-template").content.firstElementChild.cloneNode(true);
             const supportsBlockCaret = CSS.supports("caret-shape", "block");
 
             const bootMessage = ["Welcome to my portfolio", 
@@ -16,9 +15,7 @@
 
             //Prints to terminal. 
             //Takes a string of arrays
-            //if end=true, string is printed at the bottom of the terminal
-            //if end=false, string is printed at the top
-            function print(arr, end=true) {
+            function print(arr, asText = false) {
                 for (const l of arr) {
                     id++; 
                     const cmdPrompt = document.createElement("div");
@@ -26,18 +23,14 @@
                     cmdPrompt.innerHTML = "$";
                     const text = document.createElement("div");
                     text.className = "text";
-                    text.innerHTML = l;
+                    if (asText) text.textContent = l;
+                    else text.innerHTML = l;
                     const line = document.createElement("div");
                     line.className = "line";
                     line.appendChild(cmdPrompt);
                     line.appendChild(text); 
                     line.id = `${id}`;
-                    if (end) {
-                        term.appendChild(line);
-                    }
-                    else {
-                        term.insertBefore(line, firstCmd);
-                    }
+                    term.appendChild(line);
                 }
             }
             //Prints Introduction Message
@@ -117,7 +110,7 @@
                             document.documentElement.dataset.theme = theme;
                         }
                         else {
-                            print([`theme set: ${theme} not a valid theme (type theme list to see available themese`]);                  
+                            print([`theme set: ${theme} not a valid theme (type theme list to see available themes)`], true);
                         }
                     }
                 }
@@ -134,12 +127,12 @@
                     print(["usage: theme <operation> [...] <br> operations: <ul><li>theme help</li> <li>theme set [options]</li> <li>theme list</li> </ul>"]); 
                 }
                 else {
-                    print([`theme: ${cmd} not valid (type theme help for help)`]);
+                    print([`theme: ${cmd} not valid (type theme help for help)`], true);
                 }
             }
 
             function help() {
-                let output = `My portfolio is meant to emulate a terminal, a way in which many people interact with their computer. Instead of clicking icons to make stuff happen, you type text to make stuff happen. Here are some of the commands you can try typing:`;
+                let output = "Type a command to explore my résumé:";
                 output = output + `<ul>`;
                     for (const c of COMMANDS){
                         output = output + `<li>${c}</li>`
@@ -273,44 +266,11 @@
                 }
 
             function clear() {
-                for (let i = 1; i <= id; i++) {
-                    let elem = document.getElementById(`${i}`);
-                    elem.remove();
-                }
+                term.replaceChildren();
                 id = 0;
-            }
-            
-            
-            function gui() {
-                const screen = document.getElementById("screen");
-                screen.remove();
-                const desktop = document.createElement("div");
-                const folders = ["projects", "experience"];
-                desktop.className = "desktop";
-                desktop.id = "desktop";
-                document.body.appendChild(desktop);
-                for (const f of folders){
-                    const folder = document.createElement("button");
-                    folder.id = f;
-                    folder.className = "folder";
-                    const svg = document.createElement("svg");
-                    const img = document.createElement("img");
-                    img.href = "folder-alt-svgrepo-com.svg";
-                    svg.appendChild(img);
-                    const name = document.createElement("h3");
-                    name.innerHTML = `${f}`; 
-                    name.className = "folderTitle";
-                    
-                    desktop.appendChild(folder);
-                    folder.appendChild(img);
-                    folder.appendChild(name);
-
-
-                }
             }
 
             function runCommand(cmd) {
-                errorMsg = [`${cmd.value}: command not found`];
                 //Allow white space at end and begin'ning of command
                 let cmdText = cmd.value.trim();
 
@@ -342,11 +302,8 @@
                 else if (cmdText == "interests") {
                     interests();
                 }
-                /*else if (cmdText == "gui") {
-                    gui();
-                }*/
                 else {
-                    print(errorMsg);
+                    print([`${cmd.value}: command not found`], true);
                 }
                 
                 newInput(cmd);
@@ -354,13 +311,14 @@
 
             screen.addEventListener("mousedown", (event) => {
                 const prompt = document.activeElement;
-                if (event.button === 0 && prompt?.matches("#term .cmd") && event.target !== prompt) {
+                if (event.button === 0 && term.contains(prompt) && prompt.matches(".cmd")
+                    && !event.target.closest("button, input")) {
                     event.preventDefault();
                 }
             });
 
             screen.addEventListener("click", (event) => {
-                if (event.target.closest("a, input") || window.getSelection()?.isCollapsed === false) {
+                if (!term.isConnected || event.target.closest("a, button, input") || window.getSelection()?.isCollapsed === false) {
                     return;
                 }
 
@@ -378,4 +336,8 @@
             document.addEventListener("pointerdown", showPointer);
             document.addEventListener("pointermove", showPointer);
 
-            boot(bootMessage);
+            function focusTerminal() {
+                const prompt = term.querySelector(".cmd:enabled");
+                if (prompt) prompt.focus({ preventScroll: true });
+                else boot(bootMessage);
+            }
