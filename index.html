@@ -1,17 +1,29 @@
 <!doctype html>
-<html lang="US">
+<html lang="en">
     <head>
         <meta charset="utf-8" />
 
         <title>Ethan Rackleff Portfolio</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link href="style.css" rel="stylesheet" />
     </head>
     <body>
-        <div class="screen" id="screen">
-            <h1>~/desktop/ethan-rackleff-portfolio</h1>
-            <div class="term" id="term"></div>
-        </div>
+        <main class="desktop" aria-label="Portfolio desktop">
+            <nav class="desktop-icons" id="desktop-icons" aria-label="Desktop items"></nav>
+            <div class="window-area">
+                <section class="screen" id="screen" aria-labelledby="window-title" hidden>
+                    <header class="title-bar">
+                        <button class="window-button" type="button" id="window-action" aria-label="Close window"></button>
+                        <h1 id="window-title"></h1>
+                    </header>
+                    <div class="window-content" id="window-content"></div>
+                </section>
+            </div>
+        </main>
+        <template id="terminal-template"><div class="term" id="term"></div></template>
+        <script src="content/desktop-data.js"></script>
         <script src="script.js"></script>
-        </body>
+        <script src="markdown.js"></script>
+        <script src="desktop.js"></script>
+    </body>
 </html>
