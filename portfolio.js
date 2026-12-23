@@ -48,19 +48,9 @@ const portfolio = (() => {
         return true;
     }
 
-    const dialog = document.createElement("dialog");
-    dialog.className = "terminal";
-    dialog.setAttribute("aria-label", "Portfolio terminal");
-    dialog.innerHTML = `
-        <div class="terminal-bar">~/ethan-rackleff <button type="button" aria-label="Close terminal">×</button></div>
-        <div class="terminal-body">
-            <div role="log">Welcome to my portfolio<br>My name is Ethan Rackleff<br>Type help to explore my résumé.</div>
-            <form><label>$ <input aria-label="Command" autofocus autocomplete="off" autocapitalize="off" spellcheck="false"></label></form>
-        </div>`;
-    document.body.append(dialog);
-    const log = dialog.querySelector('[role="log"]');
-    const input = dialog.querySelector("input");
-    const themes = ["eink", "matrix", "softWhite"];
+    const terminal = document.querySelector(".terminal");
+    const log = terminal.querySelector('[role="log"]');
+    const input = terminal.querySelector("input");
     let historyIndex = 0;
     const commands = [];
 
@@ -78,13 +68,12 @@ const portfolio = (() => {
         } else if (command === "blog") {
             if (!posts.length) echo("No posts yet.");
             for (const post of posts) echo(post.key + " — " + post.title);
-        } else if (command === "theme list") echo(themes.join("  "));
+        } else if (command === "theme list") echo(settings.themes.join("  "));
         else if (command === "theme" || command === "theme help") echo("theme list  ·  theme set <name>");
         else if (command.startsWith("theme set ")) {
-            const theme = command.slice(10);
-            if (themes.includes(theme)) dialog.dataset.theme = theme;
+            if (settings.setTheme(command.slice(10).trim())) echo("Theme set to " + document.documentElement.dataset.theme + ".");
             else echo("Unknown theme. Type theme list.");
-        } else if (command === "exit") dialog.close();
+        } else if (command === "exit") document.querySelector("#close").click();
         else {
             const result = document.createElement("div");
             if (render(result, command)) log.append(result);
@@ -92,7 +81,7 @@ const portfolio = (() => {
         }
     }
 
-    dialog.querySelector("form").addEventListener("submit", event => {
+    terminal.querySelector("form").addEventListener("submit", event => {
         event.preventDefault();
         const command = input.value.trim();
         if (!command) return;
@@ -108,23 +97,8 @@ const portfolio = (() => {
         historyIndex = Math.min(commands.length, Math.max(0, historyIndex + step));
         input.value = commands[historyIndex] || "";
     });
-    dialog.querySelector("button").addEventListener("click", () => dialog.close());
-    dialog.addEventListener("click", event => {
-        if (event.target === dialog) dialog.close();
-        else if (!event.target.closest("a,button") && getSelection().isCollapsed) input.focus();
-    });
-    function openTerminal() {
-        dialog.showModal();
-        input.focus();
-    }
-    document.addEventListener("click", event => {
-        if (event.target.closest("[data-terminal]")) openTerminal();
-    });
-    document.addEventListener("keydown", event => {
-        if (event.key !== "`" || event.ctrlKey || event.altKey || event.metaKey || dialog.open ||
-            event.target.closest("input,textarea,select,[contenteditable]")) return;
-        event.preventDefault();
-        openTerminal();
+    terminal.addEventListener("click", event => {
+        if (!event.target.closest("a,button") && getSelection().isCollapsed) input.focus();
     });
 
     return { posts, notes, photos, sections, render };

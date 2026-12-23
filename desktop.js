@@ -2,7 +2,9 @@
     const select = selector => document.querySelector(selector);
     const desk = select(".workspace");
     const viewer = select(".viewer");
-    const pane = select(".pane");
+    const pane = select("#documents");
+    const terminal = select(".terminal");
+    const prompt = terminal.querySelector("input");
     const title = select("#window-title");
     const bar = select("#bar");
     const zoom = select("#zoom");
@@ -16,6 +18,9 @@
     });
     let newestFirst = true;
     let lastPage = "blog";
+    let beforeTerminal = "blog";
+    let current = "blog";
+    let documentKey;
 
     function tick() {
         select("#time").textContent = clock.format(new Date());
@@ -37,7 +42,7 @@
         }
     }
 
-    populate("#files", [folders, portfolio.posts, notes]);
+    populate("#files", [[...folders, { key: "terminal", title: "Terminal" }], portfolio.posts, notes]);
     populate("#places", [portfolio.sections]);
 
     function closeMenus(except) {
@@ -52,7 +57,16 @@
     });
     document.addEventListener("focusin", event => closeMenus(event.target.closest(".menus details")));
     document.addEventListener("keydown", event => {
-        if (event.key !== "Escape" || select("dialog[open]")) return;
+        if (select("dialog[open]")) return;
+        if (event.key === "`" && !event.ctrlKey && !event.altKey && !event.metaKey &&
+            !event.target.closest("input,textarea,select,[contenteditable]")) {
+            event.preventDefault();
+            closeMenus();
+            if (current === "terminal") prompt.focus();
+            else location.hash = "terminal";
+            return;
+        }
+        if (event.key !== "Escape") return;
         const open = menus.find(menu => menu.open);
         if (open) {
             open.querySelector("summary").focus();
@@ -120,6 +134,8 @@
 
     function render(focus) {
         const key = location.hash.slice(1) || "blog";
+        if (key === "terminal" && current !== key) beforeTerminal = current;
+        current = key;
         viewer.hidden = key === "desktop";
         select("#toggle-size").disabled = viewer.hidden;
         select("#toggle-desk").textContent = viewer.hidden ? "Reopen window" : "Show desktop";
@@ -132,23 +148,33 @@
         }
         const page = pages.find(item => item.key === key);
         const parent = notes.includes(page) || key === "notes" ? "notes" : "blog";
-        const current = page?.key || parent;
-        lastPage = current;
-        const openApp = portfolio.sections.includes(page) ? key : parent;
+        const isTerminal = key === "terminal";
+        const openApp = isTerminal || portfolio.sections.includes(page) ? key : parent;
+        lastPage = isTerminal ? key : page?.key || parent;
+        pane.hidden = isTerminal;
+        terminal.hidden = !isTerminal;
         for (const item of document.querySelectorAll(".desk a")) {
             if (item.hash === "#" + openApp) item.setAttribute("aria-current", "page");
             else item.removeAttribute("aria-current");
         }
-        title.textContent = page?.title || folders.find(item => item.key === parent).title;
+        title.textContent = isTerminal ? "Terminal" : page?.title || folders.find(item => item.key === parent).title;
         document.title = "Ethan Rackleff — " + title.textContent;
-        if (page) {
-            portfolio.render(pane, current);
-            const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
-            back.className = "back";
-            pane.prepend(back);
-        } else directory(parent === "blog");
-        pane.scrollTop = 0;
-        if (focus) pane.focus({ preventScroll: true });
+        if (isTerminal) {
+            prompt.focus({ preventScroll: true });
+            terminal.scrollTop = terminal.scrollHeight;
+        } else {
+            if (documentKey !== lastPage) {
+                documentKey = lastPage;
+                if (page) {
+                    portfolio.render(pane, page.key);
+                    const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
+                    back.className = "back";
+                    pane.prepend(back);
+                } else directory(parent === "blog");
+                pane.scrollTop = 0;
+            }
+            if (focus) pane.focus({ preventScroll: true });
+        }
         contain();
     }
 
@@ -160,12 +186,13 @@
         contain();
     }
 
-    select("#close").onclick = () => { location.hash = "desktop"; };
-    select("#toggle-desk").onclick = () => { location.hash = viewer.hidden ? lastPage : "desktop"; };
-    select("#toggle-art").onclick = event => {
-        const hidden = desk.classList.toggle("plain");
-        event.currentTarget.textContent = hidden ? "Show wallpaper" : "Hide wallpaper";
+    select("#close").onclick = () => {
+        location.hash = current === "terminal" ? beforeTerminal : "desktop";
     };
+    select(".desk [href='#terminal']").addEventListener("click", () => {
+        if (current === "terminal") prompt.focus();
+    });
+    select("#toggle-desk").onclick = () => { location.hash = viewer.hidden ? lastPage : "desktop"; };
     select("#toggle-size").onclick = zoom.onclick = setSize;
     bar.ondblclick = event => {
         if (!event.target.closest("button")) setSize();

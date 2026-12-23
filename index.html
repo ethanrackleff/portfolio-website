@@ -7,9 +7,14 @@
     <title>Ethan Rackleff — Blog</title>
     <link rel="stylesheet" href="base.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="wallpaper.css">
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+        <filter id="alpine-tint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feFlood style="flood-color:var(--ink)"/>
+            <feComposite in2="SourceAlpha" operator="in"/>
+        </filter>
         <symbol id="sprout" viewBox="0 0 32 32">
             <path d="M14 13V8h-4V7H7V5H5V1h6v1h2v2h2v3h1V5h2V3h2V2h7v3h-2v2h-3v1h-4v1h-2v4Z"/>
             <path d="M4 10h24v1h1v17h-2v2H5v-2H3V11h1Z"/>
@@ -57,17 +62,29 @@
         <symbol id="art-reading-a-route" viewBox="0 0 32 32">
             <path d="M1 25h2v-3h2v-3h2v-3h2v-3h2v-3h2V7h2V4h2v3h2v3h2v3h2v3h2v-2h2v3h1v3h2v3h1v4H1Zm4 0h17v-4h-2v-3h-2v-3l-2 2-2-1-3 2v-3L5 24Zm8-12v1l3-1 3 1-3-6Zm11 12h5l-3-6-2 1Z" fill-rule="evenodd"/>
         </symbol>
-        <symbol id="clock" viewBox="0 0 16 16">
-            <path d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2Z"/>
-            <path class="light" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2Z"/>
-            <path d="M7 3h2v5h3v2H7Z"/>
+        <symbol id="terminal-monitor" viewBox="0 0 32 32">
+            <path d="M3 3h26v1h2v21h-2v1H19v2h5v2H8v-2h5v-2H3v-1H1V4h2Z"/>
+            <path class="light" d="M3 5h26v19H3Z"/>
+            <path d="M5 7h22v13H5ZM21 21h4v2h-4Z"/>
+            <path class="light" d="M9 9h2v2h2v2h2v2h-2v2h-2v1H9v-2h2v-1h1v-2h-1v-2H9Zm7 7h7v2h-7Z"/>
+        </symbol>
+        <pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse">
+            <path fill="white" d="M0 0h1v1H0zm1 1h1v1H1z"/>
+        </pattern>
+        <mask id="dither"><path fill="url(#dots)" d="M0 0h90v48H0Z"/></mask>
+        <symbol id="theme-sample" viewBox="0 0 90 48">
+            <circle cx="68" cy="12" r="7" fill="none" stroke="currentColor"/>
+            <path mask="url(#dither)" d="M0 18 22 8l16 11 10-8 18 16 17-12 7 6v14H0Z"/>
+            <path d="M0 23 35 13l21 13 4-2 8 5 16-9 6 2v11H0Zm0 12h60v1H0Zm65 1h17v1H65Zm-16 3h24v1H49Zm16 4h11v1H65Z"/>
+            <path d="M90 7 84 25h3l-5 9h4l-6 9-9 5h19ZM78 23l-4 10h2l-4 6h4v7h3v-7h4l-4-6h2Z"/>
+            <path d="M10 9h43v31H10Z"/>
+            <path class="light" d="M11 10h39v26H11Z"/>
+            <path d="M10 15h41v1H10Zm3-4h3v3h-3Zm5 0h30v1H18Zm0 2h30v1H18Zm-3 7h6v6h-6Zm9 1h19v1H24Zm0 3h15v1H24Zm-9 5h30v1H15Zm0 3h22v1H15Z"/>
         </symbol>
     </svg>
 
     <header class="menu-bar">
-        <a href="#about" class="brand" aria-label="About Ethan Rackleff">
-            <svg aria-hidden="true"><use href="#sprout"/></svg>Ethan Rackleff
-        </a>
+        <button class="brand" type="button" aria-haspopup="dialog" aria-controls="settings" title="Open settings">Ethan Rackleff</button>
         <nav class="menus" aria-label="Desktop menus">
             <details>
                 <summary>File</summary>
@@ -80,6 +97,7 @@
                     <button id="toggle-desk">Show desktop</button>
                     <hr>
                     <button id="toggle-art">Hide wallpaper</button>
+                    <button data-settings>Settings…</button>
                 </div>
             </details>
             <details>
@@ -87,32 +105,71 @@
                 <div class="menu" id="places"></div>
             </details>
         </nav>
-        <div class="clock">
-            <svg aria-hidden="true"><use href="#clock"/></svg>
-            <time id="time"></time>
-        </div>
+        <time class="clock" id="time"></time>
     </header>
     <div class="workspace">
+        <div class="wallpaper" aria-hidden="true">
+            <img src="alpine.png" alt="">
+            <canvas width="880" height="550"></canvas>
+        </div>
         <nav class="desk" aria-label="Desktop">
             <a href="#blog"><svg aria-hidden="true"><use href="#folder"/></svg><span>Blog</span></a>
             <a href="#experience"><svg aria-hidden="true"><use href="#case"/></svg><span>Experience</span></a>
             <a href="#projects"><svg aria-hidden="true"><use href="#floppy"/></svg><span>Projects</span></a>
             <a href="#notes"><svg aria-hidden="true"><use href="#notebook"/></svg><span>Notes</span></a>
-            <button data-terminal aria-label="Open terminal"><span class="icon-terminal" aria-hidden="true"></span><span>Terminal</span></button>
+            <a href="#terminal" aria-label="Open terminal"><span class="icon-terminal" aria-hidden="true"></span><span>Terminal</span></a>
         </nav>
         <main class="viewer" aria-labelledby="window-title">
-            <div id="bar">
+            <div class="title-bar" id="bar">
                 <button type="button" id="close" aria-label="Close window" title="Close window"></button>
-                <h1 id="window-title">Blog</h1>
+                <h1 class="window-title" id="window-title">Blog</h1>
                 <button type="button" id="zoom" aria-label="Zoom window" title="Zoom window"></button>
             </div>
-            <div class="pane" tabindex="-1"></div>
+            <div class="pane" id="documents" tabindex="-1"></div>
+            <section class="pane terminal" aria-label="Portfolio terminal" hidden>
+                <div class="intro">
+                    <svg aria-hidden="true"><use href="#terminal-monitor"/></svg>
+                    <div>
+                        <h2>Ethan Rackleff</h2>
+                        <p>Welcome to my portfolio.</p>
+                    </div>
+                </div>
+                <div class="listing">
+                    <span>~/portfolio</span>
+                    <button data-settings id="current-theme" title="Open settings"></button>
+                </div>
+                <div class="session">
+                    <div role="log">Type <b>help</b> to explore my résumé.</div>
+                    <form>
+                        <label>$ <input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+                    </form>
+                </div>
+            </section>
         </main>
     </div>
+    <dialog id="settings" aria-labelledby="settings-title">
+        <div class="title-bar">
+            <button type="button" aria-label="Close settings" title="Close settings"></button>
+            <h2 class="window-title" id="settings-title">Settings</h2>
+        </div>
+        <form method="dialog">
+            <fieldset>
+                <legend>Desktop theme</legend>
+                <div class="themes"></div>
+            </fieldset>
+            <div class="preferences">
+                <label><input type="checkbox" id="show-art" checked> Show wallpaper</label>
+                <label><input type="checkbox" id="motion" checked> Animate wallpaper</label>
+                <button class="done" type="submit">Done</button>
+            </div>
+        </form>
+    </dialog>
     <script src="content/desktop-data.js"></script>
     <script src="markdown.js"></script>
     <script src="script.js"></script>
+    <script src="settings.js"></script>
     <script src="portfolio.js"></script>
     <script src="desktop.js"></script>
+    <script src="wallpaper.js"></script>
 </body>
 </html>

@@ -1,0 +1,32 @@
+.workspace { isolation: isolate; }
+.wallpaper {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    container-type: size;
+    background: var(--paper);
+    --horizon-x: 68%;
+    --horizon-y: 44%;
+}
+.workspace.plain .wallpaper { display: none; }
+.wallpaper img, .wallpaper canvas {
+    position: absolute;
+    left: var(--horizon-x);
+    top: var(--horizon-y);
+    translate: calc(-1 * var(--horizon-x)) calc(-1 * var(--horizon-y));
+    width: max(100cqw, 160cqh);
+    height: max(100cqh, 62.5cqw);
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+.wallpaper img { filter: url(#alpine-tint); }
+@media (max-aspect-ratio: 13/10) {
+    .wallpaper { --horizon-x: 67%; --horizon-y: 50%; }
+}
+@media (min-aspect-ratio: 2/1) {
+    .wallpaper img, .wallpaper canvas { width: 100%; height: 118%; }
+}
+@media (max-width: 760px) {
+    .wallpaper { --horizon-x: 84%; --horizon-y: 50%; }
+}
