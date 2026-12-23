@@ -53,22 +53,25 @@ try {
         throw new Error("The catalog requires posts and photos arrays.");
     }
 
-    const [gear, posts, photos] = await Promise.all([
+    const [gear, notes, posts, photos] = await Promise.all([
         readDocument(catalog.gear),
+        Promise.all((catalog.notes ?? []).map(readDocument)),
         Promise.all(catalog.posts.map(async post => ({
             ...await readDocument(post?.file),
             date: publicationDate(post?.date),
         }))),
         Promise.all(catalog.photos.map(readPhoto)),
     ]);
-    for (const items of [posts, photos]) {
-        if (items.length !== new Set(items.map(item => item.label)).size) {
-            throw new Error("Posts and photos must have unique filenames within their lists.");
-        }
+    const keys = new Set(["blog", "about", "experience", "projects", "skills", "activities", "interests", "home", "notes", "photos", "index", "desktop", "help", "theme", "clear", "exit"]);
+    for (const item of [gear, ...notes, ...posts, ...photos]) {
+        const slug = item.label.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        item.key = slug || encodeURIComponent(item.label);
+        if (keys.has(item.key)) throw new Error(`Duplicate or reserved page key: ${item.key}`);
+        keys.add(item.key);
     }
     posts.sort((a, b) => b.date.localeCompare(a.date) || a.label.localeCompare(b.label, "en"));
 
-    const data = JSON.stringify({ gear, posts, photos }, null, 4);
+    const data = JSON.stringify({ gear, notes, posts, photos }, null, 4);
     await writeFile(resolve(contentDir, "desktop-data.js"), `const desktopData = ${data};\n`);
 } catch (error) {
     console.error(`Could not sync desktop content. ${error.message}`);

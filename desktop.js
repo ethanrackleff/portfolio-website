@@ -1,249 +1,197 @@
 (() => {
-    const icons = document.getElementById("desktop-icons");
-    const title = document.getElementById("window-title");
-    const content = document.getElementById("window-content");
-    const windowAction = document.getElementById("window-action");
-    const items = [
-        { type: "terminal", label: "Terminal" },
-        { type: "folder", label: "Blog" },
-        { type: "markdown", label: "Gear.md", ...desktopData.gear },
-        ...desktopData.photos.map(photo => ({ type: "image", ...photo })),
-    ];
+    const select = selector => document.querySelector(selector);
+    const desk = select(".workspace");
+    const viewer = select(".viewer");
+    const pane = select(".pane");
+    const title = select("#window-title");
+    const bar = select("#bar");
+    const zoom = select("#zoom");
+    const menus = [...document.querySelectorAll(".menus details")];
+    const notes = [...portfolio.notes, ...portfolio.photos];
+    const pages = [...portfolio.sections, ...portfolio.posts, ...notes];
+    const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
+    const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
+    const calendar = new Intl.DateTimeFormat("en-US", {
+        timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
+    });
+    let newestFirst = true;
+    let lastPage = "blog";
 
-    let activeItem;
-    let openPost;
-    let selectedIcon;
-    let pendingOpen;
-    let touchTap;
-    let terminalScroll = 0;
-
-    function selectIcon(icon) {
-        selectedIcon?.setAttribute("aria-pressed", "false");
-        selectedIcon = icon;
-        selectedIcon?.setAttribute("aria-pressed", "true");
+    function tick() {
+        select("#time").textContent = clock.format(new Date());
+        setTimeout(tick, 60000 - Date.now() % 60000);
     }
 
-    function closeWindow() {
-        if (activeItem?.type === "terminal") {
-            terminalScroll = term.scrollTop;
-            showPointer();
-        }
-        screen.hidden = true;
-        windowAction.classList.remove("hover-cleared");
-        content.replaceChildren();
-        activeItem = undefined;
-        setOpenPost();
+    function link(key, label) {
+        const anchor = document.createElement("a");
+        anchor.href = "#" + key;
+        anchor.textContent = label;
+        return anchor;
     }
 
-    function openItem(item) {
-        selectIcon();
-        if (activeItem === item) {
-            if (item.type === "terminal") focusTerminal();
-            else content.firstElementChild.focus({ preventScroll: true });
-            return;
-        }
-
-        if (activeItem || pendingOpen !== undefined) {
-            clearTimeout(pendingOpen);
-            closeWindow();
-            pendingOpen = setTimeout(() => {
-                pendingOpen = undefined;
-                showItem(item);
-            }, 500);
-        } else {
-            showItem(item);
+    function populate(id, groups) {
+        const menu = select(id);
+        for (const group of groups.filter(group => group.length)) {
+            if (menu.childElementCount) menu.append(document.createElement("hr"));
+            for (const item of group) menu.append(link(item.key, item.title));
         }
     }
 
-    function showItem(item) {
-        activeItem = item;
-        screen.hidden = false;
+    populate("#files", [folders, portfolio.posts, notes]);
+    populate("#places", [portfolio.sections]);
 
-        switch (item.type) {
-            case "terminal":
-                title.textContent = "~/desktop/ethan-rackleff-portfolio";
-                content.replaceChildren(term);
-                term.scrollTop = terminalScroll;
-                focusTerminal();
-                break;
-            case "folder":
-                showBlog();
-                break;
-            case "markdown":
-                showDocument(item, "No gear notes yet.");
-                break;
-            case "image":
-                showImage(item);
-                break;
+    function closeMenus(except) {
+        for (const menu of menus) {
+            if (menu !== except) menu.open = false;
         }
-    }
-
-    function createView(label, className = "") {
-        const view = document.createElement("div");
-        view.className = `window-view ${className}`.trim();
-        view.tabIndex = 0;
-        title.textContent = label;
-        content.replaceChildren(view);
-        view.focus({ preventScroll: true });
-        return view;
-    }
-
-    function buttonWithLabel(label) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.textContent = label;
-        return button;
-    }
-
-    function setOpenPost(post) {
-        openPost = post;
-        windowAction.classList.toggle("is-back", Boolean(post));
-        windowAction.setAttribute("aria-label", post ? "Back to Blog" : "Close window");
-    }
-
-    const filenameMeasure = document.createElement("canvas").getContext("2d");
-
-    function fitFilenames() {
-        for (const name of content.querySelectorAll(".file-name")) {
-            const [head, tail] = name.children;
-            const prefix = head.dataset.prefix;
-            const width = name.getBoundingClientRect().width - tail.getBoundingClientRect().width;
-            filenameMeasure.font = getComputedStyle(head).font;
-            if (filenameMeasure.measureText(prefix).width <= width) {
-                head.textContent = prefix;
-                continue;
-            }
-
-            const characters = Array.from(prefix);
-            let low = 0;
-            let high = characters.length;
-            while (low < high) {
-                const middle = Math.ceil((low + high) / 2);
-                const candidate = characters.slice(0, middle).join("") + "...";
-                if (filenameMeasure.measureText(candidate).width <= width) low = middle;
-                else high = middle - 1;
-            }
-            head.textContent = characters.slice(0, low).join("") + "...";
-        }
-    }
-
-    new ResizeObserver(fitFilenames).observe(content);
-
-    function showBlog(returnTo) {
-        setOpenPost();
-        const view = createView("Blog");
-        if (desktopData.posts.length === 0) {
-            view.textContent = "No posts yet.";
-            return;
-        }
-
-        const list = document.createElement("ul");
-        list.className = "file-list";
-        let previousFileButton;
-        for (const post of desktopData.posts) {
-            const row = document.createElement("li");
-            const button = buttonWithLabel("");
-            button.title = post.label;
-            button.setAttribute("aria-label", `${post.label}, ${post.date}`);
-
-            const name = document.createElement("span");
-            name.className = "file-name";
-            const head = document.createElement("span");
-            const tail = document.createElement("span");
-            const tailStart = Math.max(0, post.label.lastIndexOf(".") - 3);
-            head.dataset.prefix = post.label.slice(0, tailStart);
-            tail.textContent = post.label.slice(tailStart);
-            name.append(head, tail);
-
-            const date = document.createElement("time");
-            date.dateTime = post.date;
-            date.textContent = post.date;
-            button.append(name, date);
-            button.addEventListener("click", () => {
-                setOpenPost(post);
-                showDocument(post);
-            });
-            row.append(button);
-            list.append(row);
-            if (returnTo === post) previousFileButton = button;
-        }
-        view.append(list);
-        fitFilenames();
-        previousFileButton?.focus();
-    }
-
-    function showDocument(item, emptyMessage = "") {
-        const view = createView(item.label);
-
-        const article = document.createElement("article");
-        article.className = "markdown";
-        if (item.markdown.trim()) article.append(renderMarkdown(item.markdown, item.source));
-        else article.textContent = emptyMessage;
-        view.append(article);
-    }
-
-    function showImage(item) {
-        const view = createView(item.label, "image-view");
-        const image = document.createElement("img");
-        image.alt = item.alt;
-        image.addEventListener("error", () => {
-            view.textContent = `Could not load ${item.label}.`;
-        });
-        image.src = item.src;
-        view.append(image);
-    }
-
-    for (const item of items) {
-        const icon = buttonWithLabel("");
-        icon.className = "desktop-icon";
-        icon.setAttribute("aria-pressed", "false");
-
-        const glyph = document.createElement("span");
-        glyph.className = `icon-glyph icon-${item.type}`;
-        glyph.setAttribute("aria-hidden", "true");
-        const label = document.createElement("span");
-        label.className = "icon-label";
-        label.textContent = item.label;
-        icon.title = item.label;
-        icon.append(glyph, label);
-
-        icon.addEventListener("click", event => {
-            if (event.pointerType === "touch") {
-                if (touchTap?.icon === icon && event.timeStamp - touchTap.time < 500) {
-                    touchTap = undefined;
-                    openItem(item);
-                } else {
-                    touchTap = { icon, time: event.timeStamp };
-                    selectIcon(icon);
-                }
-            } else {
-                touchTap = undefined;
-                if (event.detail !== 1) openItem(item);
-                else selectIcon(icon);
-            }
-        });
-
-        item.icon = icon;
-        icons.append(icon);
     }
 
     document.addEventListener("click", event => {
-        if (!event.target.closest(".desktop-icon, .screen")) {
-            touchTap = undefined;
-            selectIcon();
+        const summary = event.target.closest(".menus summary");
+        closeMenus(summary?.parentElement);
+    });
+    document.addEventListener("focusin", event => closeMenus(event.target.closest(".menus details")));
+    document.addEventListener("keydown", event => {
+        if (event.key !== "Escape" || select("dialog[open]")) return;
+        const open = menus.find(menu => menu.open);
+        if (open) {
+            open.querySelector("summary").focus();
+            closeMenus();
+        } else if (!viewer.hidden) {
+            select("#close").click();
         }
     });
 
-    windowAction.addEventListener("pointerleave", () => windowAction.classList.remove("hover-cleared"));
+    function entry(item) {
+        const row = link(item.key, "");
+        row.className = "entry";
+        const drawing = ["leaving-the-screen", "slow-display", "reading-a-route"].includes(item.key) ? "art-" + item.key : "sheet";
+        row.innerHTML = `<svg aria-hidden="true"><use href="#${drawing}"/></svg><span></span>`;
+        row.querySelector("span").textContent = item.title;
+        if (item.date) {
+            const date = document.createElement("time");
+            date.dateTime = item.date;
+            date.textContent = calendar.format(new Date(item.date));
+            row.append(date);
+        }
+        return row;
+    }
 
-    windowAction.addEventListener("click", () => {
-        if (openPost) {
-            if (windowAction.matches(":hover")) windowAction.classList.add("hover-cleared");
-            showBlog(openPost);
+    function directory(isBlog) {
+        const items = isBlog ? portfolio.posts : notes;
+        pane.innerHTML = `
+            <div class="intro">
+                <svg aria-hidden="true"><use href="#${isBlog ? "sprout" : "notebook"}"/></svg>
+                <div>
+                    <h2>${isBlog ? "Hi, I’m Ethan." : "My notebook"}</h2>
+                    <p>${isBlog ? "I write about the tools we live with." : "Things I read, ride, climb and carry."}</p>
+                </div>
+            </div>
+            <div class="listing"><span></span></div>
+            <div class="entries"></div>`;
+        const heading = pane.querySelector(".listing");
+        heading.firstElementChild.textContent = isBlog ? "Blog" : "Notes";
+        const list = pane.querySelector(".entries");
+        if (!items.length) {
+            list.textContent = "This folder is empty.";
             return;
         }
-        const opener = activeItem?.icon;
-        closeWindow();
-        opener?.focus({ preventScroll: true });
+        const sort = document.createElement("button");
+        function draw() {
+            const sorted = [...items];
+            if (isBlog && !newestFirst) sorted.reverse();
+            sort.textContent = newestFirst ? "Newest first ↓" : "Oldest first ↑";
+            list.replaceChildren(...sorted.map(entry));
+        }
+        if (isBlog && items.length > 1) {
+            sort.addEventListener("click", () => {
+                newestFirst = !newestFirst;
+                draw();
+            });
+            heading.append(sort);
+        }
+        draw();
+        if (isBlog) {
+            const footer = document.createElement("footer");
+            footer.append(link("about", "About me"), link("experience", "Experience →"));
+            pane.append(footer);
+        }
+    }
+
+    function render(focus) {
+        const key = location.hash.slice(1) || "blog";
+        viewer.hidden = key === "desktop";
+        select("#toggle-size").disabled = viewer.hidden;
+        select("#toggle-desk").textContent = viewer.hidden ? "Reopen window" : "Show desktop";
+        if (viewer.hidden) {
+            document.title = "Ethan Rackleff — Desktop";
+            const selected = select(".desk [aria-current]");
+            selected?.removeAttribute("aria-current");
+            (selected || select(".desk a")).focus({ preventScroll: true });
+            return;
+        }
+        const page = pages.find(item => item.key === key);
+        const parent = notes.includes(page) || key === "notes" ? "notes" : "blog";
+        const current = page?.key || parent;
+        lastPage = current;
+        const openApp = portfolio.sections.includes(page) ? key : parent;
+        for (const item of document.querySelectorAll(".desk a")) {
+            if (item.hash === "#" + openApp) item.setAttribute("aria-current", "page");
+            else item.removeAttribute("aria-current");
+        }
+        title.textContent = page?.title || folders.find(item => item.key === parent).title;
+        document.title = "Ethan Rackleff — " + title.textContent;
+        if (page) {
+            portfolio.render(pane, current);
+            const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
+            back.className = "back";
+            pane.prepend(back);
+        } else directory(parent === "blog");
+        pane.scrollTop = 0;
+        if (focus) pane.focus({ preventScroll: true });
+        contain();
+    }
+
+    function setSize() {
+        const expanded = viewer.classList.toggle("expanded");
+        const label = expanded ? "Restore window" : "Zoom window";
+        select("#toggle-size").textContent = zoom.title = label;
+        zoom.setAttribute("aria-label", label);
+        contain();
+    }
+
+    select("#close").onclick = () => { location.hash = "desktop"; };
+    select("#toggle-desk").onclick = () => { location.hash = viewer.hidden ? lastPage : "desktop"; };
+    select("#toggle-art").onclick = event => {
+        const hidden = desk.classList.toggle("plain");
+        event.currentTarget.textContent = hidden ? "Show wallpaper" : "Hide wallpaper";
+    };
+    select("#toggle-size").onclick = zoom.onclick = setSize;
+    bar.ondblclick = event => {
+        if (!event.target.closest("button")) setSize();
+    };
+
+    function contain(left = viewer.offsetLeft, top = viewer.offsetTop) {
+        if (viewer.hidden || viewer.classList.contains("expanded") || !viewer.style.left) return;
+        viewer.style.left = Math.max(0, Math.min(desk.clientWidth - viewer.offsetWidth - 5, left)) + "px";
+        viewer.style.top = Math.max(0, Math.min(desk.clientHeight - viewer.offsetHeight - 5, top)) + "px";
+    }
+
+    let drag;
+    bar.addEventListener("pointerdown", event => {
+        if (event.target.closest("button") || event.button !== 0 || !event.isPrimary ||
+            viewer.classList.contains("expanded") || matchMedia("(max-width: 760px)").matches) return;
+        drag = { x: event.clientX - viewer.offsetLeft, y: event.clientY - viewer.offsetTop };
+        bar.setPointerCapture(event.pointerId);
     });
+    bar.addEventListener("pointermove", event => {
+        if (!drag || !bar.hasPointerCapture(event.pointerId)) return;
+        viewer.style.left = "0px";
+        contain(event.clientX - drag.x, event.clientY - drag.y);
+    });
+    bar.addEventListener("lostpointercapture", () => { drag = undefined; });
+    window.addEventListener("resize", () => contain());
+    window.addEventListener("hashchange", () => render(true));
+    tick();
+    render(false);
 })();

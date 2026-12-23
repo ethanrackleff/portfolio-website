@@ -1,29 +1,118 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ethan Rackleff’s writing on humane technology, software projects, experience and notes from outside.">
+    <title>Ethan Rackleff — Blog</title>
+    <link rel="stylesheet" href="base.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
+        <symbol id="sprout" viewBox="0 0 32 32">
+            <path d="M14 13V8h-4V7H7V5H5V1h6v1h2v2h2v3h1V5h2V3h2V2h7v3h-2v2h-3v1h-4v1h-2v4Z"/>
+            <path d="M4 10h24v1h1v17h-2v2H5v-2H3V11h1Z"/>
+            <path class="light" d="M5 12h22v15H5Zm2 16h18v1H7Z"/>
+            <path d="M7 14h18v10H7ZM19 25h6v1h-6Z"/>
+            <path class="light" d="M12 16h2v3h-2Zm6 0h2v3h-2Zm-6 4h2v1h-2Zm6 0h2v1h-2Zm-4 1h4v1h-4Z"/>
+        </symbol>
+        <symbol id="folder" viewBox="0 0 32 32">
+            <path d="M1 6h1V5h11v1h2v1h1v1h12v1h1v6h2v5h-1v4h-1v4H2v-1H1Z"/>
+            <path class="light" d="M3 7h9v1h2v1h1v1h12v5H5v2H4v4H3ZM6 17h23v3h-1v3h-1v3H4v-3h1v-3h1Z"/>
+            <path d="M5 11h21v2H7v2H5ZM7 23h8v1H7Zm9 0h1v1h-1ZM6 25h1v1H6Zm2 0h1v1H8Zm2 0h1v1h-1ZM18 7V3h9V1h2v5h-2V4h-7v3Z"/>
+        </symbol>
+        <symbol id="case" viewBox="0 0 32 32">
+            <path d="M10 8V5h1V4h10v1h1v3h7v1h2v18h-1v1H2v-1H1V9h2V8Zm3 0h6V6h-6Z" fill-rule="evenodd"/>
+            <path class="light" d="M3 10h26v7H3ZM3 19h26v7H3Z"/>
+            <path d="M5 10h2v16H5Zm20 0h2v16h-2Zm-12 5h6v7h-6ZM8 24h1v1H8Zm2 0h1v1h-1Zm12 0h1v1h-1Zm-2 0h1v1h-1Z"/>
+            <path class="light" d="M14 16h4v5h-4Z"/><path d="M15 18h2v2h-2Z"/>
+        </symbol>
+        <symbol id="floppy" viewBox="0 0 32 32">
+            <path d="M3 2h23v2h2v2h2v24H3Z"/>
+            <path class="light" d="M8 3h15v10H8ZM6 16h21v12H6ZM4 4h2v2H4Zm22 6h2v2h-2Z"/>
+            <path d="M10 3h11v8H10ZM8 19h15v1H8Zm0 3h12v1H8Zm0 3h13v1H8Z"/>
+            <path class="light" d="M16 4h3v6h-3Z"/>
+        </symbol>
+        <symbol id="notebook" viewBox="0 0 32 32">
+            <path d="M5 2h21v2h2v26H5v-1H4V3h1Z"/>
+            <path class="light" d="M6 4h18v22H6Zm0 23h20v1H6Z"/>
+            <path d="M9 4h2v22H9ZM2 7h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2ZM13 8h9v6h-9Zm5 11h4v1h-4Zm-4 2h8v1h-8Z"/>
+            <path class="light" d="M14 9h7v4h-7Z"/>
+        </symbol>
+        <symbol id="sheet" viewBox="0 0 32 32">
+            <path d="M5 1h15v2h2v2h2v2h2v2h1v22H5Z"/>
+            <path class="light" d="M7 3h11v8h7v18H7Zm13 2h1v2h2v2h-3Z"/>
+            <path d="M10 13h12v1H10Zm0 3h11v1H10Zm0 3h12v1H10Zm0 3h7v1h-7Zm0 3h9v1h-9Z"/>
+        </symbol>
+        <symbol id="art-leaving-the-screen" viewBox="0 0 32 32">
+            <path d="M5 15h6v1h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1v-6h2v-2h2ZM4 18v2H3v3h2v2h6v-2h2v-4h-2v-2H5v1Zm17-3h6v1h2v2h2v6h-2v2h-2v1h-6v-1h-2v-2h-2v-6h2v-2h2Zm0 2v1h-2v6h2v1h6v-1h2v-6h-2v-1Z" fill-rule="evenodd"/>
+            <path d="M7 9h7v2h-2v1h8v-1h-1V8h6v2h-4v2h1v3h1v3h1v2h1v2h-2v-2h-1v-2h-1v-2h-1v1h-1v2h-1v2h-1v1H7v-3h1v-2h1v-3h1v-3H7Zm6 5 3 5 3-5Zm-1 2-2 4h4Z" fill-rule="evenodd"/>
+        </symbol>
+        <symbol id="art-slow-display" viewBox="0 0 32 32">
+            <path d="M3 4h26v1h1v19H19v2h4v2H9v-2h4v-2H2V5h1ZM4 6v16h24V6Z" fill-rule="evenodd"/>
+            <path d="M6 8h20v12H6Zm2 2v8h16v-8Z" fill-rule="evenodd"/>
+            <path d="M10 12h2v1h-2Zm2 1h2v2h-2Zm-2 2h2v1h-2Zm5 0h5v1h-5Zm9 6h2v1h-2Z"/>
+        </symbol>
+        <symbol id="art-reading-a-route" viewBox="0 0 32 32">
+            <path d="M1 25h2v-3h2v-3h2v-3h2v-3h2v-3h2V7h2V4h2v3h2v3h2v3h2v3h2v-2h2v3h1v3h2v3h1v4H1Zm4 0h17v-4h-2v-3h-2v-3l-2 2-2-1-3 2v-3L5 24Zm8-12v1l3-1 3 1-3-6Zm11 12h5l-3-6-2 1Z" fill-rule="evenodd"/>
+        </symbol>
+        <symbol id="clock" viewBox="0 0 16 16">
+            <path d="M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2Z"/>
+            <path class="light" d="M5 2h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V5h1V3h2Z"/>
+            <path d="M7 3h2v5h3v2H7Z"/>
+        </symbol>
+    </svg>
 
-        <title>Ethan Rackleff Portfolio</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link href="style.css" rel="stylesheet" />
-    </head>
-    <body>
-        <main class="desktop" aria-label="Portfolio desktop">
-            <nav class="desktop-icons" id="desktop-icons" aria-label="Desktop items"></nav>
-            <div class="window-area">
-                <section class="screen" id="screen" aria-labelledby="window-title" hidden>
-                    <header class="title-bar">
-                        <button class="window-button" type="button" id="window-action" aria-label="Close window"></button>
-                        <h1 id="window-title"></h1>
-                    </header>
-                    <div class="window-content" id="window-content"></div>
-                </section>
+    <header class="menu-bar">
+        <a href="#about" class="brand" aria-label="About Ethan Rackleff">
+            <svg aria-hidden="true"><use href="#sprout"/></svg>Ethan Rackleff
+        </a>
+        <nav class="menus" aria-label="Desktop menus">
+            <details>
+                <summary>File</summary>
+                <div class="menu" id="files"></div>
+            </details>
+            <details>
+                <summary>View</summary>
+                <div class="menu">
+                    <button id="toggle-size">Zoom window</button>
+                    <button id="toggle-desk">Show desktop</button>
+                    <hr>
+                    <button id="toggle-art">Hide wallpaper</button>
+                </div>
+            </details>
+            <details>
+                <summary>Go</summary>
+                <div class="menu" id="places"></div>
+            </details>
+        </nav>
+        <div class="clock">
+            <svg aria-hidden="true"><use href="#clock"/></svg>
+            <time id="time"></time>
+        </div>
+    </header>
+    <div class="workspace">
+        <nav class="desk" aria-label="Desktop">
+            <a href="#blog"><svg aria-hidden="true"><use href="#folder"/></svg><span>Blog</span></a>
+            <a href="#experience"><svg aria-hidden="true"><use href="#case"/></svg><span>Experience</span></a>
+            <a href="#projects"><svg aria-hidden="true"><use href="#floppy"/></svg><span>Projects</span></a>
+            <a href="#notes"><svg aria-hidden="true"><use href="#notebook"/></svg><span>Notes</span></a>
+            <button data-terminal aria-label="Open terminal"><span class="icon-terminal" aria-hidden="true"></span><span>Terminal</span></button>
+        </nav>
+        <main class="viewer" aria-labelledby="window-title">
+            <div id="bar">
+                <button type="button" id="close" aria-label="Close window" title="Close window"></button>
+                <h1 id="window-title">Blog</h1>
+                <button type="button" id="zoom" aria-label="Zoom window" title="Zoom window"></button>
             </div>
+            <div class="pane" tabindex="-1"></div>
         </main>
-        <template id="terminal-template"><div class="term" id="term"></div></template>
-        <script src="content/desktop-data.js"></script>
-        <script src="script.js"></script>
-        <script src="markdown.js"></script>
-        <script src="desktop.js"></script>
-    </body>
+    </div>
+    <script src="content/desktop-data.js"></script>
+    <script src="markdown.js"></script>
+    <script src="script.js"></script>
+    <script src="portfolio.js"></script>
+    <script src="desktop.js"></script>
+</body>
 </html>
