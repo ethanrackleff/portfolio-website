@@ -11,7 +11,7 @@ function mountRoutes(host) {
     const bar = host.previousElementSibling;
     bar.insertAdjacentHTML("beforeend", `
         <h2>Austin, TX</h2>
-        <a class="strava" href="${profile}" target="_blank" rel="noreferrer"><span>My </span>Strava<span> profile</span> ↗</a>`);
+        <a class="strava" href="${profile}" target="_blank" rel="noreferrer">Strava</a>`);
     host.innerHTML = `
         <div class="route-app">
             <aside class="routes-panel">
@@ -32,7 +32,6 @@ function mountRoutes(host) {
                         <button aria-label="Fit route" title="Fit route"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1H6V3H3V6H1ZM10 1H15V6H13V3H10ZM1 10H3V13H6V15H1ZM13 10H15V15H10V13H13ZM6 6H10V10H6Z"/></svg></button>
                     </div>
                     <span class="route-scale"></span>
-                    <span class="map-credit"><a href="https://data.austintexas.gov/stories/s/Walnut-Creek-Trail-System/v3dz-djp9/" target="_blank" rel="noreferrer">City of Austin</a> · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html" target="_blank" rel="noreferrer">US Census</a></span>
                 </div>
                 <div class="route-player">
                     <button class="route-play" aria-pressed="false">Ride</button>
@@ -209,7 +208,7 @@ function mountRoutes(host) {
         play.setAttribute("aria-pressed","false");
     }
     function tick(now) {
-        progress = Math.min(1,progress+(now-lastTick)/18000);
+        progress = Math.min(1,progress+(now-lastTick)/9000);
         lastTick = now;
         showPosition();
         if (progress===1) pause();

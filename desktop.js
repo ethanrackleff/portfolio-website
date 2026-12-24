@@ -83,7 +83,6 @@
 
     const views = { blog: "list", notes: "list" };
     const orders = { blog: { by: "date", asc: false }, notes: { by: "name", asc: true } };
-    const bytes = new TextEncoder();
 
     function displayName(item) {
         return notes.includes(item) ? item.title + ".md" : item.title;
@@ -98,16 +97,10 @@
             : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
         row.innerHTML = drawing + "<span></span>";
         row.querySelector("span").textContent = file.name;
-        if (file.item.date) {
-            const date = document.createElement("time");
-            date.dateTime = file.item.date;
-            date.textContent = calendar.format(new Date(file.item.date));
-            row.append(date);
-        }
-        const size = document.createElement("small");
-        if (!file.item.markdown) size.textContent = "—";
-        else size.textContent = file.size < 1024 ? file.size + " B" : (file.size / 1024).toFixed(1) + " KB";
-        row.append(size);
+        const date = document.createElement("time");
+        date.dateTime = file.date;
+        date.textContent = calendar.format(new Date(file.date));
+        row.append(date);
         return row;
     }
 
@@ -115,11 +108,11 @@
         const isBlog = key === "blog";
         const kind = isBlog ? "post" : "note";
         const files = (isBlog ? portfolio.posts : notes).map(item => ({
-            item, name: displayName(item), size: bytes.encode(item.markdown || "").length,
+            item, name: displayName(item), date: isBlog ? item.date : item.edited,
         }));
         pane.innerHTML = `
             <div class="app-toolbar toolbar">
-                <h2>${isBlog ? "" : '<span class="desktop-icon notes-icon" aria-hidden="true"></span>'}${files.length} ${kind}${files.length === 1 ? "" : "s"}</h2>
+                <h2>${files.length} ${kind}${files.length === 1 ? "" : "s"}</h2>
                 <div role="group" aria-label="Folder view">
                     <button data-view="list" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list-view"/></svg></button>
                     <button data-view="grid" aria-label="Icon view" title="Icon view"><svg aria-hidden="true"><use href="#grid-view"/></svg></button>
@@ -128,8 +121,7 @@
             <div class="files ${key}">
                 <div class="columns">
                     <button data-sort="name">Name</button>
-                    ${isBlog ? '<button data-sort="date">Published</button>' : ""}
-                    <button data-sort="size">Size</button>
+                    <button data-sort="date">${isBlog ? "Published" : "Date edited"}</button>
                 </div>
                 <div class="entries"></div>
             </div>`;
@@ -155,8 +147,7 @@
             }
             files.sort((a, b) => {
                 const direction = order.asc ? 1 : -1;
-                if (order.by === "size") return direction * (a.size - b.size);
-                if (order.by === "date") return direction * a.item.date.localeCompare(b.item.date);
+                if (order.by === "date") return direction * a.date.localeCompare(b.date) || a.name.localeCompare(b.name, "en");
                 return direction * a.name.localeCompare(b.name, "en");
             });
             list.replaceChildren(...files.map(entry));

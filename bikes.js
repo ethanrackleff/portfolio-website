@@ -47,7 +47,6 @@ function mountBikes(host) {
             <section class="bike-stage" aria-label="Interactive bicycle">
                 <canvas tabindex="0" aria-label="SuperSix EVO 5. Drag or use arrow keys to turn. Plus and minus zoom. Choose a part for a close-up."></canvas>
                 <div class="bike-marker" hidden></div>
-                <div class="bike-angle" aria-hidden="true"></div>
                 <div class="bike-toolbar">
                     <button data-action="spin" aria-pressed="false">Spin</button>
                     <button data-action="pedal" aria-pressed="false">Pedal</button>
@@ -64,7 +63,7 @@ function mountBikes(host) {
         </div>`;
     const $ = selector => host.querySelector(selector);
     const canvas = $("canvas"), marker = $(".bike-marker");
-    const heading = $(".bike-description h4"), text = $(".bike-description p"), angle = $(".bike-angle");
+    const heading = $(".bike-description h4"), text = $(".bike-description p");
     const controls = Object.fromEntries([...host.querySelectorAll("[data-action]")].map(b=>[b.dataset.action,b]));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const model = createBikeModel(canvas);
@@ -115,7 +114,6 @@ function mountBikes(host) {
 
     function paint() {
         project = model.draw(camera);
-        angle.textContent = Math.round(camera.yaw*360/tau)%360 + "°  /  " + camera.zoom.toFixed(1) + "×";
         label();
     }
     function schedule() {

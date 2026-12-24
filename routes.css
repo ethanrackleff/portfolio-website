@@ -52,7 +52,7 @@
 .route-map canvas { position: absolute; width: 100%; height: 100%; cursor: grab; outline-offset: -3px; touch-action: none; }
 .route-map canvas.over-pin { cursor: pointer; }
 .route-map canvas:active { cursor: grabbing; }
-.route-north, .route-tools, .route-scale, .map-credit, .route-rider { position: absolute; background: var(--paper); }
+.route-north, .route-tools, .route-scale, .route-rider { position: absolute; background: var(--paper); }
 .route-rider { inset: 0 auto auto 0; pointer-events: none; width: 34px; height: 34px; border: 2px solid; box-shadow: 2px 2px var(--ink); }
 .route-rider svg { width: 30px; height: 30px; }
 .route-north {
@@ -81,8 +81,6 @@
     border-top: 0;
     pointer-events: none;
 }
-.map-credit { right: 0; bottom: 0; padding: 4px 7px; font-size: 11px; }
-.map-credit a:hover { text-decoration: underline; }
 .route-player { display: flex; align-items: center; border-top: 1px solid; padding: .58rem .9rem; gap: 1rem; min-height: 53px; }
 .route-play {
     display: flex;
@@ -139,7 +137,6 @@
     .routes-list small span::before { content: none; }
 }
 @container (max-width: 340px) {
-    .app-toolbar .strava span { display: none; }
     .routes-list button { padding-block: .5rem; }
     .route-tools button { width: 28px; height: 28px; }
 }

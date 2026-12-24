@@ -56,33 +56,20 @@
 .gear-item span { color: var(--muted); font-size: clamp(.74rem, 1.7cqw, .9rem); }
 .gear-item:is(:hover,:focus-visible) strong { background: var(--ink); color: var(--paper); }
 .gear-item:active, #gear-title:active { cursor: grabbing; }
-.gear-controls {
-    border-top: 1px solid;
-    display: flex;
-    align-items: center;
-    min-height: 48px;
-    padding: 6px clamp(8px, 2.4cqw, 20px);
-    gap: 10px;
-    font-size: .87rem;
-    justify-content: space-between;
-}
-.gear-controls button, .gear-step {
-    display: flex;
-    align-items: center;
-    gap: .6em;
-}
-.gear-controls button {
-    border: 1px solid;
-    padding: 5px 10px;
-    min-height: 30px;
-    font-weight: 600;
-}
-.gear-controls button:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.gear-step:not([hidden]) { display: flex; align-items: center; gap: .65rem; }
+.gear-step button { width: 35px; }
 .gear-spin { white-space: nowrap; }
 .gear-spin::before { content: ""; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
 .gear-spin.running::before { height: 11px; width: 9px; border: solid currentColor; border-width: 0 3px; }
 .gear-step output { font: .84rem/1.25 var(--mono); }
-.app-toolbar .back { margin: 0; min-height: 34px; }
+.app-toolbar .back { margin: 0; line-height: 34px; white-space: nowrap; }
+@container (max-width: 400px) {
+    #documents[data-app="gear"] .app-toolbar { padding-inline: 8px; gap: 6px; }
+    .gear-step:not([hidden]) { gap: 5px; }
+    .gear-step output { display: none; }
+    .gear-step button { width: 31px; }
+    .app-toolbar .back { font-size: .8rem; }
+}
 .inspecting .gear-shelf {
     grid-template-columns: 36% 1fr;
     grid-template-rows: minmax(0, 1fr);
@@ -134,8 +121,6 @@
         row-gap: 12px;
         padding-block: 12px;
     }
-    .gear-controls { font-size: .78rem; }
-    .gear-controls button { padding: 4px 7px; }
     .gear-note { width: 92%; top: 41%; max-height: 54%; }
     .gear-room.inspecting .gear-shelf {
         grid-template-columns: 58% 1fr;

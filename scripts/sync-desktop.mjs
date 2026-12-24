@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
@@ -30,6 +31,23 @@ async function readDocument(path) {
     };
 }
 
+async function readNote(path) {
+    const note = await readDocument(path);
+    const git = args => execFileSync("git", [...args, "--", path], {
+        cwd: contentDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    let edited;
+    try {
+        git(["diff", "--quiet", "HEAD"]);
+        edited = git(["log", "-1", "--format=%as"]);
+    } catch {}
+    if (!edited) {
+        const { mtime } = await stat(resolve(contentDir, path));
+        edited = new Intl.DateTimeFormat("sv-SE").format(mtime);
+    }
+    return { ...note, edited };
+}
+
 function publicationDate(date) {
     if (typeof date !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
         !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0, 10) !== date) {
@@ -55,7 +73,7 @@ try {
 
     const [gear, notes, posts, photos] = await Promise.all([
         readDocument(catalog.gear),
-        Promise.all((catalog.notes ?? []).map(readDocument)),
+        Promise.all((catalog.notes ?? []).map(readNote)),
         Promise.all(catalog.posts.map(async post => ({
             ...await readDocument(post?.file),
             date: publicationDate(post?.date),

@@ -22,7 +22,7 @@
 .work h2 a, .work .work-link { text-decoration: none; }
 .work h2 a:hover, .work .work-link:hover, .work-actions button:hover { text-decoration: underline; }
 .work-actions { gap: 1.3rem; }
-.work-link, .work-actions button, .work-all {
+.work-link, .work-actions button {
     display: inline-flex;
     align-items: center;
     font: 600 .9rem/1.35 var(--sans);
@@ -37,8 +37,6 @@
     clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 .work-actions button[aria-expanded="true"]::before { transform: rotate(90deg); }
-.work-all { border: 1px solid; padding-inline: .7rem; box-shadow: 2px 2px var(--ink); }
-.work-all:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .work-copy ul { padding: .3rem 0 0 1.18em; margin: .3rem 0 0; border-top: 1px dotted var(--rule); font-size: 1rem; line-height: 1.5; }
 .work-copy ul li::marker { content: "▪  "; }
 .build-images {
@@ -93,8 +91,7 @@
 }
 .preview-controls button:hover { background: var(--ink); color: var(--paper); }
 @container (max-width: 510px) {
-    .work-all, .work-link, .work-actions button { font-size: .82rem; }
-    .work-all { padding-inline: .4rem; min-height: 31px; }
+    .work-link, .work-actions button { font-size: .82rem; }
     .work-item { display: block; margin-inline: 12px; padding-block: 1.1rem .9rem; }
     .work-item > :is(svg, img) { float: left; width: 35px; margin: .12rem .8rem .5rem 0; }
     .work-heading { display: block; }

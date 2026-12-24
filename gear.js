@@ -1,17 +1,26 @@
 function mountGear(host) {
     const bar = host.previousElementSibling;
-    const hardware = document.createElement("h2");
-    hardware.textContent = "Hardware";
-    const back = document.createElement("button");
+    bar.innerHTML = `
+        <h2>Hardware</h2>
+        <div class="gear-step" hidden>
+            <button aria-label="Previous item">←</button>
+            <output></output>
+            <button aria-label="Next item">→</button>
+        </div>
+        <button class="gear-spin"></button>`;
+    const hardware = bar.querySelector("h2");
+    const back = document.createElement("a");
+    back.href = "#gear";
     back.className = "back";
     back.textContent = "← Hardware";
-    bar.append(hardware);
+    const spin = bar.querySelector(".gear-spin");
+    const step = bar.querySelector(".gear-step");
     const { markdown, source } = desktopData.gear;
     const sections = renderMarkdown(markdown, source);
     const models = [
         [/macbook/i, "mac", "MacBook Pro"], [/thinkpad/i, "yoga", "ThinkPad Yoga"],
         [/light phone/i, "light"], [/palma/i, "palma"], [/remarkable/i, "tablet"],
-        [/game boy/i, "game"], [/daylight/i, "bulb", "Daylight Computer"],
+        [/game boy/i, "game"], [/T45/i, "bulb"],
     ];
     const devices = [...sections.querySelectorAll("h3")].map(heading => {
         const body = document.createDocumentFragment();
@@ -30,14 +39,6 @@ function mountGear(host) {
                     <article class="reading" tabindex="0"></article>
                 </section>
             </div>
-            <div class="gear-controls">
-                <button class="gear-spin"></button>
-                <div class="gear-step" hidden>
-                    <button aria-label="Previous item">←</button>
-                    <output></output>
-                    <button aria-label="Next item">→</button>
-                </div>
-            </div>
         </div>`;
     const room = host.querySelector(".gear-room");
     const shelf = room.querySelector(".gear-shelf");
@@ -45,8 +46,6 @@ function mountGear(host) {
     const note = room.querySelector(".gear-note");
     const article = note.querySelector("article");
     const handle = note.querySelector("#gear-title");
-    const spin = room.querySelector(".gear-spin");
-    const step = room.querySelector(".gear-step");
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const hover = matchMedia("(hover: hover)");
     const width = 176, height = 144;
@@ -577,7 +576,8 @@ function mountGear(host) {
             item.button.hidden = !!device && item !== device;
             item.button.setAttribute("aria-expanded", String(item === device));
         }
-        if (!previous || !device) bar.replaceChildren(device ? back : hardware);
+        if (!previous) hardware.replaceWith(back);
+        else if (!device) back.replaceWith(hardware);
         step.hidden = note.hidden = !device;
         if (device) shelf.scrollTop = 0;
         else {
@@ -610,7 +610,10 @@ function mountGear(host) {
         if (current && note.style.left) place(note.offsetLeft, note.offsetTop);
     });
     resize.observe(floor);
-    back.onclick = () => choose();
+    back.onclick = event => {
+        event.preventDefault();
+        choose();
+    };
     handle.onpointerdown = event => {
         if (!event.isPrimary || event.button !== 0) return;
         move = [event.clientX - note.offsetLeft, event.clientY - note.offsetTop];

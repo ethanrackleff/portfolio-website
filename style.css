@@ -19,6 +19,8 @@
     background: var(--paper);
 }
 button { border: 0; padding: 0; background: none; }
+:where(.viewer, .viewer *, dialog, dialog *, .menu, .desk) { scrollbar-width: none; }
+:where(.viewer, .viewer *, dialog, dialog *, .menu, .desk)::-webkit-scrollbar { display: none; }
 a { text-decoration: none; }
 svg { fill: currentColor; shape-rendering: crispEdges; }
 .sprites { position: absolute; width: 0; height: 0; }
@@ -37,10 +39,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .brand {
     height: 100%;
     justify-content: center;
-    width: calc((var(--rail) - 12px) / 2);
-    font: 700 1em/1 "Helvetica Neue", Arial, sans-serif;
-    letter-spacing: -.025em;
-    white-space: nowrap;
+    width: 46px;
+    margin-left: calc((var(--rail) - 12px) / 4 - 23px);
 }
 .brand:focus-visible { outline-offset: -4px; }
 .brand:hover, body:has(#settings[open]) .brand { background: var(--ink); color: var(--paper); }
@@ -91,7 +91,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .menu hr { border: 0; border-top: 1px dotted; margin: .25rem 0; }
 .clock { margin-left: auto; gap: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #weather { font-size: .93em; }
-#time { font: 600 .93em/1 var(--mono); letter-spacing: -.03em; }
+#time { font: 400 .93em/1 var(--mono); letter-spacing: -.03em; }
 #temperature:not(:empty) { margin-left: .25em; font-weight: 600; }
 .workspace {
     position: relative;
@@ -115,7 +115,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     grid-auto-flow: column;
     align-content: start;
     padding: clamp(10px, 2.5dvh, 30px) 6px;
-    scrollbar-width: thin;
     overflow: auto;
     user-select: none;
 }
@@ -144,8 +143,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 [href="#experience"] .desktop-icon { background-position-x: 25%; }
 [href="#projects"] .desktop-icon { background-position-x: 50%; }
-[href="#notes"] .desktop-icon, .notes-icon { background-position-x: 75%; }
-[href="#terminal"] .desktop-icon, .terminal-icon { background-position-x: 100%; }
+[href="#notes"] .desktop-icon { background-position-x: 75%; }
+[href="#terminal"] .desktop-icon { background-position-x: 100%; }
 .desk > * > span:last-child {
     padding: 2px 3px;
     background: var(--paper);
@@ -235,8 +234,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     overflow: auto;
     overscroll-behavior: contain;
     padding: var(--pad) var(--pad) calc(var(--pad) * .8);
-    scrollbar-width: thin;
-    scrollbar-color: var(--ink) var(--paper);
 }
 .pane:focus { outline: 0; }
 .expanded .pane { width: 100%; flex: 1; }
@@ -244,15 +241,11 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #documents .reading { max-width: none; }
 #documents .reading, #documents .reading time { font-family: var(--sans); }
 #documents:has(.files, .work) { padding: 0; }
-.app-toolbar h2 { display: flex; gap: .6rem; align-items: center; }
-.app-toolbar .desktop-icon { width: 28px; height: 28px; }
-.toolbar > div { display: flex; border: 1px solid; }
-.toolbar button { display: grid; place-items: center; width: 40px; height: 33px; }
+.toolbar > div { display: flex; gap: 7px; }
+.toolbar button { width: 40px; }
 .toolbar svg { width: 16px; height: 16px; }
-.toolbar button[aria-pressed=true], .toolbar button:hover { color: var(--paper); background: var(--ink); }
-.toolbar button:focus-visible, .columns button:focus-visible, .entry:focus-visible { outline-offset: -3px; }
-.files { --columns: minmax(0, 1fr) 6.5rem; }
-.files.blog { --columns: minmax(0, 1fr) 10rem 6.5rem; }
+.columns button:focus-visible, .entry:focus-visible { outline-offset: -3px; }
+.files { --columns: minmax(0, 1fr) 10rem; }
 .columns, .entry { display: grid; grid-template-columns: var(--columns); align-items: center; }
 .columns { border-bottom: 1px solid; background: color-mix(in srgb, var(--ink) 8%, var(--paper)); }
 .columns button {
@@ -281,8 +274,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .entry svg { width: 32px; height: 36px; color: var(--ink); }
 .files:not(.grid) .entry svg { position: absolute; left: 1.2rem; }
 .entry span { padding: .66rem .65rem .66rem 4rem; }
-.entry time, .entry small { padding: 0 .95rem; font: .8rem/1.4 var(--mono); letter-spacing: -.018em; }
-.entry small { text-align: right; }
+.entry time { text-align: right; padding: 0 .95rem; font: .8rem/1.4 var(--mono); letter-spacing: -.018em; }
 .files:not(.grid) .entry:is(:hover,:focus-visible,:active), .grid .entry:is(:hover,:focus-visible,:active) span {
     background: var(--ink);
     color: var(--paper);
@@ -291,7 +283,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     color: var(--paper);
     --file-fill: var(--ink);
 }
-.grid .columns, .grid small { display: none; }
+.grid .columns { display: none; }
 .grid .entries {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -320,7 +312,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .pane .reading li strong { font-family: var(--sans); }
 @media (max-width: 1100px) {
     .viewer { width: 59vw; }
-    .files.blog { --columns: minmax(0, 1fr) 8.6rem 5.4rem; }
 }
 @media (max-height: 680px) and (min-width: 761px) {
     .viewer { top: 3vh; max-height: calc(100% - 6vh); }
@@ -335,7 +326,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
     :root { --bar-height: 42px; --rail-height: 94px; --mobile-rail: min(99vw, 810px); --icon-size: 38px; }
     .workspace { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-height)); }
-    .brand { width: auto; padding-inline: .55rem; margin-left: -.55rem; }
+    .brand { margin-left: -10px; }
     .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px; }
     .menus summary { padding: 0 .5rem; }
     .clock { gap: .72rem; }
@@ -390,12 +381,11 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .desk > * { gap: 1px; padding-top: 2px; font-size: .61rem; }
 }
 @media (max-width: 570px), (min-width: 761px) and (max-width: 925px) {
-    .files.blog { --columns: minmax(0, 1fr) 7.5rem; }
-    .files.blog .columns button:last-child, .files.blog small { display: none; }
+    .files { --columns: minmax(0, 1fr) 7.5rem; }
     .columns button { padding-inline: .75rem; }
     .columns :first-child { padding-left: .9rem; }
     .columns button { font-size: .82rem; }
-    .entry time, .entry small { font-size: .72rem; padding: 0 .65rem; }
+    .entry time { font-size: .72rem; padding: 0 .65rem; }
     .files:not(.grid) .entry svg { left: .72rem; width: 26px; height: 32px; }
     .entry span { padding-left: 2.85rem; }
     .grid .entries { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); padding: 1.15rem .8rem; gap: .5rem; }
@@ -409,7 +399,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 380px) {
     .menu-bar { font-size: .82rem; padding-inline: 8px; }
-    .brand { padding-inline: .4rem; margin-left: -.4rem; }
+    .brand { margin-left: -8px; }
     .menus summary { padding-inline: .32rem; }
 }
 @media (max-width: 340px) {
@@ -417,7 +407,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 360px) {
     :root { --mobile-rail: 99vw; }
-    .files.blog { --columns: minmax(0, 1fr) 6.5rem; }
+    .files { --columns: minmax(0, 1fr) 6.5rem; }
+    .columns button { padding-inline: .45rem; font-size: .77rem; }
     .entry time { font-size: .67rem; padding-inline: .45rem; }
 }
 

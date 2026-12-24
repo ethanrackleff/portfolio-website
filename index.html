@@ -155,7 +155,11 @@
     </svg>
 
     <header class="menu-bar">
-        <button class="brand" type="button" aria-haspopup="dialog" aria-controls="settings" title="Open settings">Settings</button>
+        <button class="brand" type="button" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings" title="Settings">
+            <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+                <path fill-rule="evenodd" d="M9 0h4v3h2V2h3v2h2v3h-1v2h3v4h-3v2h1v3h-2v2h-3v-1h-2v3H9v-3H7v1H4v-2H2v-3h1v-2H0V9h3V7H2V4h2V2h3v1h2ZM9 6v1H7v2H6v4h1v2h2v1h4v-1h2v-2h1V9h-1V7h-2V6Z"/>
+            </svg>
+        </button>
         <nav class="menus" aria-label="Desktop menus">
             <details>
                 <summary>File</summary>
@@ -202,11 +206,8 @@
             </div>
             <div class="pane" id="documents" tabindex="-1"></div>
             <section class="pane terminal" aria-label="Portfolio terminal" hidden>
-                <header class="app-toolbar">
-                    <h2><span class="desktop-icon terminal-icon" aria-hidden="true"></span>Ethan Rackleff</h2>
-                </header>
                 <div class="session">
-                    <div role="log">Type <b>help</b> to explore my portfolio.</div>
+                    <div role="log">Type <b>help</b> to explore.</div>
                     <form>
                         <label>$ <input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
                     </form>
