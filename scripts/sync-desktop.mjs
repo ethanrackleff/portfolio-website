@@ -62,7 +62,7 @@ try {
         }))),
         Promise.all(catalog.photos.map(readPhoto)),
     ]);
-    const keys = new Set(["blog", "about", "experience", "projects", "skills", "activities", "interests", "home", "notes", "photos", "index", "desktop", "terminal", "help", "theme", "clear", "exit"]);
+    const keys = new Set(["blog", "routes", "about", "experience", "projects", "skills", "activities", "interests", "home", "notes", "photos", "index", "desktop", "terminal", "help", "theme", "clear", "exit"]);
     for (const item of [gear, ...notes, ...posts, ...photos]) {
         const slug = item.label.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         item.key = slug || encodeURIComponent(item.label);

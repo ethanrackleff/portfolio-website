@@ -201,7 +201,11 @@
         const age = Math.max(0, t - time);
         const size = Math.ceil((1 - age) * 3);
         pen.fillStyle = ink;
-        if (theme === "newYork") {
+        if (theme === "japan") {
+            const radius = Math.min(size - 1, Math.floor((id - trail[0].id) / 12));
+            pixel(x - radius, y - radius, 2 * radius + 1, 2 * radius + 1);
+            if (radius) pixel(x - radius - 1, y + 1, 2, radius);
+        } else if (theme === "newYork") {
             y += age * 38;
             pen.fillStyle = paper;
             pixel(x - 3, Math.floor(y / 8) * 8 - (size - 1) * 8 - 1, 5, size * 8);
@@ -227,8 +231,10 @@
             pixel(x - size, y + age * 11, size, size * 2);
             pixel(x - size - 1, y + age * 11 + size, 1, size);
         } else if (theme === "sausalito" && !overWater(x, y)) {
-            pixel(x - size, y, size * 2 + 1);
-            pixel(x, y - size, 1, size + 1);
+            x += age * 12;
+            y -= age * 4;
+            pixel(x - size, y, size * 3);
+            if (size > 1) pixel(x + 1, y + 2, size + 1);
         } else if (theme === "austin") {
             x += age * 27;
             y += Math.sin(age * 6 + id) * 4;
@@ -249,18 +255,14 @@
                 pixel(x + i, y - dy);
                 pixel(x + i, y + dy);
             }
-        } else if (theme === "japan") {
-            pixel(x - size, y - size + 1, size * 2 + 1, size * 2 - 1);
-            pixel(x - size + 1, y - size, size * 2 - 1, size * 2 + 1);
-            pixel(x + 3 * Math.sin(id), y + age * 11);
         } else {
-            x += 6 * Math.sin(id + age * 5);
-            y += age * 19;
-            const side = id % 2 ? 1 : -1;
+            x += 4 * Math.sin(id + age * 5);
+            y -= age * 20;
             pen.fillStyle = paper;
-            pixel(x - size, y - size, size * 2 + 1, size * 2 + 1);
+            pixel(x - 1, y - 1, size + 2, size + 3);
             pen.fillStyle = ink;
-            for (let i = 1 - size; i < size; i++) pixel(x + i * side, y + i - 1, 1, size);
+            pixel(x, y, size, size + 1);
+            if (size === 3) pixel(x + 1, y - 2, 1, 2);
         }
     }
 
@@ -299,9 +301,11 @@
         const dx = point.x - origin.x;
         const dy = point.y - origin.y;
         const distance = Math.hypot(dx, dy);
-        const spacing = theme === "japan" && !overWater(point.x, point.y) ? 4 : 16;
+        const brush = theme === "japan";
+        const spacing = brush ? 1 : 16;
+        const limit = brush ? 72 : 28;
         if (origin !== point && distance < spacing) return;
-        const steps = Math.min(12, Math.max(1, Math.floor(distance / spacing)));
+        const steps = Math.min(brush ? limit : 12, Math.max(1, Math.floor(distance / spacing)));
         for (let i = 1; i <= steps; i++) {
             trail.push({
                 x: origin.x + dx * i / steps,
@@ -310,7 +314,7 @@
                 id: sequence++,
             });
         }
-        if (trail.length > 28) trail.splice(0, trail.length - 28);
+        if (trail.length > limit) trail.splice(0, trail.length - limit);
         previous = point;
     });
     scene.addEventListener("pointerleave", () => { previous = null; });

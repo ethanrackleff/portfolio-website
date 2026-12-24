@@ -1,0 +1,146 @@
+#documents[data-app="routes"] .app-content { container-type: size; }
+.route-app {
+    height: 100%;
+    min-height: 420px;
+    display: grid;
+    grid-template-columns: clamp(298px, 29cqw, 325px) 1fr;
+}
+.routes-panel { display: flex; flex-direction: column; border-right: 1px solid; min-height: 0; overflow-y: auto; }
+.routes-list button {
+    display: grid;
+    grid-template-columns: 40px auto;
+    gap: 14px;
+    width: 100%;
+    align-items: center;
+    text-align: left;
+    padding: 1.05rem .9rem;
+    border-bottom: 1px dotted var(--rule);
+    outline-offset: -4px;
+}
+.routes-list svg { width: 40px; height: 40px; }
+.routes-list strong { font-size: 1rem; line-height: 1.18; letter-spacing: -.018em; text-wrap: balance; }
+.routes-list small { display: block; margin-top: .42rem; font-size: .81rem; }
+.routes-list small span::before { content: " · "; white-space: pre; }
+.routes-list button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.routes-list button:hover strong, .route-stops button:hover { text-decoration: underline; text-underline-offset: .17em; }
+.route-stops { flex: 1; padding: 1.2rem 1.25rem .5rem; }
+.route-stops h3 { margin: 0 0 .65rem; font-size: .93rem; }
+.route-stops ol { list-style: none; margin: 0; padding: 0; }
+.route-stops li { position: relative; }
+.route-stops li + li::before {
+    content: "";
+    position: absolute;
+    left: 10px;
+    height: 16px;
+    bottom: calc(50% + 9px);
+    border-left: 1px dotted;
+}
+.route-stops button { display: flex; align-items: center; gap: .72rem; height: 35px; font-size: .89rem; text-align: left; }
+.route-stops span {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    font: bold .78rem/1 var(--mono);
+    border: 1px solid;
+}
+.route-stops :is(button:hover, .visited) span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.routes-panel > small { padding: .95rem 1.2rem; color: var(--muted); font-size: .76rem; }
+.route-chart { min-width: 0; display: flex; flex-direction: column; }
+.route-map { flex: 1; position: relative; isolation: isolate; overflow: hidden; }
+.route-map canvas { position: absolute; width: 100%; height: 100%; cursor: grab; outline-offset: -3px; touch-action: none; }
+.route-map canvas.over-pin { cursor: pointer; }
+.route-map canvas:active { cursor: grabbing; }
+.route-north, .route-tools, .route-scale, .map-credit, .route-rider { position: absolute; background: var(--paper); }
+.route-rider { inset: 0 auto auto 0; pointer-events: none; width: 34px; height: 34px; border: 2px solid; box-shadow: 2px 2px var(--ink); }
+.route-rider svg { width: 30px; height: 30px; }
+.route-north {
+    display: grid;
+    justify-items: center;
+    left: 12px;
+    top: 12px;
+    padding: 3px;
+    gap: 2px;
+    font: bold .83rem/1 var(--mono);
+    pointer-events: none;
+}
+.route-north svg { width: 18px; height: 22px; }
+.route-tools { top: 14px; right: 14px; display: grid; border: 1px solid; box-shadow: 2px 2px var(--ink); }
+.route-tools button { display: grid; place-items: center; font: bold 1.22rem/1 var(--mono); width: 32px; height: 32px; }
+.route-tools button + button { border-top: 1px solid var(--ink); }
+.route-tools svg { width: 16px; height: 16px; }
+.route-tools button:hover, .route-play:hover, .route-play[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
+.route-scale {
+    bottom: 14px;
+    left: 14px;
+    text-align: center;
+    white-space: nowrap;
+    font: 600 .7rem/1.55 var(--mono);
+    border: 2px solid;
+    border-top: 0;
+    pointer-events: none;
+}
+.map-credit { right: 0; bottom: 0; padding: 4px 7px; font-size: 11px; }
+.map-credit a:hover { text-decoration: underline; }
+.route-player { display: flex; align-items: center; border-top: 1px solid; padding: .58rem .9rem; gap: 1rem; min-height: 53px; }
+.route-play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-width: 84px;
+    height: 31px;
+    border: 1px solid var(--ink);
+    box-shadow: 1px 1px var(--ink);
+    font: 600 .88rem/1 var(--sans);
+}
+.route-play::before { content: ""; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: currentColor; }
+.route-play[aria-pressed="true"]::before { width: 9px; height: 10px; border: solid currentColor; border-width: 0 3px; }
+.route-player input {
+    appearance: none;
+    flex: 1;
+    min-width: 0;
+    width: 5rem;
+    height: 26px;
+    background: linear-gradient(var(--ink),var(--ink)) center / 100% 2px no-repeat;
+    margin: 0;
+    cursor: ew-resize;
+}
+.route-player input::-webkit-slider-thumb { appearance: none; width: 12px; height: 20px; border: 2px solid var(--ink); background: var(--paper); box-shadow: 1px 1px var(--ink); }
+.route-player input::-moz-range-thumb { width: 10px; height: 18px; border: 2px solid var(--ink); background: var(--paper); border-radius: 0; }
+.route-player output { font: .8rem/1 var(--mono); white-space: nowrap; }
+@container (max-height: 540px) {
+    .route-app { min-height: 415px; }
+    .routes-list button { padding-block: .6rem; }
+    .route-stops { padding-block: .55rem .2rem; }
+    .route-stops h3 { margin-bottom: .3rem; }
+    .route-stops button { height: 29px; }
+    .routes-panel > small { padding-block: .5rem; }
+}
+@container (max-width: 714px) or (max-height: 420px) {
+    .route-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 315px; }
+    .routes-panel { display: contents; }
+    .routes-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-bottom: 1px solid; }
+    .routes-list button { display: block; padding: .75rem .25rem; text-align: center; border-bottom: 0; }
+    .routes-list button + button { border-left: 1px dotted var(--rule); }
+    .routes-list strong { font-size: clamp(.76rem, 3.4cqw, .94rem); display: block; }
+    .routes-list small { font: .72rem/1.25 var(--sans); }
+    .routes-list svg, .route-stops, .routes-panel > small { display: none; }
+    .route-player { gap: 9px; padding: 8px 10px; min-height: 48px; }
+    .route-player output { font-size: .74rem; }
+    .route-play { min-width: 68px; font-size: .78rem; gap: .33rem; }
+    .route-tools { top: 9px; right: 9px; }
+    .route-north { left: 7px; top: 8px; }
+    .route-scale { bottom: 9px; left: 9px; }
+}
+
+@container (max-width: 460px) {
+    .routes-list small span { display: block; }
+    .routes-list small span::before { content: none; }
+}
+@container (max-width: 340px) {
+    .app-toolbar .strava span { display: none; }
+    .routes-list button { padding-block: .5rem; }
+    .route-tools button { width: 28px; height: 28px; }
+}

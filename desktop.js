@@ -12,9 +12,10 @@
     const applications = new Map([
         ["bikes", { icon: "art-leaving-the-screen", mount: mountBikes }],
         ["gear", { icon: "art-slow-display", mount: mountGear }],
+        ["routes", { icon: "routes-icon", mount: mountRoutes }],
     ]);
     let unmount;
-    const notes = [...portfolio.notes, ...portfolio.photos];
+    const notes = [...portfolio.notes, { key: "routes", title: "Favorite Routes" }, ...portfolio.photos];
     const pages = [...portfolio.sections, ...portfolio.posts, ...notes];
     const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
     const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });

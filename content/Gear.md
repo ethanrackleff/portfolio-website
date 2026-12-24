@@ -20,3 +20,14 @@ DASUNG Paperlike 103
 
 I purchased this in college when I was getting very fixated on my digital environment. However, I have found the refresh rate to be too much of a hindrance to use as a "replacement" screen. Consequently, I rarely use it anymore. My initial reason for purchasing was to both improve my relationship with my computer and to minimize blue light exposure later in the day. I now believe there are more effective ways to regulate and shape my computer use (namely, Cold Turkey Blocker), so I have been considering getting an RLCD monitor instead to prevent blue light exposure. 
 
+### Phone
+
+Light Phone III
+
+The brightness wheel is my favorite part. I can turn the screen down in a dark room without lighting it up to find a slider. The shutter button gives the camera that same directness.
+
+### Pocket Reader
+
+BOOX Palma 3
+
+I like the idea of keeping a book in the pocket where I’d usually reach for a phone. A few minutes in line is enough time to read a page, and my thumb can turn it without covering the text.

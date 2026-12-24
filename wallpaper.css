@@ -34,13 +34,13 @@
     .wallpaper { --horizon-x: 84%; }
 }
 
-:root[data-theme="hamilton"] { --cursor: url("cursors/alpine.svg") 1 1; }
-:root[data-theme="japan"] { --cursor: url("cursors/eink.svg") 1 1; }
-:root[data-theme="stowe"] { --cursor: url("cursors/stowe.svg") 1 1; }
-:root[data-theme="blairstown"] { --cursor: url("cursors/midnight.svg") 1 1; }
+:root[data-theme="hamilton"] { --cursor: url("cursors/alpine.svg") 10 1; }
+:root[data-theme="japan"] { --cursor: url("cursors/eink.svg") 1 28; }
+:root[data-theme="stowe"] { --cursor: url("cursors/stowe.svg") 4 1; }
+:root[data-theme="blairstown"] { --cursor: url("cursors/midnight.svg") 15 1; }
 :root[data-theme="newYork"] { --cursor: url("cursors/matrix.svg") 1 1; }
 :root[data-theme="austin"] { --cursor: url("cursors/amber.svg") 1 1; }
 :root[data-theme="sausalito"] { --cursor: url("cursors/sausalito.svg") 1 1; }
 :root[data-theme="edinburgh"] { --cursor: url("cursors/edinburgh.svg") 1 1; }
 body, #settings { cursor: var(--cursor), auto; }
-a, button, .menus summary, #settings label, #settings input { cursor: var(--cursor), pointer; }
+a, button, .menus summary, #settings :is(label, input) { cursor: var(--cursor), pointer; }

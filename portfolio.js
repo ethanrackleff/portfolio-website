@@ -88,10 +88,10 @@ const portfolio = (() => {
         echo("$ " + command);
         if (command === "rm -rf .") burnDesktop();
         else if (command === "clear") log.replaceChildren();
-        else if (command === "gear" || command === "bikes") location.hash = command;
+        else if (command === "gear" || command === "bikes" || command === "routes") location.hash = command;
         else if (command === "help") {
             list("Type a command to explore my résumé:", [
-                "help", "about", "experience", "projects", "skills", "clear", "theme", "activities", "interests", "gear", "bikes",
+                "help", "about", "experience", "projects", "skills", "clear", "theme", "activities", "interests", "gear", "bikes", "routes",
             ]);
         } else if (command === "blog") {
             if (!posts.length) echo("No posts yet.");
