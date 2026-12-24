@@ -38,6 +38,7 @@ const settings = (() => {
                     <feComposite in2="SourceAlpha" operator="in"/>
                 </filter>
                 <image href="scenes/${value}.png" width="880" height="550" filter="url(#tint-${value})"/>
+                <use href="#land-${value}"/>
                 ${value === "japan" ? '<image href="scenes/boat.png" x="558" y="401" width="168" height="66"/>' : ""}
             </svg>
             <span><input type="radio" name="theme" value="${value}"> ${name}</span>`;
@@ -58,8 +59,8 @@ const settings = (() => {
         const theme = root.dataset.theme;
         panel.querySelector(`input[value="${theme}"]`).checked = true;
         const image = document.querySelector(".wallpaper img");
-        const icons = document.querySelector(".desk");
-        icons.style.setProperty("--icons", `url("icons/${theme}.svg")`);
+        root.style.setProperty("--icons", `url("icons/${theme}.svg")`);
+        document.querySelector(".terrain use").setAttribute("href", "#land-" + theme);
         const path = "scenes/" + theme + ".png";
         if (image.getAttribute("src") !== path) image.src = path;
         document.querySelector(".workspace").classList.toggle("plain", !wallpaper.checked);

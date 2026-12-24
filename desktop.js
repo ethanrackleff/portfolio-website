@@ -10,13 +10,16 @@
     const zoom = select("#zoom");
     const menus = [...document.querySelectorAll(".menus details")];
     const applications = new Map([
-        ["bikes", { icon: "art-leaving-the-screen", mount: mountBikes }],
-        ["gear", { icon: "art-slow-display", mount: mountGear }],
-        ["routes", { icon: "routes-icon", mount: mountRoutes }],
+        ["bikes", mountBikes],
+        ["routes", mountRoutes],
+        ["gear", mountGear],
     ]);
     let unmount;
-    const notes = [...portfolio.notes, { key: "routes", title: "Favorite Routes" }, ...portfolio.photos];
-    const pages = [...portfolio.sections, ...portfolio.posts, ...notes];
+    const notes = portfolio.notes.filter(item => !applications.has(item.key));
+    const apps = [...applications.keys()].map(key => ({
+        key, title: select(`.desk a[href="#${key}"]`).textContent,
+    }));
+    const pages = [...portfolio.sections, ...portfolio.posts, ...notes, ...portfolio.photos, ...apps];
     const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
     const calendar = new Intl.DateTimeFormat("en-US", {
         timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
@@ -47,7 +50,9 @@
 
     addMenuGroup("#files", portfolio.posts, "Blog posts");
     addMenuGroup("#files", notes, "Files");
-    addMenuGroup("#places", [...folders, { key: "terminal", title: "Terminal" }]);
+    addMenuGroup("#files", portfolio.photos, "Photos");
+    addMenuGroup("#places", folders);
+    addMenuGroup("#places", [...apps, { key: "terminal", title: "Terminal" }], "Applications");
     addMenuGroup("#places", portfolio.sections);
 
     function closeMenus(except) {
@@ -86,7 +91,7 @@
     const bytes = new TextEncoder();
 
     function displayName(item) {
-        const markdown = (portfolio.notes.includes(item) && !applications.has(item.key)) || item.key === "experience" || item.key === "projects";
+        const markdown = notes.includes(item) || item.key === "experience" || item.key === "projects";
         return markdown ? item.title + ".md" : item.title;
     }
 
@@ -94,15 +99,11 @@
         const row = link(file.item.key, "");
         row.className = "entry";
         const art = document.getElementById("art-" + file.item.key);
-        const app = applications.get(file.item.key);
-        const drawing = app
-            ? `<svg aria-hidden="true"><use href="#${app.icon}"/></svg>`
-            : art
-                ? `<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#file"/><use href="#${art.id}" x="6" y="11" width="28" height="28"/></svg>`
-                : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
+        const drawing = art
+            ? `<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#file"/><use href="#${art.id}" x="6" y="11" width="28" height="28"/></svg>`
+            : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
         row.innerHTML = drawing + "<span></span>";
         row.querySelector("span").textContent = file.name;
-        if (app) row.classList.add("app-entry");
         if (file.item.date) {
             const date = document.createElement("time");
             date.dateTime = file.item.date;
@@ -110,8 +111,7 @@
             row.append(date);
         }
         const size = document.createElement("small");
-        if (app) size.textContent = "Application";
-        else if (!file.item.markdown) size.textContent = "—";
+        if (!file.item.markdown) size.textContent = "—";
         else size.textContent = file.size < 1024 ? file.size + " B" : (file.size / 1024).toFixed(1) + " KB";
         row.append(size);
         return row;
@@ -120,14 +120,15 @@
     function directory(key) {
         const isBlog = key === "blog";
         const files = (isBlog ? portfolio.posts : notes).map(item => ({
-            item, name: displayName(item), size: applications.has(item.key) ? -1 : bytes.encode(item.markdown || "").length,
+            item, name: displayName(item), size: bytes.encode(item.markdown || "").length,
         }));
         pane.innerHTML = `
             <div class="folder-head">
-                <svg aria-hidden="true"><use href="#${isBlog ? "sprout" : "notebook-header"}"/></svg>
+                ${isBlog ? '<svg aria-hidden="true"><use href="#sprout"/></svg>' :
+                    '<span class="desktop-icon notes-icon" aria-hidden="true"></span>'}
                 <div>
                     <h2>${isBlog ? "the things bouncing around in my head" : "My notebook"}</h2>
-                    ${isBlog ? "" : "<p>Things I read, ride, climb and carry.</p>"}
+                    ${isBlog ? "" : "<p>On reading, climbing, hiking and running.</p>"}
                 </div>
             </div>
             <div class="toolbar">
@@ -141,7 +142,7 @@
                 <div class="columns">
                     <button data-sort="name">Name</button>
                     ${isBlog ? '<button data-sort="date">Published</button>' : ""}
-                    <button data-sort="size">${isBlog ? "Size" : "Size / kind"}</button>
+                    <button data-sort="size">Size</button>
                 </div>
                 <div class="entries"></div>
             </div>`;
@@ -206,13 +207,13 @@
             document.title = "Ethan Rackleff — Desktop";
             const selected = select(".desk [aria-current]");
             selected?.removeAttribute("aria-current");
-            (selected || select(".desk a")).focus({ preventScroll: true });
+            if (focus) (selected || select(".desk a")).focus({ preventScroll: true });
             return;
         }
         const page = pages.find(item => item.key === key);
         const parent = notes.includes(page) || key === "notes" ? "notes" : "blog";
         const isTerminal = key === "terminal";
-        const openApp = isTerminal || portfolio.sections.includes(page) ? key : parent;
+        const openApp = isTerminal || applications.has(key) || portfolio.sections.includes(page) ? key : parent;
         lastPage = isTerminal ? key : page?.key || parent;
         pane.hidden = isTerminal;
         terminal.hidden = !isTerminal;
@@ -230,9 +231,9 @@
                 documentKey = lastPage;
                 if (applications.has(key)) {
                     pane.dataset.app = key;
-                    pane.innerHTML = `<div class="app-toolbar"><a class="back" href="#notes">← Notes</a></div>
+                    pane.innerHTML = `<div class="app-toolbar"><a class="back" href="#desktop">← Desktop</a></div>
                         <div class="app-content"></div>`;
-                    unmount = applications.get(key).mount(pane.querySelector(".app-content"));
+                    unmount = applications.get(key)(pane.querySelector(".app-content"));
                 } else if (page) {
                     portfolio.render(pane, page.key);
                     if (!portfolio.sections.includes(page)) {

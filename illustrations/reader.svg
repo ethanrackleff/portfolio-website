@@ -1,32 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="116" height="84" viewBox="0 0 116 84" shape-rendering="crispEdges">
-  <defs>
-<pattern id="dot" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0ZM2 2h1v1H2Z"/></pattern>
-<pattern id="shade" width="2" height="2" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0ZM1 1h1v1H1Z"/></pattern>
-</defs>
-<ellipse cx="57" cy="70" rx="49" ry="8" fill="url(#dot)"/>
-<circle cx="73" cy="23" r="14" fill="#000"/>
-<circle cx="78" cy="19" r="13" fill="#fff"/>
-<path d="M14 16h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1Z"/>
-<path d="M42 10h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1Z"/>
-<path d="M94 9h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1Z"/>
-<path d="M51 23h1v2h1v1h2v1h-2v1h-1v2h-1v-2h-1v-1h-2v-1h2v-1h1Z"/>
-<path d="M9 39h95l8 27-42 6-8 4H51l-6-3-41-6Z"/>
-<path d="M12 37l42 5 4 9 4-9 40-7 5 28-37 6-12 4-10-4-41-5Z" fill="url(#shade)" stroke="#000" stroke-width="2"/>
-<path d="M14 32l29 4 10 4 5 6 6-6 12-5 24-4 5 30-26 4-13 3-8 4-11-5-14-3-23-3Z" fill="#fff" stroke="#000" stroke-width="2"/>
-<path d="M15 36l21 3 13 4 6 5v18l-9-4-12-2-20-2Z" fill="url(#dot)"/>
-<path d="M58 47v24M65 51l9-4 22-4m-32 12 10-4 23-4M64 59l10-4 23-4M64 63l10-4 18-3" fill="none" stroke="#000" stroke-width="1"/>
-<path d="M16 50l16-19 5 5 14-19 17 24 10-13 15 16-19 4-15 6-27-5Z" fill="#fff" stroke="#000" stroke-width="2"/>
-<path d="M51 18l17 23 9-12 15 14-15 2-7-7-11 11-11-16-5 1Z" fill="url(#shade)"/>
-<path d="M51 19l-4 11 6-3 5 6 4-1Z" fill="#fff"/>
-<path d="M21 46l9-6 7 4 8-6 15 13-13-4-15 1Z"/>
-<g transform="translate(26 20)">
-<path d="M0 0h2v4h2v4h2v3H4v2h3v4h2v3H5v2h3v3h3v4H2v5h-3v-5h-9v-4h3v-3h3v-2h-4v-3h2v-4h3v-2h-2V8h2V4h2Z"/>
-<path d="M-2 12h2v2h-2zm-3 6h2v2h-2zm3 3h2v2h-2zm-4 3h2v2h-2Z" fill="#fff"/>
-</g>
-<g transform="translate(88 18)">
-<path d="M0 0h2v4h2v4h2v3H4v2h3v4h2v3H5v2h3v3h3v4H2v5h-3v-5h-9v-4h3v-3h3v-2h-4v-3h2v-4h3v-2h-2V8h2V4h2Z"/>
-<path d="M-2 12h2v2h-2zm-3 6h2v2h-2zm3 3h2v2h-2zm-4 3h2v2h-2Z" fill="#fff"/>
-</g>
-<path d="M72 60l7-2 2 19-5-3-4 4Z"/>
-<path d="M26 9l4 2 4-3m17 2 3 2 4-3" fill="none" stroke="#000" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+  <path d="M2 6h3V4h7v1h3v2h3V5h3V4h8v3h2v20H19v2h-6v-2H1V6Z"/>
+  <path fill="white" d="M5 7h6v1h3v16h-2v-1H5ZM18 8h3v-1h6v16h-7v1h-2Z"/>
+  <path d="M7 11h5v2H7zm0 4h5v2H7zm14-9h4v11l-2-2-2 2Z"/>
 </svg>

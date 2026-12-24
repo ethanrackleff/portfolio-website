@@ -10,7 +10,7 @@
     --horizon-y: 50%;
 }
 .workspace.plain .wallpaper { display: none; }
-.wallpaper img, .wallpaper canvas {
+.wallpaper > :is(img, .terrain, canvas) {
     position: absolute;
     left: var(--horizon-x);
     top: var(--horizon-y);
@@ -25,13 +25,14 @@
     .wallpaper img { image-rendering: auto; }
 }
 @media (6/5 < aspect-ratio < 8/5) and (min-width: 761px) {
-    .wallpaper img, .wallpaper canvas { width: max(100cqw, 142cqh); height: 100%; }
+    .wallpaper > :is(img, .terrain, canvas) { width: max(100cqw, 142cqh); height: 100%; }
 }
 @media (min-aspect-ratio: 2/1) {
-    .wallpaper img, .wallpaper canvas { width: 100%; height: 118%; }
+    .wallpaper > :is(img, .terrain, canvas) { width: 100%; height: 118%; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
     .wallpaper { --horizon-x: 84%; }
+    :is([data-theme="hamilton"], [data-theme="japan"]) .wallpaper { top: calc(var(--rail-height) - 18px); }
 }
 
 :root[data-theme="hamilton"] { --cursor: url("cursors/alpine.svg") 10 1; }

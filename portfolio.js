@@ -21,7 +21,8 @@ const portfolio = (() => {
         const toggle = '<button class="work-all">Show all notes</button>';
         const noteLabel = projects ? "Build notes" : "Work notes";
         const items = resume[key].map((item, i) => {
-            const title = item.url ? `<a href="${item.url}">${item.name} ↗</a>` : item.name;
+            const access = item.private ? " (private)" : "";
+            const title = item.url ? `<a href="${item.url}">${item.name}${access} ↗</a>` : item.name;
             const date = item.date ? `<span class="work-date">${item.date}</span>` : "";
             const notes = item.notes.map(note => `<li>${note}</li>`).join("");
             if (terminal) {
@@ -29,10 +30,10 @@ const portfolio = (() => {
                 return `<li><strong>${job}${title}</strong> ${date}<ul><li>${item.story}</li>${notes}</ul></li>`;
             }
             const picture = projects
-                ? `<img src="illustrations/${item.art}.svg" alt="" width="116" height="84">`
+                ? `<img src="illustrations/${item.art}.svg" alt="" width="32" height="32">`
                 : `<svg aria-hidden="true"><use href="#work-${item.icon}"/></svg>`;
             const repo = projects && item.url
-                ? `<a class="work-link" href="${item.url}" aria-label="${item.name} on GitHub">${item.linkLabel || "GitHub"} ↗</a>` : "";
+                ? `<a class="work-link" href="${item.url}" aria-label="${item.name} on GitHub${access}">GitHub${access} ↗</a>` : "";
             return `<section class="work-item">
                 ${picture}
                 <div class="work-copy">

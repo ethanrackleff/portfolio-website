@@ -13,7 +13,7 @@
     --sans: Geneva, "Helvetica Neue", Arial, sans-serif;
     --bar-height: 42px;
     --rail: clamp(136px, 10.5vw, 180px);
-    --icon-size: clamp(42px, 3.8vw, 54px);
+    --icon-size: clamp(32px, min(4.15vw, 5.45dvh), 54px);
     font-family: var(--sans);
     color: var(--ink);
     background: var(--paper);
@@ -29,13 +29,26 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     z-index: 2;
     height: var(--bar-height);
     padding: 0 clamp(18px, 2vw, 32px);
-    gap: 1.1rem;
+    gap: .5rem;
     background: var(--paper);
-    border-bottom: 2px solid;
+    border-bottom: 3px double;
     font-weight: 500;
     user-select: none;
 }
-.brand { height: 100%; padding: 0 .6rem; margin-left: -.6rem; font-weight: 700; letter-spacing: -.025em; white-space: nowrap; }
+.brand {
+    height: 100%;
+    padding: 0 .8rem;
+    margin-left: -.8rem;
+    font: 700 1em/1 "Helvetica Neue", Arial, sans-serif;
+    letter-spacing: -.025em;
+    white-space: nowrap;
+}
+.menus::before, #time::before {
+    content: "";
+    height: 1.05rem;
+    border-left: 1px solid var(--rule);
+}
+.menus::before { margin-right: .65rem; }
 .brand:focus-visible { outline-offset: -4px; }
 .brand:hover, body:has(#settings[open]) .brand { background: var(--ink); color: var(--paper); }
 .menus, .menus details { height: 100%; }
@@ -45,7 +58,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     display: grid;
     place-items: center;
     height: 100%;
-    padding: 0 1rem;
+    padding: 0 .85rem;
     cursor: pointer;
 }
 .menus summary::-webkit-details-marker { display: none; }
@@ -83,8 +96,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .menu button:disabled { cursor: default; opacity: .55; }
 .menu hr { border: 0; border-top: 1px dotted; margin: .25rem 0; }
-.clock { margin-left: auto; gap: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
-#weather { font-size: .92em; }
+.clock { margin-left: auto; gap: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#weather { font-size: .93em; }
+#time { display: flex; align-items: center; gap: 1rem; font: 600 .93em/1 var(--mono); letter-spacing: -.03em; }
 #temperature:not(:empty) { margin-left: .25em; font-weight: 600; }
 .workspace {
     position: relative;
@@ -100,40 +114,42 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     position: absolute;
     inset: 0 auto 0 0;
     width: var(--rail);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: clamp(0px, 3.7vh - 18px, 26px);
-    padding: clamp(10px, 5vh - 9px, 47px) 0 12px;
+    display: grid;
+    grid-auto-rows: clamp(64px, (100dvh - var(--bar-height) - 4dvh) / 8, 122px);
+    align-content: start;
+    padding: 2dvh 6px;
+    scrollbar-width: thin;
     overflow: auto;
     user-select: none;
 }
 .desk > * {
-    width: calc(100% - 12px);
-    padding: 9px 0;
+    min-width: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 6px;
     flex-shrink: 0;
-    font-size: .92rem;
+    font-size: clamp(.81rem, 1.1vw, .94rem);
     line-height: 1.2;
+    text-align: center;
     font-weight: 500;
     text-shadow: .2px 0;
     outline-offset: 0;
 }
-.desktop-icon {
+.desktop-icon { display: block; background: var(--icons) 0 0 / 500% 100% no-repeat; }
+.desk :is(.desktop-icon,svg) {
     width: var(--icon-size);
     height: var(--icon-size);
-    background: var(--icons) 0 0 / 500% 100% no-repeat;
+    flex: none;
     filter: drop-shadow(1px 0 var(--paper)) drop-shadow(-1px 0 var(--paper))
         drop-shadow(0 -1px var(--paper)) drop-shadow(0 1px var(--paper)) drop-shadow(2px 2px var(--ink));
 }
 [href="#experience"] .desktop-icon { background-position-x: 25%; }
 [href="#projects"] .desktop-icon { background-position-x: 50%; }
-[href="#notes"] .desktop-icon { background-position-x: 75%; }
-[href="#terminal"] .desktop-icon { background-position-x: 100%; }
+[href="#notes"] .desktop-icon, .notes-icon { background-position-x: 75%; }
+[href="#terminal"] .desktop-icon, .terminal-icon { background-position-x: 100%; }
 .desk > * > span:last-child {
     padding: 2px 5px;
     background: var(--paper);
@@ -233,7 +249,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     gap: 1.1rem;
 }
 .folder-head { padding: 1.65rem 1.6rem 1.3rem; }
-.folder-head svg, .intro svg { width: 58px; height: 58px; flex: none; }
+.folder-head svg, .folder-head .desktop-icon, .intro .desktop-icon { width: 58px; height: 58px; flex: none; }
 .folder-head h2, .intro h2 {
     margin: 0;
     font-size: clamp(1.25rem, 1.85vw, 1.68rem);
@@ -329,8 +345,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-height: 680px) and (min-width: 761px) {
     .viewer { top: 3vh; max-height: calc(100% - 6vh); }
     .pane { --pad: 24px; }
-    .desk { gap: 0; padding-top: 12px; }
-    .desk > * { padding-block: 6px; }
+    .desk > * { gap: 3px; }
     .entry { min-height: 3.1rem; }
 }
 @media (max-width: 900px) {
@@ -338,11 +353,13 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .pane { --pad: 24px; }
 }
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
-    :root { --bar-height: 42px; --rail-height: 98px; --mobile-rail: min(95vw, 480px); }
+    :root { --bar-height: 42px; --rail-height: 94px; --mobile-rail: min(99vw, 810px); --icon-size: 38px; }
     .workspace { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-height)); }
+    .brand { padding-inline: .55rem; margin-left: -.55rem; }
     .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px; }
     .menus summary { padding: 0 .5rem; }
-    .clock { gap: .72rem; }
+    .clock, #time { gap: .72rem; }
+    .menus::before { margin-right: .2rem; }
     .menus details { position: static; }
     .menu { left: auto; right: 12px; }
     .desk {
@@ -350,14 +367,13 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         width: var(--mobile-rail);
         height: var(--rail-height);
         flex-shrink: 0;
-        flex-direction: row;
-        justify-content: space-between;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
         gap: 2px;
         margin-inline: auto;
         padding: 8px 4px;
     }
-    .desk > * { width: auto; flex: 1 0 auto; padding: 0; gap: 4px; font-size: clamp(.6rem, 2.85vw, .78rem); }
-    .desktop-icon { width: 38px; height: 38px; }
+    .desk > * { gap: 4px; font-size: clamp(.67rem, 1.42vw, .78rem); justify-content: start; padding-top: 7px; }
     .desk > * > span:last-child { padding: 2px; }
     .viewer, .viewer.expanded {
         width: min(calc(100% - 28px), 565px);
@@ -379,12 +395,22 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .window-title { font-size: .93rem; gap: .5rem; }
     .folder-head, .intro { gap: 12px; }
     .folder-head { padding: 1.25rem 1rem 1rem; }
-    .folder-head svg, .intro svg { width: 46px; height: 46px; }
+    .folder-head svg, .folder-head .desktop-icon, .intro .desktop-icon { width: 46px; height: 46px; }
     .intro h2 { font-size: 1.55rem; }
     .folder-head p, .intro p { font-size: .93rem; }
     .entry { font-size: 1rem; }
     .pane { --pad: clamp(16px, 5vw, 28px); }
     .pane .reading h1 { font-size: 1.85rem; }
+}
+@media (max-width: 740px) {
+    :root { --rail-height: 158px; --mobile-rail: min(99vw, 464px); --icon-size: 36px; }
+    .desk { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 2px; }
+    .desk > * { font-size: clamp(.61rem, 2.8vw, .77rem); padding-top: 4px; gap: 3px; }
+}
+@media (max-height: 650px) and (max-width: 740px) {
+    :root { --rail-height: 131px; --icon-size: 28px; }
+    .desk { padding-block: 3px; }
+    .desk > * { gap: 1px; padding-top: 2px; font-size: .61rem; }
 }
 @media (max-width: 570px), (min-width: 761px) and (max-width: 925px) {
     .files.blog { --columns: minmax(0, 1fr) 7.5rem; }
@@ -399,6 +425,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 490px) {
     .menu-bar { padding-inline: 10px; gap: .25rem; }
+    .menus::before { margin-right: .1rem; }
+    #time::before { display: none; }
     .menus summary { padding-inline: .43rem; }
     .clock { flex-direction: column-reverse; align-items: end; gap: 1px; font-size: .8rem; }
     #weather { font-size: .86em; }

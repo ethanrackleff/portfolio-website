@@ -151,8 +151,7 @@ const resume = {
         {
             name: "Arch Linux for E Ink",
             art: "eink",
-            url: "https://github.com/ethanrackleff/dotfiles",
-            linkLabel: "GitHub README",
+            url: "https://github.com/ethanrackleff/lifefiles",
             story: "On an E Ink monitor, a full-screen refresh interrupts whatever you’re reading. I built a grayscale setup for my laptop that cut those refreshes by 60%.",
             notes: [
                 "I used Bash scripts to switch the desktop and editor color schemes together. The configuration was designed to reduce eye strain and distractions.",
@@ -172,6 +171,8 @@ const resume = {
             name: "Guitar distortion circuit",
             date: "Colgate · COSC 255",
             art: "circuit",
+            url: "https://github.com/colgate-cosc255-fall25/assign2-ethan-and-erik",
+            private: true,
             story: "Turning one knob on our breadboard changed both the volume and the amount of distortion. My lab partner and I wanted a warmer guitar sound without a big jump in volume.",
             notes: [
                 "We built the circuit for Analog Music Effects in Colgate’s COSC 255 course. We used an op-amp and high-pass and low-pass filters to shape the signal.",

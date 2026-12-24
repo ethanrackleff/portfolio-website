@@ -1,6 +1,3 @@
-.files.notes { --columns: minmax(0, 1fr) 8rem; }
-.files.notes .app-entry small { font-family: var(--sans); font-weight: 600; }
-.grid .app-entry svg { width: 62px; }
 .viewer:has(#documents[data-app]):not(.expanded) { height: min(78dvh, 660px); }
 @media (min-width: 761px) and (aspect-ratio > 6/5) {
     .viewer:has(#documents[data-app]):not(.expanded) { width: min(78vw, 1020px); }

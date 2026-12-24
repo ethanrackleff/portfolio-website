@@ -22,6 +22,14 @@
         const now = new Date();
         time.textContent = clock.format(now);
         time.dateTime = now.toISOString();
+        if (station === "edinburgh" || station === "stowe") {
+            const parts = clock.formatToParts(now);
+            const minutes = Number(parts.find(p => p.type === "minute").value);
+            const hours = Number(parts.find(p => p.type === "hour").value);
+            const face = document.querySelector(".terrain").style;
+            face.setProperty("--minute-hand", minutes * 6 + "deg");
+            face.setProperty("--hour-hand", hours * 30 + minutes / 2 + "deg");
+        }
         time.title = locations[station][0] + " · " + now.toLocaleDateString("en-US", {
             timeZone: locations[station][3], weekday: "long", month: "long", day: "numeric",
         });

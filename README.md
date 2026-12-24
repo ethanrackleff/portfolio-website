@@ -2,13 +2,15 @@
 
 Open `index.html` directly in a browser. The desktop works offline without a build step. The current temperature is the only live data request.
 
-Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and notes. Use Go to open Blog, Notes, Terminal or a résumé section. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. Use Go to open a folder, an application or a résumé section. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
 Click **Settings** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Colgate is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-The wallpaper and all five desktop icons are drawn for each place. Watch birds over Colgate, a small boat passing Mount Fuji, shimmering windows and bridge lights on the New York waterfront, bats over Austin, stars in Blairstown, gulls over the Golden Gate, birds above Edinburgh Castle or snow over Stowe’s church and ski trails.
+The eight desktop icons follow the selected palette. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate. The Notes and Terminal windows reuse their desktop icons.
+
+The clock towers in Edinburgh and Stowe show the local time. Watch birds over Colgate, a small boat passing Mount Fuji, shimmering windows and bridge lights on the New York waterfront, bats over Austin, stars in Blairstown, gulls over the Golden Gate, birds above Edinburgh Castle or snow over Stowe’s church and ski trails.
 
 Click the landscape for extra movement, or move the cursor across it to leave a short trail. Turn off **Animate wallpaper** to stop both. A local file preview starts animated. A hosted copy follows the device’s reduced motion preference until you set the switch yourself.
 
@@ -16,13 +18,13 @@ The menu bar shows the selected place’s temperature in Fahrenheit and its loca
 
 ## Projects and Experience
 
-Projects pairs each build with an original two-color illustration. The GitHub links open public repositories. The E Ink repository currently contains a README. The guitar circuit was coursework in a private repository. Experience includes company and product links, plus the Colgate research abstract.
+Projects and Experience use matching pixel icons. The E Ink configuration links to [lifefiles](https://github.com/ethanrackleff/lifefiles). The guitar circuit links to its private course repository and requires access. Experience includes company and product links, plus the Colgate research abstract.
 
 Open individual notes for technical details, or choose **Show all notes** in Experience. The terminal prints the same entries with all the notes expanded. Edit the entries in `script.js`. The work pages use `portfolio.js`, `work.css`, the small symbols in `index.html` and the SVG artwork in `illustrations/`.
 
-## Applications in Notes
+## Desktop applications
 
-Open **Bikes**, **Favorite Routes** or **Gear** from Notes, the File menu or the terminal. All three run locally and follow the selected theme.
+Open **Bikes**, **Favorite Routes** or **Gear** from the desktop, the Go menu or the terminal. All three run locally and follow the selected theme.
 
 **Bikes** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. Ride notes opens the text from `content/bikes.md`. The Strava link opens Ethan’s athlete profile in a new tab.
 
@@ -62,7 +64,7 @@ Typing `rm -rf .` in this website’s simulated terminal runs a drawing effect i
 
 ## Design
 
-`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds five 32-pixel icons in desktop order. The themed pointers in `cursors/` include the black-and-white Colgate torch, a calligraphy brush, a New York terminal block, an Austin road bike, the Blair Academy shield, fog over the bay and crossed skis. The script `weather.js` updates the temperature.
+`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds 32-pixel sprites for Blog, Experience, Projects, Notes and Terminal. The three other applications use symbols in `index.html`. The themed pointers in `cursors/` include the black-and-white Colgate torch, a calligraphy brush, a New York terminal block, an Austin road bike, the Blair Academy shield, fog over the bay and crossed skis. The script `weather.js` updates the temperature.
 
 `bikes.js` handles the inspector and `bike-model.js` draws its geometry. `gear.js` renders hardware and its floating notes. `apps.css` and `gear.css` handle the layouts.
 

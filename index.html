@@ -27,6 +27,48 @@
             <feFlood style="flood-color:var(--ink)"/>
             <feComposite in2="marks" operator="in"/>
         </filter>
+        <g id="land-hamilton">
+            <path class="light" d="M567 377h9v9h-9Z"/>
+            <path d="M569 371h5v4h-5Zm-1 4h7v1h-7Zm-6 0h5v1h-5Z"/>
+            <path class="light" d="M669 395l31 17h24l33 6h18v3h-82l-24-16Z"/>
+            <path d="M697 411h27v1h-27Zm27 1h8v1h-8Zm8 2h9v1h-9Zm11 1h5v1h-5Zm-48 6h18v1h-18Zm21 0h29v1h-29Z"/>
+        </g>
+        <g id="land-japan">
+            <path d="M721 299h13l-6 17-13 16-7 14h-22l11-16 16-16Z"/>
+            <path class="light" d="M722 301h11v1h-11Zm-1 2h11v1h-11Zm-1 2h11v1h-11Zm-1 2h11v1h-11Zm-1 2h11v1h-11Zm-2 3h12v1h-12Zm-2 3h13v1h-13Zm-2 3h12v1h-12Zm-3 3h13v1h-13Zm-4 3h14v1h-14Zm-3 3h14v1h-14Zm-3 4h14v1h-14Zm-3 4h15v1h-15Zm-3 4h14v1h-14Zm-2 4h14v1h-14Z"/>
+        </g>
+        <g id="land-blairstown">
+            <path d="M468 358h7v-2h12v-2h10v-2h10v2h-9v1h-10v2h-11v2h-9Zm17 2h9v-2h10v-1h3v2h-11v2h-11Zm-34 6h6v-2h6v1h-5v2h-7Z"/>
+        </g>
+        <pattern id="stone" width="4" height="4" patternUnits="userSpaceOnUse">
+            <path d="M0 0h1v1H0Zm2 2h1v1H2Z"/>
+        </pattern>
+        <g id="land-austin">
+            <path fill="url(#stone)" d="M218 404l16-8 20-3 9-6 13-3 5-15v36Z M842 382l16 14 14 10h-30Z"/>
+            <path d="M242 360h13v-1h12v-1h16v1h-15v1h-12v1h-14Zm16 4h11v-1h13v1h-12v1h-12Zm22 5h1v28h-1Zm-15 31h15v1h-15Zm-36 4h29v1h-29Zm588-46h17v1h14v1h-15v-1h-16Zm7 5h16v1h-16Z"/>
+        </g>
+        <g id="land-newYork">
+            <path class="light" d="M272 379h14v27h-14Z"/>
+            <path fill="url(#stone)" d="M273 381h10v24h-10Z"/>
+            <path d="M258 363h18v1h-18Zm7 4h11v1h-11Zm6 11h19v1h-19Zm2 3h12v1h-12Zm1 1h1v20h-1Zm9 0h1v23h-1Zm-11 22h15v1h-15Zm-2 4h18v1h-18Zm-15 3h29v1h-29Z"/>
+        </g>
+        <g id="land-sausalito">
+            <path d="M233 326h9v-3h6v-2h7v-3h6v-2h3v-3h8v-2h5v8h11v2h11v2h10v1h-17v1h-13v-1h-15v1h-18v2h-13Zm13 4h22v1h-22Zm26-2h14v1h-14Z"/>
+            <path class="light" d="M253 323h6v-2h5v-2h2v-3h4v1h-2v3h-3v2h-4v2h-8Zm16-1h6v1h-6Zm4-7h2v2h-2Zm7 6h5v1h-5Z"/>
+        </g>
+        <g id="tower-hands">
+            <path d="M-1 1V-11H1V1Z" style="transform: rotate(var(--minute-hand, 30deg))"/>
+            <path d="M-1 1V-8H1V1Z" style="transform: rotate(var(--hour-hand, 300deg))"/>
+            <rect x="-1.5" y="-1.5" width="3" height="3"/>
+        </g>
+        <g id="land-stowe" transform="translate(647.5 220.5)">
+            <circle r="9.6"/>
+            <use href="#tower-hands" class="light" transform="scale(.75)"/>
+        </g>
+        <g id="land-edinburgh" transform="translate(804.5 280.5)">
+            <circle class="light" r="12"/>
+            <use href="#tower-hands"/>
+        </g>
         <symbol id="work-search" viewBox="0 0 32 32">
             <path d="M1 4h26v11h-2V10H3v14h9v2H1Z"/>
             <path class="light" d="M4 6h2v2H4zm4 0h2v2H8Zm4 0h2v2h-2Z"/>
@@ -78,11 +120,6 @@
             <path d="M3 0h12v1h2v2h2v2h2v19H3Z"/>
             <path class="light" d="M5 2h9v6h5v14H5Zm11 2h1v1h2v1h-3Z"/>
         </symbol>
-        <symbol id="notebook-header" viewBox="0 0 24 24">
-            <path d="M4 1h18v22H4Z"/>
-            <path class="light" d="M6 3h14v18H6Z"/>
-            <path d="M2 5h6v2H2zm0 6h6v2H2zm0 6h6v2H2zm8-11h8v2h-8zm0 4h6v1h-6Z"/>
-        </symbol>
         <symbol id="sheet" viewBox="0 0 24 24">
             <use href="#page"/>
             <path d="M7 6h5v1H7zm0 4h10v1H7zm0 3h10v1H7zm0 3h8v1H7zm0 3h6v1H7Z"/>
@@ -102,6 +139,12 @@
             <path d="M5 15h6v1h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1v-6h2v-2h2ZM4 18v2H3v3h2v2h6v-2h2v-4h-2v-2H5v1Zm17-3h6v1h2v2h2v6h-2v2h-2v1h-6v-1h-2v-2h-2v-6h2v-2h2Zm0 2v1h-2v6h2v1h6v-1h2v-6h-2v-1Z" fill-rule="evenodd"/>
             <path d="M7 9h7v2h-2v1h8v-1h-1V8h6v2h-4v2h1v3h1v3h1v2h1v2h-2v-2h-1v-2h-1v-2h-1v1h-1v2h-1v2h-1v1H7v-3h1v-2h1v-3h1v-3H7Zm6 5 3 5 3-5Zm-1 2-2 4h4Z" fill-rule="evenodd"/>
         </symbol>
+        <symbol id="gear-icon" viewBox="0 0 32 32">
+            <path d="M4 4h24v1h1v18h2v4H1v-4h2V5h1Z"/>
+            <path class="light" d="M5 6h22v16H5ZM3 24h9v1h8v-1h9v1H3Z"/>
+            <path d="M7 8h18v12H7Z"/>
+            <path class="light" d="M9 18v-2h2v-2h2v-2h2v2h2v2h2v-2h2v2h2v2ZM19 10h3v3h-3Z"/>
+        </symbol>
         <symbol id="routes-icon" viewBox="0 0 32 32">
             <path d="M1 6h3V5h3V4h3V3h2v1h3v1h3v1h3V5h3V4h3V3h4v23h-3v1h-3v1h-3v1h-2v-1h-3v-1h-3v-1h-3v1H8v1H5v1H1Z"/>
             <path class="light" d="M3 8h3V7h3V6h1v18H7v1H4v1H3Zm9-2h2v1h3v1h3v18h-2v-1h-3v-1h-3Zm10 2h3V7h3V6h1v18h-3v1h-3v1h-1Z"/>
@@ -115,12 +158,6 @@
         </symbol>
         <symbol id="art-reading-a-route" viewBox="0 0 32 32">
             <path d="M1 25h2v-3h2v-3h2v-3h2v-3h2v-3h2V7h2V4h2v3h2v3h2v3h2v3h2v-2h2v3h1v3h2v3h1v4H1Zm4 0h17v-4h-2v-3h-2v-3l-2 2-2-1-3 2v-3L5 24Zm8-12v1l3-1 3 1-3-6Zm11 12h5l-3-6-2 1Z" fill-rule="evenodd"/>
-        </symbol>
-        <symbol id="terminal-monitor" viewBox="0 0 32 32">
-            <path d="M3 3h26v1h2v21h-2v1H19v2h5v2H8v-2h5v-2H3v-1H1V4h2Z"/>
-            <path class="light" d="M3 5h26v19H3Z"/>
-            <path d="M5 7h22v13H5ZM21 21h4v2h-4Z"/>
-            <path class="light" d="M9 9h2v2h2v2h2v2h-2v2h-2v1H9v-2h2v-1h1v-2h-1v-2H9Zm7 7h7v2h-7Z"/>
         </symbol>
     </svg>
 
@@ -156,6 +193,7 @@
     <div class="workspace">
         <div class="wallpaper" aria-hidden="true">
             <img src="scenes/hamilton.png" alt="">
+            <svg class="terrain" viewBox="0 0 880 550" preserveAspectRatio="none"><use/></svg>
             <canvas width="880" height="550"></canvas>
         </div>
         <nav class="desk" aria-label="Desktop">
@@ -163,6 +201,9 @@
             <a href="#experience"><span class="desktop-icon" aria-hidden="true"></span><span>Experience.md</span></a>
             <a href="#projects"><span class="desktop-icon" aria-hidden="true"></span><span>Projects.md</span></a>
             <a href="#notes"><span class="desktop-icon" aria-hidden="true"></span><span>Notes</span></a>
+            <a href="#bikes"><svg aria-hidden="true"><use href="#art-leaving-the-screen"/></svg><span>Bikes</span></a>
+            <a href="#routes"><svg aria-hidden="true"><use href="#routes-icon"/></svg><span>Favorite Routes</span></a>
+            <a href="#gear"><svg aria-hidden="true"><use href="#gear-icon"/></svg><span>Gear</span></a>
             <a href="#terminal" aria-label="Open terminal"><span class="desktop-icon" aria-hidden="true"></span><span>Terminal</span></a>
         </nav>
         <main class="viewer" aria-labelledby="window-title">
@@ -174,7 +215,7 @@
             <div class="pane" id="documents" tabindex="-1"></div>
             <section class="pane terminal" aria-label="Portfolio terminal" hidden>
                 <div class="intro">
-                    <svg aria-hidden="true"><use href="#terminal-monitor"/></svg>
+                    <span class="desktop-icon terminal-icon" aria-hidden="true"></span>
                     <div>
                         <h2>Ethan Rackleff</h2>
                         <p>Welcome to my portfolio.</p>

@@ -4,6 +4,9 @@
     const pen = canvas.getContext("2d");
     const { width, height } = canvas;
     const flock = [[0, 0, 7], [-23, -11, 6], [-47, 9, 5]];
+    const flightPaths = {
+        hamilton: [675, 126, 64], japan: [675, 213, 51], sausalito: [731, 151, 61], edinburgh: [685, 154, 63],
+    };
     const stars = [[622, 155], [754, 113], [706, 48], [833, 82], [531, 55], [399, 122]];
     const cityWindows = [
         [310,392], [326,386], [340,396], [352,379], [361,389], [379,382], [392,401],
@@ -24,6 +27,15 @@
         [445, 266], [481, 287], [517, 300], [553, 307], [589, 309],
         [625, 304], [661, 294], [697, 278], [733, 257], [769, 232],
     ];
+    const waterlines = {
+        hamilton: new Path2D("M108 431H880V477L845 497 724 550H568L382 508 280 477 110 459Z"),
+        japan: new Path2D("M0 371L251 354H880V492L801 499 792 550H437L212 490 0 451Z"),
+        newYork: new Path2D("M0 420H880V550H0Z"),
+        austin: new Path2D("M0 414H840L681 550H0Z"),
+        blairstown: new Path2D("M152 454L322 411 456 391 696 409 797 452 766 486 719 479 705 550H331L164 477Z"),
+        sausalito: new Path2D("M0 331H434V343H482V316H691V354H765L788 363 687 416 611 446 542 448 505 484 300 468 0 512Z "
+            + "M303 411h28v40h-28Z M570 369h39v59h-39Z M630 329h20v32h-20Z"),
+    };
     const boat = new Image();
     let theme, ink, paper, start, frame;
     let lastPaint = 0;
@@ -41,14 +53,21 @@
         pixel(x, y - r, 1, 2 * r + 1);
     }
 
+    function flightHeight(x) {
+        const [tower, spread, clearance] = flightPaths[theme];
+        const approach = Math.min(1, Math.abs(x - tower) / spread);
+        return clearance + (120 - clearance) * Math.sin(approach * Math.PI / 2) ** 2;
+    }
+
     function birds(x, y, t, spread = 1, count = flock.length) {
+        pen.fillStyle = ink;
         for (let i = 0; i < count; i++) {
             const [dx, dy, span] = flock[i];
             const beat = t * (5.8 + i / 4) + i;
-            const lift = Math.sin(beat * .45) < -.55 ? 3 : 1 + Math.sin(beat) * 3;
+            const wing = Math.sin(beat * .45) < -.55 ? 3 : 1 + Math.sin(beat) * 3;
+            const lift = wing < 0 ? Math.min(-1.3, wing) : Math.max(1.3, wing);
             const cx = Math.round(x + dx * spread);
-            const cy = Math.round(y + dy * spread + Math.sin(beat / 3) * 3);
-            pen.fillStyle = theme === "japan" && Math.hypot(cx - 678, cy - 104) < 40 ? paper : ink;
+            const cy = Math.round(Math.min(y, flightHeight(cx)) + dy * spread * .8 + Math.sin(beat / 3) * 3);
             for (let j = 0; j <= span; j++) {
                 const rise = lift * Math.sin(j / span * Math.PI / 2);
                 pixel(cx - j, cy - rise, 1, span > 5 ? 2 : 1);
@@ -58,6 +77,9 @@
     }
 
     function ripple(x, y, age) {
+        if (age >= 2.25) return;
+        pen.save();
+        pen.clip(waterlines[theme], "evenodd");
         for (const delay of [0, .6]) {
             const t = (age - delay) / 1.65;
             if (t < 0 || t >= 1) continue;
@@ -69,28 +91,28 @@
                 pixel(x + i, y + dy);
             }
         }
+        pen.restore();
     }
 
     function water(t, left, top, span, depth) {
+        pen.save();
+        pen.clip(waterlines[theme], "evenodd");
         for (let i = 0; i < 18; i++) {
             const x = left + i * 137 % span + Math.sin(t + i) * 8;
             const y = top + i * 89 % depth;
             const length = Math.round(6 + 6 * Math.sin(t * 1.4 + i));
             if (length) pixel(x, y, length);
         }
+        pen.restore();
     }
 
     function lake(t) {
         const japan = theme === "japan";
         const x = (t * 26 + (japan ? 655 : 562)) % 987 - 56;
-        if (x > 184) birds(x, 106 + Math.sin(t * .32) * 12, t, 1, japan ? 2 : 3);
-        pen.fillStyle = ink;
+        birds(x, (japan ? 87 : 103) + Math.sin(t * .32) * 11, t, 1, japan ? 2 : 3);
         water(t, 376, 440, 370, 54);
         const cycle = Math.floor(t / 7);
         ripple(510 + 78 * Math.sin(cycle * 2), 468 + cycle % 3 * 10, t % 7);
-        if (japan && boat.naturalWidth) {
-            pen.drawImage(boat, Math.round(520 + 98 * Math.sin(.4 - t * .048)), 401 + Math.round(Math.sin(t * 1.2)));
-        }
     }
 
     function winter(t) {
@@ -99,11 +121,11 @@
             const h = (t * 13 + i * 31) % 78;
             const wind = h * .42 + Math.sin(h / 10 - t) * 4;
             const spread = Math.sin(i * 81) * (3 + h * .12);
-            if (i % 6 >= h / 16) pixel(561 - wind + spread, 309 - h, 2, 2);
+            if (i % 6 >= h / 16) pixel(561 - wind + spread, 310 - h, 2, 2);
         }
         for (let i = 0; i < 76; i++) {
             const layer = i % 4;
-            const x = 164 + (i * 137 + t * (4 + layer) + 8 * Math.sin(t + i) + width) % (width - 164);
+            const x = (i * 137 + t * (4 + layer) + 8 * Math.sin(t + i) + width) % width;
             const y = (i * 93 + t * (12 + layer * 6)) % height;
             if (layer === 3) {
                 pen.fillStyle = ink;
@@ -132,7 +154,7 @@
             pen.fillStyle = ink;
             sparkle(x, y, size);
         });
-        meteor(580 + Math.cos(Math.floor(t / 11) * 3) * 173, 38, t % 11);
+        meteor(500 + Math.cos(Math.floor(t / 11) * 3) * 140, 38, t % 11);
         water(t, 351, 420, 375, 70);
     }
 
@@ -180,7 +202,7 @@
             const x = 673 + 24 * Math.sin(age * .58) + 7 * i;
             const y = 374 - age * 24 + Math.cos(i * 4 + age) * 7;
             if (Math.hypot(x - 684, y - 207) > 67 && y < 156) continue;
-            const lift = Math.round(Math.sin(age * 10) * 3);
+            const lift = Math.round(Math.sin(age * 10) * 3) || 1;
             pixel(x, y, 2, 2);
             for (const side of [-1, 1]) {
                 for (let j = 1; j <= 5; j++) pixel(x + side * j, y - lift * j / 5, 1, j < 4 ? 2 : 1);
@@ -190,12 +212,12 @@
 
     function bay(t) {
         water(t, 332, 352, 318, 69);
-        const x = (t * 22 + 440) % 760 + 160;
+        const x = (t * 22 + 656) % 987 - 56;
         birds(x, 122 + Math.sin(t * .37) * 13, t, 1, 2);
     }
 
     function edinburgh(t) {
-        const x = (t * 19 + 222) % 734 + 190;
+        const x = (t * 19 + 468) % 987 - 56;
         birds(x, 112 + Math.sin(t * .23) * 15, t, .9, 2);
     }
 
@@ -218,7 +240,7 @@
                 sparkle(wx, wy, 2);
             }
             pen.globalAlpha = 1;
-        } else if (theme === "blairstown") meteor(x, y, age);
+        } else if (theme === "blairstown") meteor(Math.min(x, 646), Math.min(y, 94), age);
         else if (theme === "stowe" || theme === "austin") {
             pen.fillStyle = theme === "stowe" ? paper : ink;
             for (let i = 0; i < 18; i++) {
@@ -229,11 +251,8 @@
     }
 
     function overWater(x, y) {
-        if (theme === "japan") return y > 350 && y < 512;
-        if (theme === "hamilton") return y > 425 && y < 508 && x > 292;
-        if (theme === "sausalito") return y > 322 && y < 444 && x < 725;
-        if (theme === "blairstown") return y > 407 && y < 510 && x > 260 && x < 785;
-        return (theme === "austin" || theme === "newYork") && y > 415;
+        const area = waterlines[theme];
+        return area && pen.isPointInPath(area, x, y, "evenodd");
     }
 
     function trace({ x, y, time, id }, t) {
@@ -281,6 +300,8 @@
             pixel(x - 4, y, 2);
         } else if (overWater(x, y)) {
             if (id % 2) return;
+            pen.save();
+            pen.clip(waterlines[theme], "evenodd");
             const r = Math.round(4 + age * 18);
             for (let i = -r; i <= r; i++) {
                 if (size === 1 && i % 3) continue;
@@ -291,6 +312,7 @@
                 pixel(x + i, y - dy);
                 pixel(x + i, y + dy);
             }
+            pen.restore();
         } else {
             x += 4 * Math.sin(id + age * 5);
             y -= age * 20;
@@ -307,11 +329,15 @@
         lastPaint = now;
         pen.clearRect(0, 0, width, height);
         pen.fillStyle = ink;
-        animations[theme](t * .74);
+        const elapsed = t * .74;
+        animations[theme](elapsed);
         clicks = clicks.filter(click => t - click.time < (click.flight ? 32 : 3));
         for (const click of clicks) respond(click, t);
         trail = trail.filter(point => t - point.time < 1);
         for (const point of trail) trace(point, t);
+        if (theme === "japan" && boat.naturalWidth) {
+            pen.drawImage(boat, Math.round(520 + 98 * Math.sin(.4 - elapsed * .048)), 401 + Math.round(Math.sin(elapsed * 1.2)));
+        }
     }
 
     function animate(now) {
@@ -357,7 +383,7 @@
     scene.addEventListener("click", event => {
         if (!frame) return;
         const point = position(event);
-        const flight = ["hamilton", "japan", "sausalito", "edinburgh"].includes(theme) && !overWater(point.x, point.y);
+        const flight = theme in flightPaths && !overWater(point.x, point.y);
         clicks.push({ ...point, flight });
         if (clicks.length > 4) clicks.shift();
     });
