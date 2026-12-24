@@ -1,0 +1,38 @@
+[
+  {
+    "key": "frame",
+    "name": "Frameset",
+    "title": "SuperSix EVO 5",
+    "copy": "Black carbon, white lettering and a low front end. The stem sits directly on the headset cover with no spacers."
+  },
+  {
+    "key": "wheels",
+    "name": "Wheels",
+    "title": "Vision SC45",
+    "copy": "The carbon rims are 45 mm deep. Look through the spokes on the other side to see the disc brake rotors."
+  },
+  {
+    "key": "drive",
+    "name": "Drivetrain",
+    "title": "Shimano 105 Di2",
+    "copy": "Electronic shifting, two chainrings and a 12-speed cassette. Press Pedal to follow the crank and both wheels in motion."
+  },
+  {
+    "key": "edge",
+    "name": "Computer",
+    "title": "Garmin Edge 550",
+    "copy": "Mounted out front, between the hoods. The Edge puts the route, ride data and alerts from the rear radar in one place."
+  },
+  {
+    "key": "radar",
+    "name": "Rear radar",
+    "title": "Garmin Varia RearVue 820",
+    "copy": "The radar and tail light sit behind the seatpost. Approaching traffic shows up on the Edge at the handlebars."
+  },
+  {
+    "key": "bottles",
+    "name": "Bottles",
+    "title": "Elite bottles × 2",
+    "copy": "Two lightweight black bottles with high-flow valves. One sits on the seat tube and the other follows the down tube."
+  }
+]

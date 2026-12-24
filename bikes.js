@@ -1,43 +1,42 @@
+const bikeMounts = {
+    frame: {
+        at: [532,471,16],
+        view: { yaw: -0.3, pitch: 0.13, zoom: 1.36, center: [476,460,0] },
+        icon: "M3 17 8 7 14 17H3L8 7H19L14 17M17 4 22 17M5 5H10",
+    },
+    wheels: {
+        at: [835,457,7],
+        view: { yaw: -2.64, pitch: 0.17, zoom: 1.44, center: [711,567,0] },
+        icon: "M12 2A10 10 0 1 1 11.99 2M12 3V21M3 12H21M6 6 18 18M6 18 18 6",
+    },
+    drive: {
+        at: [405,615,41],
+        view: { yaw: -0.25, pitch: 0.18, zoom: 2.22, center: [339,606,22] },
+        icon: "M10 5A7 7 0 1 1 9.99 5M10 12H22M10 9V15M10 2V5M3 5 5 7M1 12H3M3 19 5 17M10 19V22M15 17 17 19M15 7 17 5",
+    },
+    edge: {
+        at: [701,297,0],
+        view: { yaw: 1.24, pitch: 1.14, zoom: 5, center: [699,299,0] },
+        icon: "M6 2H18V22H6ZM9 6H15V14H9ZM10 18H14",
+    },
+    radar: {
+        at: [285,301,6],
+        view: { yaw: 1.23, pitch: 0.15, zoom: 4.32, center: [295,303,0] },
+        icon: "M10 3H15V21H10ZM11 8H14M6 7Q2 12 6 17M19 7Q23 12 19 17",
+    },
+    bottles: {
+        at: [505,461,19],
+        view: { yaw: -0.29, pitch: 0.21, zoom: 2.53, center: [460,485,0] },
+        icon: "M5 6H11L12 9V21H4V9ZM5 3H11M7 2H9M15 6H20L21 9V21H15ZM15 3H20M5 12H11M16 12H20",
+    },
+};
+if (typeof module !== "undefined") module.exports = bikeMounts;
+
 function mountBikes(host) {
     const home = { yaw: -.16, pitch: .09, zoom: 1, center: [464,498,0] };
-    const parts = [
-        {
-            name: "Frameset", title: "SuperSix EVO 5", at: [532,471,16],
-            copy: "Black carbon, white lettering and a low front end. The stem sits directly on the headset cover with no spacers.",
-            view: { yaw: -.3, pitch: .13, zoom: 1.36, center: [476,460,0] },
-            icon: "M3 17 8 7 14 17H3L8 7H19L14 17M17 4 22 17M5 5H10",
-        },
-        {
-            name: "Wheels", title: "Vision SC45", at: [835,457,7],
-            copy: "The carbon rims are 45 mm deep. Look through the spokes on the other side to see the disc brake rotors.",
-            view: { yaw: -2.64, pitch: .17, zoom: 1.44, center: [711,567,0] },
-            icon: "M12 2A10 10 0 1 1 11.99 2M12 3V21M3 12H21M6 6 18 18M6 18 18 6",
-        },
-        {
-            name: "Drivetrain", title: "Shimano 105 Di2", at: [405,615,41],
-            copy: "Electronic shifting, two chainrings and a 12-speed cassette. Press Pedal to follow the crank and both wheels in motion.",
-            view: { yaw: -.25, pitch: .18, zoom: 2.22, center: [339,606,22] },
-            icon: "M10 5A7 7 0 1 1 9.99 5M10 12H22M10 9V15M10 2V5M3 5 5 7M1 12H3M3 19 5 17M10 19V22M15 17 17 19M15 7 17 5",
-        },
-        {
-            name: "Computer", title: "Garmin Edge 550", at: [701,297,0],
-            copy: "Mounted out front, between the hoods. The Edge puts the route, ride data and alerts from the rear radar in one place.",
-            view: { yaw: 1.24, pitch: 1.14, zoom: 5, center: [699,299,0] },
-            icon: "M6 2H18V22H6ZM9 6H15V14H9ZM10 18H14",
-        },
-        {
-            name: "Rear radar", title: "Garmin Varia RearVue 820", at: [285,301,6],
-            copy: "The radar and tail light sit behind the seatpost. Approaching traffic shows up on the Edge at the handlebars.",
-            view: { yaw: 1.23, pitch: .15, zoom: 4.32, center: [295,303,0] },
-            icon: "M10 3H15V21H10ZM11 8H14M6 7Q2 12 6 17M19 7Q23 12 19 17",
-        },
-        {
-            name: "Bottles", title: "Elite bottles × 2", at: [505,461,19],
-            copy: "Two lightweight black bottles with high-flow valves. One sits on the seat tube and the other follows the down tube.",
-            view: { yaw: -.29, pitch: .21, zoom: 2.53, center: [460,485,0] },
-            icon: "M5 6H11L12 9V21H4V9ZM5 3H11M7 2H9M15 6H20L21 9V21H15ZM15 3H20M5 12H11M16 12H20",
-        },
-    ];
+    const parts = desktopData.bikeParts.map(({ key, name, title, copy }) => ({
+        key, name, title, copy, ...bikeMounts[key],
+    }));
     const bar = host.previousElementSibling;
     bar.insertAdjacentHTML("beforeend", `
         <h2>Cannondale SuperSix EVO 5</h2>
@@ -65,14 +64,16 @@ function mountBikes(host) {
     const heading = $(".bike-description h4"), text = $(".bike-description p");
     const controls = Object.fromEntries([...host.querySelectorAll("[data-action]")].map(b=>[b.dataset.action,b]));
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    const model = createBikeModel(canvas);
+    const sections = Object.fromEntries(parts.map(({ key }, index) => [key, index + 1]));
+    const model = createBikeModel(canvas, sections);
     const camera = { ...home, phase: 0 };
     const tau = Math.PI*2;
     const clamp = (x,a,b) => Math.max(a,Math.min(b,x));
     let selected, hover, drag, project, transition, frame, last = 0, spin = false, pedal = false;
     const buttons = parts.map(part => {
         const button = document.createElement("button");
-        button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${part.icon}"/></svg>${part.name}`;
+        button.innerHTML = `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${part.icon}"/></svg>`;
+        button.append(part.name);
         button.setAttribute("aria-label", "Inspect " + part.title);
         button.onclick = () => inspect(part);
         button.onpointerenter = e => { if(e.pointerType !== "touch") preview(part); };

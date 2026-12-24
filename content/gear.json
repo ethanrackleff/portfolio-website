@@ -1,0 +1,42 @@
+[
+  {
+    "key": "macbook-pro",
+    "title": "MacBook Pro",
+    "model": "mac"
+  },
+  {
+    "key": "thinkpad-yoga",
+    "title": "ThinkPad Yoga",
+    "model": "yoga"
+  },
+  {
+    "key": "dasung-paperlike-103",
+    "title": "DASUNG Paperlike 103",
+    "model": "paper"
+  },
+  {
+    "key": "light-phone-iii",
+    "title": "Light Phone III",
+    "model": "light"
+  },
+  {
+    "key": "boox-palma-3",
+    "title": "BOOX Palma 3",
+    "model": "palma"
+  },
+  {
+    "key": "remarkable-paper-pro",
+    "title": "reMarkable Paper Pro",
+    "model": "tablet"
+  },
+  {
+    "key": "game-boy-color",
+    "title": "Game Boy Color",
+    "model": "game"
+  },
+  {
+    "key": "t45-incandescent-bulb",
+    "title": "T45 Incandescent Bulb",
+    "model": "bulb"
+  }
+]

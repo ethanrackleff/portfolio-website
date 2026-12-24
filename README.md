@@ -38,14 +38,30 @@ The map combines simplified [City of Austin trails](https://services.arcgis.com/
 
 **Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Use **Spin** at the bottom left to pause or resume automatic rotation. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
 
+## Editing from Notion
+
+In **Side Projects → Portfolio Website → Portfolio editor**, open a row to edit its copy. Run `$portfolio-sync` in this checkout to bring changes into Workstation. Only rows set to **Draft** are skipped. Blank and **Ready** are included. The skill leaves a local diff for review. Missing rows never remove files. The deployed site reads the generated bundle and has no Notion credentials or live dependency.
+
+| Section | What to enter |
+| --- | --- |
+| Blog | Title, Published date and post body |
+| Notes | Title and Markdown body |
+| Gear | Product name, role under Label, description and optional reference |
+| Bikes | Product name, part under Label, short description and mounting details under Render notes |
+| Terminal | Lowercase command name and its response. Built-in entries describe `help name`. |
+| Projects and Experience | Story and bullet notes, optional date line, public link and role |
+| Favorite Routes and Places | Public route stops or weather location. Geometry and scenery require code changes. |
+
+Keep existing keys. You can leave a new key blank. New hardware uses [the Gear skill](.agents/skills/render-gear/SKILL.md) or [the bike skill](.agents/skills/render-bike-part/SKILL.md) for geometry and interaction. [The sync skill](.agents/skills/portfolio-sync/SKILL.md) compares page edits with its tracked checkpoint, checks for conflicts and rebuilds the local content. Review and commit the checkpoint with its changes. Run `node --test scripts/*.test.mjs` to check the importer.
+
 ## Content
 
 The three sample essays, their dates and the four interest notes are filler for design review. Replace or remove them before publishing. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
 
 - Edit Projects and Experience in `script.js`. About, Activities, Interests and Skills are Markdown files under `content/`. Notes, File and Terminal read the same entries.
-- Edit `content/Gear.md` or any of the other notes under `content/`.
+- Keep `content/gear.json` in the same order as the hardware notes in `content/Gear.md`. Bike descriptions live in `content/bike-parts.json` and command responses in `content/commands.json`.
 - Add posts, notes and photos to `content/desktop.json` using paths relative to `content/`. Give each item a unique filename stem. Page URLs use that stem, such as `#books`. The first Markdown heading supplies the display title and the first paragraph supplies the excerpt.
-- Run `node scripts/sync-desktop.mjs` after changing the catalog or Markdown. The sync uses the latest Git edit date for each note and its local modification date for uncommitted files or copies without Git history. Commit the generated `content/desktop-data.js` alongside the source files.
+- Run `node scripts/sync-desktop.mjs` after changing the content catalogs or Markdown. The sync uses the latest Git edit date for each note and its local modification date for uncommitted files or copies without Git history. Commit the generated `content/desktop-data.js` alongside the source files.
 
 ```json
 {

@@ -1,3 +1,31 @@
+const gearModels = {
+    mac: { yaw: -.58, pitch: .41, middle: 33, radius: 63 },
+    yoga: { yaw: .52, pitch: .41, middle: 33, radius: 63 },
+    paper: { yaw: .48, pitch: .19, middle: 43, radius: 63 },
+    light: { yaw: -.32, pitch: .15, middle: 55, radius: 41 },
+    palma: { yaw: .37, pitch: .14, middle: 59, radius: 33 },
+    tablet: { yaw: -.38, pitch: .15, middle: 60, radius: 49 },
+    game: { yaw: .41, pitch: .23, middle: 59, radius: 38 },
+    bulb: { yaw: -.35, pitch: .12, middle: 62, radius: 25 },
+};
+
+function validateGear(items) {
+    if (!Array.isArray(items)) throw new Error("Expected a Gear list");
+    const keys = new Set();
+    for (const { key, title, model } of items) {
+        if (typeof key !== "string" || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(key) || keys.has(key)) {
+            throw new Error(`Invalid or duplicate Gear key: ${key}`);
+        }
+        if (typeof title !== "string" || !title.trim()) throw new Error(`Missing Gear title for ${key}`);
+        if (typeof model !== "string" || !Object.hasOwn(gearModels, model)) {
+            throw new Error(`Unknown Gear model for ${key}: ${model}. Use $render-gear to add it.`);
+        }
+        keys.add(key);
+    }
+}
+
+if (typeof module !== "undefined") module.exports = validateGear;
+
 function mountGear(host) {
     const bar = host.previousElementSibling;
     bar.hidden = true;
@@ -10,19 +38,16 @@ function mountGear(host) {
         </div>`;
     const back = bar.querySelector(".back");
     const step = bar.querySelector(".gear-step");
-    const { markdown, source } = desktopData.gear;
+    const { markdown, source, items } = desktopData.gear;
+    validateGear(items);
     const sections = renderMarkdown(markdown, source);
-    const models = [
-        [/macbook/i, "mac", "MacBook Pro"], [/thinkpad/i, "yoga", "ThinkPad Yoga"],
-        [/light phone/i, "light"], [/palma/i, "palma"], [/remarkable/i, "tablet"],
-        [/game boy/i, "game"], [/T45/i, "bulb"],
-    ];
-    const devices = [...sections.querySelectorAll("h3")].map(heading => {
+    const headings = [...sections.children].filter(element => element.matches("h3"));
+    if (headings.length !== items.length) throw new Error("Gear notes and models must match");
+    const devices = headings.map((heading, index) => {
         const body = document.createDocumentFragment();
         while (heading.nextSibling && !heading.nextSibling.matches("h1,h2,h3")) body.append(heading.nextSibling);
-        const name = body.firstElementChild?.textContent || heading.textContent;
-        const [, model, label = name] = models.find(([test]) => test.test(name)) || [null, "paper"];
-        return { title: heading.textContent, label, body, model };
+        const { key, title, model } = items[index];
+        return { key, title: heading.textContent, label: title, body, model };
     });
 
     host.innerHTML = `
@@ -340,6 +365,7 @@ function mountGear(host) {
         else if (kind === "bulb") bulb();
         else if (kind === "light" || kind === "palma") handheld(kind === "light");
         if (faces.length) return faces;
+        if (!mac && !monitor && kind !== "yoga") throw new Error(`Missing Gear geometry: ${kind}`);
 
         const panel = texture(116, 76, monitor ? 4 : 16, r => {
             if (mac) {
@@ -482,7 +508,7 @@ function mountGear(host) {
     function draw(device) {
         const { yaw, pitch, frameData, context, faces } = device;
         const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
-        const middle = { paper: 43, palma: 59, light: 55, tablet: 60, game: 59, bulb: 62 }[device.model] || 33;
+        const { middle, radius } = gearModels[device.model];
         const scale = Math.min(1, 1.16 - b * .48);
         const center = 71 + (1 - scale) * 31;
         function project([x, y, z]) {
@@ -526,7 +552,6 @@ function mountGear(host) {
             }
         }
         const pixels = device.pixels;
-        const radius = { palma: 33, light: 41, tablet: 49, game: 38, bulb: 25 }[device.model] || 63;
         const ground = center + 1 + middle * a * scale;
         for (let j = 0, n = 0; j < height; j++) {
             for (let i = 0; i < width; i++, n++) {
@@ -635,9 +660,10 @@ function mountGear(host) {
         draw(device);
     }
 
-    devices.forEach((device, i) => {
+    devices.forEach(device => {
         const button = document.createElement("button");
         button.className = "gear-item";
+        button.dataset.key = device.key;
         button.innerHTML = '<canvas aria-hidden="true"></canvas><strong></strong><span></span>';
         button.setAttribute("aria-expanded", "false");
         button.title = "Drag or use arrow keys to rotate. Click or press Enter to read.";
@@ -648,10 +674,10 @@ function mountGear(host) {
         canvas.height = height;
         const context = canvas.getContext("2d");
         const frameData = context.createImageData(width, height);
+        const { yaw, pitch } = gearModels[device.model];
         Object.assign(device, {
             button, context, frameData, pixels: new Uint32Array(frameData.data.buffer),
-            faces: modelFor(device.model), yaw: [-.58,.52,.48,-.32,.37,-.38,.41,-.35][i] ?? .3,
-            pitch: { paper: .19, light: .15, palma: .14, tablet: .15, game: .23, bulb: .12 }[device.model] || .41, hold: 0,
+            faces: modelFor(device.model), yaw, pitch, hold: 0,
         });
         shelf.append(button);
         let drag, moved;

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "help",
+    "builtin": true,
+    "body": "List the portfolio sections, notes, applications and terminal commands. Use `help name` for one command."
+  },
+  {
+    "name": "blog",
+    "builtin": true,
+    "body": "List posts by their short names. Type a short name to read that post."
+  },
+  {
+    "name": "experience",
+    "builtin": true,
+    "body": "Read my work history with all work notes expanded."
+  },
+  {
+    "name": "projects",
+    "builtin": true,
+    "body": "Read my projects, including build notes and links to the source."
+  },
+  {
+    "name": "notes",
+    "builtin": true,
+    "body": "List my written notes. Type a filename with or without the .md suffix to read it."
+  },
+  {
+    "name": "bikes",
+    "builtin": true,
+    "body": "Open my SuperSix EVO 5 and inspect its components."
+  },
+  {
+    "name": "routes",
+    "builtin": true,
+    "body": "Open a map of my favorite Austin rides."
+  },
+  {
+    "name": "gear",
+    "builtin": true,
+    "body": "Open my hardware shelf. Select a device to read its story."
+  },
+  {
+    "name": "theme",
+    "builtin": true,
+    "body": "Use `theme list` to see the places or `theme set Japan` to change the desktop."
+  },
+  {
+    "name": "clear",
+    "builtin": true,
+    "body": "Clear the text in this terminal session."
+  },
+  {
+    "name": "exit",
+    "builtin": true,
+    "body": "Close the terminal and return to the previous window."
+  },
+  {
+    "name": "rm -rf .",
+    "builtin": true,
+    "body": "Play the simulated pixel fire until the page is reloaded. This never touches real files."
+  }
+]

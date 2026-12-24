@@ -197,6 +197,9 @@ const portfolio = (() => {
         } else echo(`theme: ${operation} not valid (type theme help for help)`);
     }
 
+    const definitions = new Map(desktopData.commands.map(item => [item.name, item]));
+    const custom = desktopData.commands.filter(item => !item.builtin).map(item => item.name);
+
     function run(command) {
         echo("$ " + command);
         if (command === "rm -rf .") burnDesktop();
@@ -206,7 +209,15 @@ const portfolio = (() => {
             list("Portfolio", ["blog", ...sections.map(item => item.key), "notes"]);
             list("Notes", notes.map(note => note.key));
             list("Applications", ["bikes", "routes", "gear"]);
-            list("Terminal", ["help", "clear", "theme", "exit"]);
+            list("Terminal", ["help", "clear", "theme", "exit", ...custom]);
+        } else if (command.startsWith("help ") || custom.includes(command)) {
+            const name = command.replace(/^help /, "").trim();
+            const item = definitions.get(name);
+            if (!item) return echo(name + ": command not found");
+            const response = document.createElement("article");
+            response.className = "reading";
+            response.append(renderMarkdown(item.body, "content/commands.json"));
+            log.append(response);
         } else if (command === "notes") {
             list("Notes", notes.map(note => note.title + ".md"));
         } else if (command === "blog") {

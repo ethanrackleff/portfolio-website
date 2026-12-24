@@ -1,10 +1,9 @@
-function createBikeModel(canvas) {
+function createBikeModel(canvas, sections) {
     const ctx = canvas.getContext("2d");
     const tau = Math.PI * 2;
     const { sin, cos, hypot, min, max, round, floor, ceil } = Math;
     // The reference photo defines x and y. Positive z faces the drivetrain side.
     const points = [], faces = [], lines = [];
-    const sections = { frame: 1, wheels: 2, drive: 3, edge: 4, radar: 5, bottles: 6 };
     const dither = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
     let part, pivot = 0;
 

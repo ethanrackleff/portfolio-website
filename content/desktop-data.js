@@ -3,7 +3,49 @@ const desktopData = {
         "label": "Gear.md",
         "source": "content/Gear.md",
         "markdown": "# Gear\n\n## Hardware\n\n### Main Laptop\n\n14in Macbook Pro 2023 M3 Pro Chip 18GB RAM.\n\n### Experimental Laptop\n\nLenovo Thinkpad Yoga\n\nArch Linux\n\nI ebb and flow between this laptop and my Mac for work. I run a custom riced this laptop to work well with E-Ink monitors. So, there are efffectively no animations, everything is black-and-white, and I found ways to do almost everything with just text (browsing the web, coding, using AI, etc.)\n\n### E Ink Monitor\n\nDASUNG Paperlike 103\n\nI purchased this in college when I was getting very fixated on my digital environment. However, I have found the refresh rate to be too much of a hindrance to use as a \"replacement\" screen. Consequently, I rarely use it anymore. My initial reason for purchasing was to both improve my relationship with my computer and to minimize blue light exposure later in the day. I now believe there are more effective ways to regulate and shape my computer use (namely, Cold Turkey Blocker), so I have been considering getting an RLCD monitor instead to prevent blue light exposure. \n\n### Phone\n\nLight Phone III\n\nThe brightness wheel is my favorite part. I can turn the screen down in a dark room without lighting it up to find a slider. The shutter button gives the camera that same directness.\n\n### Pocket Reader\n\nBOOX Palma 3\n\nI like the idea of keeping a book in the pocket where I’d usually reach for a phone. A few minutes in line is enough time to read a page, and my thumb can turn it without covering the text.\n\n### Paper Tablet\n\nreMarkable Paper Pro\n\nI like being able to put a question in the margin, draw an arrow back to the paragraph that prompted it, and keep reading.\n\n### Gaming\n\nGame Boy Color\n\nI like the small ritual of picking a cartridge. By the time I flip the power switch, I’ve already decided what I want to play.\n\n### From Daylight Computer\n\nT45 Incandescent Bulb\n\nI use these at night to cut down on short-wavelength light. Changing the light in the room matters to me just as much as dimming the screen.\n",
-        "key": "gear"
+        "key": "gear",
+        "items": [
+            {
+                "key": "macbook-pro",
+                "title": "MacBook Pro",
+                "model": "mac"
+            },
+            {
+                "key": "thinkpad-yoga",
+                "title": "ThinkPad Yoga",
+                "model": "yoga"
+            },
+            {
+                "key": "dasung-paperlike-103",
+                "title": "DASUNG Paperlike 103",
+                "model": "paper"
+            },
+            {
+                "key": "light-phone-iii",
+                "title": "Light Phone III",
+                "model": "light"
+            },
+            {
+                "key": "boox-palma-3",
+                "title": "BOOX Palma 3",
+                "model": "palma"
+            },
+            {
+                "key": "remarkable-paper-pro",
+                "title": "reMarkable Paper Pro",
+                "model": "tablet"
+            },
+            {
+                "key": "game-boy-color",
+                "title": "Game Boy Color",
+                "model": "game"
+            },
+            {
+                "key": "t45-incandescent-bulb",
+                "title": "T45 Incandescent Bulb",
+                "model": "bulb"
+            }
+        ]
     },
     "notes": [
         {
@@ -86,5 +128,105 @@ const desktopData = {
             "key": "reading-a-route"
         }
     ],
-    "photos": []
+    "photos": [],
+    "bikeParts": [
+        {
+            "key": "frame",
+            "name": "Frameset",
+            "title": "SuperSix EVO 5",
+            "copy": "Black carbon, white lettering and a low front end. The stem sits directly on the headset cover with no spacers."
+        },
+        {
+            "key": "wheels",
+            "name": "Wheels",
+            "title": "Vision SC45",
+            "copy": "The carbon rims are 45 mm deep. Look through the spokes on the other side to see the disc brake rotors."
+        },
+        {
+            "key": "drive",
+            "name": "Drivetrain",
+            "title": "Shimano 105 Di2",
+            "copy": "Electronic shifting, two chainrings and a 12-speed cassette. Press Pedal to follow the crank and both wheels in motion."
+        },
+        {
+            "key": "edge",
+            "name": "Computer",
+            "title": "Garmin Edge 550",
+            "copy": "Mounted out front, between the hoods. The Edge puts the route, ride data and alerts from the rear radar in one place."
+        },
+        {
+            "key": "radar",
+            "name": "Rear radar",
+            "title": "Garmin Varia RearVue 820",
+            "copy": "The radar and tail light sit behind the seatpost. Approaching traffic shows up on the Edge at the handlebars."
+        },
+        {
+            "key": "bottles",
+            "name": "Bottles",
+            "title": "Elite bottles × 2",
+            "copy": "Two lightweight black bottles with high-flow valves. One sits on the seat tube and the other follows the down tube."
+        }
+    ],
+    "commands": [
+        {
+            "name": "help",
+            "builtin": true,
+            "body": "List the portfolio sections, notes, applications and terminal commands. Use `help name` for one command."
+        },
+        {
+            "name": "blog",
+            "builtin": true,
+            "body": "List posts by their short names. Type a short name to read that post."
+        },
+        {
+            "name": "experience",
+            "builtin": true,
+            "body": "Read my work history with all work notes expanded."
+        },
+        {
+            "name": "projects",
+            "builtin": true,
+            "body": "Read my projects, including build notes and links to the source."
+        },
+        {
+            "name": "notes",
+            "builtin": true,
+            "body": "List my written notes. Type a filename with or without the .md suffix to read it."
+        },
+        {
+            "name": "bikes",
+            "builtin": true,
+            "body": "Open my SuperSix EVO 5 and inspect its components."
+        },
+        {
+            "name": "routes",
+            "builtin": true,
+            "body": "Open a map of my favorite Austin rides."
+        },
+        {
+            "name": "gear",
+            "builtin": true,
+            "body": "Open my hardware shelf. Select a device to read its story."
+        },
+        {
+            "name": "theme",
+            "builtin": true,
+            "body": "Use `theme list` to see the places or `theme set Japan` to change the desktop."
+        },
+        {
+            "name": "clear",
+            "builtin": true,
+            "body": "Clear the text in this terminal session."
+        },
+        {
+            "name": "exit",
+            "builtin": true,
+            "body": "Close the terminal and return to the previous window."
+        },
+        {
+            "name": "rm -rf .",
+            "builtin": true,
+            "body": "Play the simulated pixel fire until the page is reloaded. This never touches real files."
+        }
+    ]
 };

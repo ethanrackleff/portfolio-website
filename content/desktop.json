@@ -1,13 +1,28 @@
 {
   "gear": "Gear.md",
   "notes": [
-    "about.md", "activities.md", "books.md", "bouldering.md", "hiking.md",
-    "interests.md", "running.md", "skills.md"
+    "about.md",
+    "activities.md",
+    "books.md",
+    "bouldering.md",
+    "hiking.md",
+    "interests.md",
+    "running.md",
+    "skills.md"
   ],
   "posts": [
-    { "file": "posts/leaving-the-screen.md", "date": "2026-12-18" },
-    { "file": "posts/slow-display.md", "date": "2026-11-09" },
-    { "file": "posts/reading-a-route.md", "date": "2026-10-14" }
+    {
+      "file": "posts/leaving-the-screen.md",
+      "date": "2026-12-18"
+    },
+    {
+      "file": "posts/slow-display.md",
+      "date": "2026-11-09"
+    },
+    {
+      "file": "posts/reading-a-route.md",
+      "date": "2026-10-14"
+    }
   ],
   "photos": []
 }
