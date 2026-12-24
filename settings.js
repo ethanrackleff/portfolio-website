@@ -97,12 +97,10 @@ const settings = (() => {
         wallpaper.checked = !wallpaper.checked;
         save();
     };
-    for (const opener of document.querySelectorAll(".brand, [data-settings]")) {
-        opener.addEventListener("click", () => {
-            panel.showModal();
-            panel.querySelector("input[name=theme]:checked").focus();
-        });
-    }
+    document.querySelector(".brand").addEventListener("click", () => {
+        panel.showModal();
+        panel.querySelector("input[name=theme]:checked").focus();
+    });
     panel.querySelector(".title-bar button").onclick = () => panel.close();
     panel.addEventListener("click", event => {
         if (event.target === panel) panel.close();

@@ -44,8 +44,8 @@ Game Boy Color
 
 I like the small ritual of picking a cartridge. By the time I flip the power switch, I’ve already decided what I want to play.
 
-### Incandescent Bulbs
+### T45 Incandescent Bulbs
 
-Daylight Computer incandescent bulbs
+Daylight Computer T45 incandescent bulbs
 
 I use these at night to cut down on short-wavelength light. Changing the light in the room matters to me just as much as dimming the screen.

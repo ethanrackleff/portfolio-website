@@ -36,24 +36,19 @@
         return anchor;
     }
 
-    function addMenuGroup(selector, items, heading) {
+    const fileMenu = select("#files");
+    function addFiles(items, heading) {
         if (!items.length) return;
-        const menu = select(selector);
-        if (menu.childElementCount) menu.append(document.createElement("hr"));
-        if (heading) {
-            const label = document.createElement("h2");
-            label.textContent = heading;
-            menu.append(label);
-        }
-        for (const item of items) menu.append(link(item.key, selector === "#places" ? item.title : displayName(item)));
+        if (fileMenu.childElementCount) fileMenu.append(document.createElement("hr"));
+        const label = document.createElement("h2");
+        label.textContent = heading;
+        fileMenu.append(label);
+        for (const item of items) fileMenu.append(link(item.key, displayName(item)));
     }
 
-    addMenuGroup("#files", portfolio.posts, "Blog posts");
-    addMenuGroup("#files", notes, "Files");
-    addMenuGroup("#files", portfolio.photos, "Photos");
-    addMenuGroup("#places", [folders[0], ...sections, folders[1]]);
-    addMenuGroup("#places", [...apps, { key: "terminal", title: "Terminal" }], "Applications");
-    addMenuGroup("#places", notes, "Notes");
+    addFiles(portfolio.posts, "Blog posts");
+    addFiles(notes, "Files");
+    addFiles(portfolio.photos, "Photos");
 
     function closeMenus(except) {
         for (const menu of menus) {

@@ -61,17 +61,6 @@ function mountBikes(host) {
                 <div class="bike-choices"></div>
                 <section class="bike-description" aria-live="polite"><h4></h4><p></p></section>
             </aside>
-            <footer class="bike-footer">
-                <span>Drag to rotate · Select a part to inspect</span>
-                <button aria-expanded="false" aria-controls="ride-note">Ride notes</button>
-            </footer>
-            <section class="ride-note" id="ride-note" hidden>
-                <div class="title-bar">
-                    <button class="close" aria-label="Close ride notes"></button>
-                    <h3 class="window-title">Ride notes</h3>
-                </div>
-                <article class="reading" tabindex="0"></article>
-            </section>
         </div>`;
     const $ = selector => host.querySelector(selector);
     const canvas = $("canvas"), marker = $(".bike-marker");
@@ -245,23 +234,10 @@ function mountBikes(host) {
         event.preventDefault();
     };
 
-    const note = $(".ride-note"), toggle = $(".bike-footer button");
-    const reading = note.querySelector("article");
-    const file = desktopData.notes.find(entry=>entry.key==="bikes");
-    reading.append(renderMarkdown(file.markdown,file.source));
-    reading.querySelector("h1")?.remove();
-    function showNote(open) {
-        note.hidden = !open;
-        toggle.setAttribute("aria-expanded",String(open));
-        (open ? note.querySelector("button") : toggle).focus({preventScroll:true});
-    }
-    toggle.onclick = () => showNote(note.hidden);
-    note.querySelector("button").onclick = () => showNote(false);
     function escape(event) {
         if (event.key!=="Escape" || document.querySelector("dialog[open],.menus details[open]")) return;
-        if (!note.hidden) showNote(false);
-        else if (selected || spin || pedal || camera.zoom!==1) reset();
-        else return;
+        if (!selected && !spin && !pedal && camera.zoom===1) return;
+        reset();
         event.stopPropagation();
     }
     document.addEventListener("keydown", escape, true);

@@ -1,5 +1,11 @@
 function mountGear(host) {
-    host.previousElementSibling.insertAdjacentHTML("beforeend", "<h2>Hardware</h2>");
+    const bar = host.previousElementSibling;
+    const hardware = document.createElement("h2");
+    hardware.textContent = "Hardware";
+    const back = document.createElement("button");
+    back.className = "back";
+    back.textContent = "← Hardware";
+    bar.append(hardware);
     const { markdown, source } = desktopData.gear;
     const sections = renderMarkdown(markdown, source);
     const models = [
@@ -20,16 +26,12 @@ function mountGear(host) {
             <div class="gear-floor">
                 <div class="gear-shelf"></div>
                 <section class="gear-note" role="region" aria-labelledby="gear-title" hidden>
-                    <div class="title-bar">
-                        <button class="close" aria-label="Close gear note"></button>
-                        <h2 class="window-title" id="gear-title"></h2>
-                    </div>
+                    <h2 id="gear-title"></h2>
                     <article class="reading" tabindex="0"></article>
                 </section>
             </div>
             <div class="gear-controls">
                 <button class="gear-spin"></button>
-                <span>Drag to turn · Click to read</span>
                 <div class="gear-step" hidden>
                     <button aria-label="Previous item">←</button>
                     <output></output>
@@ -42,8 +44,7 @@ function mountGear(host) {
     const floor = room.querySelector(".gear-floor");
     const note = room.querySelector(".gear-note");
     const article = note.querySelector("article");
-    const handle = note.querySelector(".title-bar");
-    const close = note.querySelector("button");
+    const handle = note.querySelector("#gear-title");
     const spin = room.querySelector(".gear-spin");
     const step = room.querySelector(".gear-step");
     const media = matchMedia("(prefers-reduced-motion: reduce)");
@@ -287,36 +288,54 @@ function mountGear(host) {
         }
 
         function bulb() {
-            const rings = [[0,5],[3,6],[6,12],[9,13],[11,12],[13,14],[15,12],[17,14],
-                [19,12],[21,14],[23,12],[25,14],[27,13],[30,15],[36,15],[47,17],
-                [63,23],[77,29],[88,31],[97,30],[104,27],[110,22],[115,15],[118,7],[120,3],[123,1]];
-            const sides = 24;
+            const rings = [[0,5],[3,7],[6,13],[8,15],[10,13],[12,15],[14,13],[16,15],
+                [18,13],[20,15],[22,13],[24,15],[26,17],[30,21],[35,24],[41,26],
+                [46,27],[101,27],[107,26],[113,23],[118,19],[122,13],[124,7],[125,0]];
+            const sides = 32;
             const point = (angle, y, r) => [Math.sin(angle) * r, y, Math.cos(angle) * r];
             for (let i = 1; i < rings.length; i++) {
                 const [bottom, r0] = rings[i - 1], [top, r1] = rings[i];
                 for (let j = 0; j < sides; j++) {
                     const a = j * 2 * Math.PI / sides, b = (j + 1) * 2 * Math.PI / sides;
                     const silver = Math.round(4 + 5 * (1 + Math.sin(a * 3)));
-                    const shade = top <= 6 ? 15 : top <= 30 ? (r1 > r0 ? silver : 16) : -1;
+                    const shade = top <= 6 ? 15 : top <= 24 ? (r1 > r0 ? silver : 16) : -1;
                     const ul = point(a,top,r1), ur = point(b,top,r1), ll = point(a,bottom,r0), lr = point(b,bottom,r0);
                     const surface = shade < 0 ? { angle: (a + b) / 2 } : shade;
                     faces.push([ul,ur,ll,surface,true], [lr,ll,ur,surface,true]);
                 }
             }
-            box(0, 29, 0, 7, 19, 7, 7, 10, 5);
-            box(0, 47, 0, 2, 50, 2, 8, 6, 9);
-            for (let i = 0; i < 6; i++) {
-                const angle = i * Math.PI / 3;
-                const x = Math.sin(angle), z = Math.cos(angle);
-                const path = [[0,47,0], [x*10,54,z*10], [x*15,88,z*15], [0,97,0]];
-                for (let j = 1; j < path.length; j++) {
-                    const [u,v,w] = path[j-1];
-                    const [p,q,r] = path[j];
-                    for (const [dx,dz] of [[1.2,0], [0,1.2]]) {
-                        faces.push([[u,v,w], [u+dx,v,w+dz], [p,q,r], 15]);
-                        faces.push([[u+dx,v,w+dz], [u,v,w], [p+dx,q,r+dz], 15]);
-                    }
+            box(0, 24, 0, 10, 14, 10, 6, 9, 9);
+            box(0, 38, 0, 3, 70, 3, 6, 6, 10);
+            function wire(start, end, thickness, tone) {
+                for (let axis = 0; axis < 3; axis++) {
+                    const a = start.slice(), b = end.slice();
+                    a[axis] += thickness;
+                    b[axis] += thickness;
+                    faces.push([start,a,end,tone], [a,start,b,tone]);
                 }
+            }
+            for (const phase of [0, Math.PI]) {
+                let last = [0,38,0];
+                for (let i = 0; i <= 56; i++) {
+                    const radius = Math.min(14, 8 + i, 56 - i);
+                    const coil = point(phase + i * Math.PI / 12, 53 + i, radius);
+                    wire(last, coil, i ? 1.65 : 1, i ? 16 : 9);
+                    last = coil;
+                }
+            }
+
+            const daylight = [
+                ".##..##.......", "####.###..#...", "####.####.##..", ".##..####.###.",
+                ".....####.###.", "#########.####", ".########.####", ".#######..####",
+                "..#####...####", "..........###.", ".############.", "..##########..",
+                "...########...", ".....####.....",
+            ];
+            const shell = (x, y, radius) => [x, y, Math.sqrt(radius * radius - x * x)];
+            for (let x = -7; x < 7; x++) {
+                const strip = texture(1, 14, 255, r => daylight.forEach((row, y) => {
+                    if (row[x + 7] === "#") r(0, y, 1, 1, 16);
+                }));
+                faces.push([shell(x,44,27), shell(x+1,44,27), shell(x,30,21), strip]);
             }
         }
 
@@ -467,7 +486,7 @@ function mountGear(host) {
     function draw(device) {
         const { yaw, pitch, frameData, context, faces } = device;
         const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
-        const middle = { paper: 43, palma: 59, light: 55, tablet: 60, game: 59, bulb: 61 }[device.model] || 33;
+        const middle = { paper: 43, palma: 59, light: 55, tablet: 60, game: 59, bulb: 62 }[device.model] || 33;
         const scale = Math.min(1, 1.16 - b * .48);
         const center = 71 + (1 - scale) * 31;
         function project([x, y, z]) {
@@ -558,6 +577,7 @@ function mountGear(host) {
             item.button.hidden = !!device && item !== device;
             item.button.setAttribute("aria-expanded", String(item === device));
         }
+        if (!previous || !device) bar.replaceChildren(device ? back : hardware);
         step.hidden = note.hidden = !device;
         if (device) shelf.scrollTop = 0;
         else {
@@ -578,20 +598,21 @@ function mountGear(host) {
             return;
         }
         note.style.left = note.style.top = "";
-        note.querySelector("h2").textContent = device.title;
+        if (device.model === "bulb") turn(device, -.48, .1);
+        handle.textContent = device.title;
         article.replaceChildren(device.body.cloneNode(true));
         article.scrollTop = 0;
         step.querySelector("output").textContent = (devices.indexOf(device) + 1) + " / " + devices.length;
-        if (!previous) close.focus({ preventScroll: true });
+        if (!previous) back.focus({ preventScroll: true });
     }
 
     const resize = new ResizeObserver(() => {
         if (current && note.style.left) place(note.offsetLeft, note.offsetTop);
     });
     resize.observe(floor);
-    close.onclick = () => choose();
+    back.onclick = () => choose();
     handle.onpointerdown = event => {
-        if (event.target.closest("button") || event.button !== 0) return;
+        if (!event.isPrimary || event.button !== 0) return;
         move = [event.clientX - note.offsetLeft, event.clientY - note.offsetTop];
         handle.setPointerCapture(event.pointerId);
     };

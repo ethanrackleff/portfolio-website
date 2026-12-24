@@ -2,11 +2,11 @@
 
 Open `index.html` directly in a browser. The desktop works offline without a build step. The current temperature is the only live data request.
 
-Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. Use Go to open any desktop item or written note. The X closes the window. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. The X closes the window. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
-Click **Settings** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Colgate is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
+Click **Settings** in the menu bar. The theme applies to the entire desktop, including the wallpaper and the terminal. Colgate is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
 The eight desktop icons follow the selected palette. Wide screens show two columns of four, with Settings aligned over the first column. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate. The Notes and Terminal windows reuse their desktop icons.
 
@@ -26,9 +26,9 @@ Open individual notes for technical details, or choose **Show all notes** in Exp
 
 ## Desktop applications
 
-Open **Bikes**, **Favorite Routes** or **Gear** from the desktop, the Go menu or the terminal. All three run locally and follow the selected theme.
+Open **Bikes**, **Favorite Routes** or **Gear** from the desktop or the terminal. All three run locally and follow the selected theme.
 
-**Bikes** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. Ride notes opens the text from `content/bikes.md`. The Strava link opens Ethan’s athlete profile in a new tab.
+**Bikes** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. The Strava link opens Ethan’s athlete profile in a new tab.
 
 **Favorite Routes** opens an offline map of three Austin rides. Pick a route and press Ride, drag the distance slider, or select a lettered stop to zoom in. Drag to pan, use + and − to zoom, and press Home to fit the ride. The Strava link for each ride opens the same public athlete profile.
 
@@ -36,21 +36,21 @@ Southern Walnut Creek follows the [Austin-to-Manor extension](https://data.austi
 
 The map combines simplified [City of Austin trails](https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TRANSPORTATION_urban_trails_network/FeatureServer/0) and [park boundaries](https://maps.austintexas.gov/arcgis/rest/services/MapTiled/StreetMap/MapServer/199) with streets and water from [U.S. Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Road connections are approximate. Use a current cycling map for navigation.
 
-**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a Daylight Computer incandescent bulb. Drag a model to turn it, or use the arrow keys. Select one to open its note. Drag the note by its title bar, use the previous and next buttons to switch devices, or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
+**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
 
 ## Content
 
-The three sample essays, their dates and the five new interest notes are filler for design review. Replace or remove them before publishing. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
+The three sample essays, their dates and the four interest notes are filler for design review. Replace or remove them before publishing. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
 
-- Edit Projects and Experience in `script.js`. About, Activities, Interests and Skills are Markdown files under `content/`. Notes, Go and Terminal read the same entries.
+- Edit Projects and Experience in `script.js`. About, Activities, Interests and Skills are Markdown files under `content/`. Notes, File and Terminal read the same entries.
 - Edit `content/Gear.md` or any of the other notes under `content/`.
-- Add posts, notes and photos to `content/desktop.json` using paths relative to `content/`. Give each item a unique filename stem. Page URLs use that stem, such as `#bikes`. The first Markdown heading supplies the display title and the first paragraph supplies the excerpt.
+- Add posts, notes and photos to `content/desktop.json` using paths relative to `content/`. Give each item a unique filename stem. Page URLs use that stem, such as `#books`. The first Markdown heading supplies the display title and the first paragraph supplies the excerpt.
 - Run `node scripts/sync-desktop.mjs` after changing the catalog or Markdown. Commit the generated `content/desktop-data.js` alongside the source files.
 
 ```json
 {
   "gear": "Gear.md",
-  "notes": ["books.md", "bikes.md"],
+  "notes": ["books.md", "hiking.md"],
   "posts": [{ "file": "posts/leaving-the-screen.md", "date": "2026-12-18" }],
   "photos": [{ "file": "photos/a-photo.jpg", "alt": "Description of the photo" }]
 }

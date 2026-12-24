@@ -244,22 +244,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #documents .reading { max-width: none; }
 #documents .reading, #documents .reading time { font-family: var(--sans); }
 #documents:has(.files, .work) { padding: 0; }
-.intro {
-    display: flex;
-    align-items: center;
-    gap: 1.1rem;
-}
-.intro .desktop-icon { width: 58px; height: 58px; flex: none; }
-.intro h2 {
-    margin: 0;
-    font-size: clamp(1.25rem, 1.85vw, 1.68rem);
-    letter-spacing: -.034em;
-    line-height: 1.14;
-    text-wrap: balance;
-}
-.intro p { margin: .3em 0 0; font-size: 1rem; line-height: 1.32; }
-.toolbar h2 { display: flex; gap: .6rem; align-items: center; }
-.toolbar .notes-icon { width: 28px; height: 28px; }
+.app-toolbar h2 { display: flex; gap: .6rem; align-items: center; }
+.app-toolbar .desktop-icon { width: 28px; height: 28px; }
 .toolbar > div { display: flex; border: 1px solid; }
 .toolbar button { display: grid; place-items: center; width: 40px; height: 33px; }
 .toolbar svg { width: 16px; height: 16px; }
@@ -389,10 +375,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     }
     #bar { cursor: default; touch-action: auto; }
     .window-title { font-size: .93rem; gap: .5rem; }
-    .intro { gap: 12px; }
-    .intro .desktop-icon { width: 46px; height: 46px; }
-    .intro h2 { font-size: 1.55rem; }
-    .intro p { font-size: .93rem; }
     .entry { font-size: 1rem; }
     .pane { --pad: clamp(16px, 5vw, 28px); }
     .pane .reading h1 { font-size: 1.85rem; }
@@ -439,13 +421,12 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .entry time { font-size: .67rem; padding-inline: .45rem; }
 }
 
-.terminal { height: min(490px, 57dvh); min-height: 0; padding: clamp(16px, 1.5vw, 26px); }
+.terminal { height: min(490px, 57dvh); min-height: 0; padding: 0; container-type: inline-size; }
 .expanded .terminal { height: auto; }
-.terminal .listing { font: bold .96rem/1.5 var(--mono); padding: 1.4rem 0 .45rem; border-bottom: 2px solid; }
 .terminal .reading { max-width: none; }
 .session [role="log"] > ul { margin: .35rem 0 .6rem; padding-left: 2rem; }
 .session {
-    margin: 1rem 0 0;
+    padding: clamp(12px, 2.6cqw, 18px);
     font: 1rem/1.55 var(--mono);
     overflow-wrap: anywhere;
     cursor: text;
@@ -459,6 +440,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .session .reading p { margin: .6em 0; }
 .session label { display: flex; gap: 1ch; }
 .session input {
+    scroll-margin-bottom: 12px;
     flex: 1;
     min-width: 0;
     outline: none;
@@ -544,7 +526,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .terminal { height: min(420px, 46dvh); }
     .session { font-size: .92rem; }
     .session input { font-size: 1rem; }
-    .terminal .listing { font-size: .85rem; }
 }
 @media (max-width: 680px) {
     #settings { width: min(440px, 94vw); }

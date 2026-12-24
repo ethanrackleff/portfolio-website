@@ -7,7 +7,7 @@ const portfolio = (() => {
     }
 
     const posts = desktopData.posts.map(describe);
-    const notes = desktopData.notes.filter(note => note.key !== "bikes").map(describe);
+    const notes = desktopData.notes.map(describe);
     const photos = desktopData.photos.map(photo => ({ ...photo, title: photo.alt, summary: photo.label }));
     const sections = Object.keys(resume).map(key => ({
         key, title: key[0].toUpperCase() + key.slice(1), summary: "",
