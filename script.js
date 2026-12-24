@@ -22,107 +22,162 @@ const resume = {
             <li>Breadboard guitar distortion effect</li>
         </ul>
     `,
-    experience: `
-        <ul>
-            <li><strong>Software Developer</strong> at <i>IBM</i> (July 2026–Present)
-                <ul>
-                    <li>Developing the Maximo Code Context Engine for IBM Bob, using Elasticsearch and Model Context Protocol (MCP) tools to make product knowledge from GitHub, Jira, and Java source files available to coding agents.</li>
-                    <li>Led Python modernization across 200+ repositories, including a migration from pip to uv. One repository’s CI/CD pipeline built 100× faster.</li>
-                    <li>Led the Java cryptography migration for Maximo Core and coordinated delivery across teams to prevent service outages under a 48-hour FIPS 140-3 deadline.</li>
-                    <li>Built Jira dashboards with JQL for sprint planning and performance tracking. Wrote questions and conducted technical interviews for the Spring 2027 software engineering co-op program.</li>
-                </ul>
-            </li>
-            <li><strong>Software Engineer (Contract)</strong> at <i>CTVBuyer</i> (January–June 2026)
-                <ul>
-                    <li>Designed and built an executive dashboard to analyze $75M+ in ad spend.</li>
-                    <li>Designed an advertising marketplace in Figma and built it with React and TypeScript. It’s now used by 10+ TV stations.</li>
-                    <li>Used Datadog APM to cut PostgreSQL query times by 50% in Supabase for a workload of 1 billion+ daily bid requests.</li>
-                    <li>Introduced Linear for project planning, automated code reviews with Claude Code, and cut CI/CD build times by 40%.</li>
-                </ul>
-            </li>
-            <li><strong>Software Engineer (Contract)</strong> at <i>Clozure</i> (December 2025–May 2026)
-                <ul>
-                    <li>Shipped a Flutter and Dart mobile and web MVP for end-of-life services with a seven-person product team.</li>
-                    <li>Designed Firestore data models and used AES-256 encryption to handle protected health information.</li>
-                    <li>Automated processing for 2,000+ records in Odoo, eliminating 10 hours of manual data entry per week.</li>
-                </ul>
-            </li>
-            <li><strong>Research and Teaching Assistant</strong> at <i>Colgate University, Office of Undergraduate Scholars</i>
-                <ul>
-                    <li>Led study sessions for 12 freshmen in the Undergraduate Scholars Program for The History of Mathematics</li>
-                    <li>Improved the accessibility of complex concepts for students with various technical backgrounds</li>
-                    <li>Researched and assisted in writing the rough draft for the course textbook using LaTeX</li>
-                </ul>
-            </li>
-            <li><strong>Research Assistant</strong> at <i>Colgate University</i>
-                <ul>
-                    <li>Collaborated with a research team to solve complex problems in Computational Algebraic Geometry</li>
-                    <li>Programmed pattern identifying algorithms for bipartite graphs using Python and Macaulay2</li>
-                    <li>Presented findings at NASC Fall poster session and Colgate's summer research poster symposium</li>
-                </ul>
-            </li>
-            <li><strong>Software Engineering Intern</strong> at <i>Ohana</i>
-                <ul>
-                    <li>Led frontend development and worked alongside the co-founders for Ohana, an online marketplace.</li>
-                    <li>Designed in Figma and developed pages with JavaScript, TypeScript, HTML, and CSS for a marketplace serving 50,000+ monthly users.</li>
-                    <li>Implemented identity verification via Stripe’s API to reduce scams and fraudulent listings.</li>
-                    <li>Contributed to fundraising strategy that secured $625K in pre-seed funding from Neo.</li>
-                </ul>
-            </li>
-            <li><strong>Audio Engineer Intern</strong> at <i>Moonlight Mile Recording</i>
-                <ul>
-                    <li>Worked alongside 8 diverse teams to mix and master new music whilst streamlining the recording process</li>
-                    <li>Managed and programmed software and hardware synthesizers incorporated into released recordings</li>
-                </ul>
-            </li>
-            <li><strong>Digital Music Production Instructor</strong> at <i>Blair Academy</i>
-                <ul>
-                    <li>Taught 22 students music theory and how to use Logic Pro X to make professional-quality electronic music</li>
-                    <li>Designed a curriculum that ran 8 hours a week, inspiring 3 students to pursue digital music in university</li>
-                </ul>
-            </li>
-        </ul>
-    `,
-    projects: `
-        <ul>
-            <li><strong>LightOS Weather Tool</strong> (January 2026)
-                <ul>
-                    <li>Built a React Native weather app for Light Phone with persistent storage, location search autocomplete, and geocoding through Google’s REST APIs.</li>
-                </ul>
-            </li>
-            <li><strong>AI Reading App</strong> (November 2025)
-                <ul>
-                    <li>Tied for first among 55 students at GateHacks 2025 with a mobile reading prototype built in 24 hours.</li>
-                    <li>Designed the experience in Figma and built it with React and TypeScript, using OpenAI’s API to generate chapter summaries and scenes from prompts.</li>
-                </ul>
-            </li>
-            <li><strong>Screen Time Application for Sway Window Manager</strong>
-                <ul>
-                    <li>Engineered a Terminal User Interface application using ncurses for the Wayland window manager, Sway, that tracks and manages application usage to minimize digital distraction</li>
-                    <li>Tracks app usage with SQLite and visualizes weekly/daily data with configurable time limits and blocking features</li>
-                    <li>Utilized multithreading to asynchronously monitor app focus changes via swaymsg IPC while maintaining responsive UI and automatically closing blocked applications when limits exceeded</li>
-                </ul>
-            </li>
-            <li><strong>E-ink Accessibility Configuration for Arch Linux</strong>
-                <ul>
-                    <li>Developed a grayscale laptop interface for E Ink displays to reduce eye strain and distractions, reducing full-screen refresh frequency by 60%.</li>
-                    <li>Automated color scheme switching with Bash and shell scripting across the editor and desktop.</li>
-                </ul>
-            </li>
-            <li><strong>Classifying Mathematical Information with LLMs</strong>
-                <ul>
-                    <li>Fine-tuned DistilBERT and DistilGPT2 with Python, PyTorch, and Jupyter Notebook to classify mathematical theorems across nine categories, improving accuracy from 60% to 92%.</li>
-                    <li>Presented findings in a research poster and paper at a Colgate University NLP conference.</li>
-                </ul>
-            </li>
-            <li><strong>Guitar Distortion/Saturation Circuit</strong>
-                <ul>
-                    <li>Designed and built custom guitar effect on a  breadboard using op-amps and high/low pass filters</li>
-                    <li>Applied understanding of DC/AC current and signal processing principles to create functional distortion effect</li>
-                </ul>
-            </li>
-        </ul>
-    `,
+    experience: [
+        {
+            name: "IBM",
+            url: "https://www.ibm.com/",
+            role: "Software Developer",
+            date: "July 2026–Present",
+            icon: "search",
+            story: 'A question about <a href="https://www.ibm.com/products/maximo">Maximo</a> can have half its answer in a Jira ticket and the other half in a Java file. I’m building the Maximo Code Context Engine so <a href="https://bob.ibm.com/">IBM Bob</a> can find both.',
+            notes: [
+                "I use Elasticsearch and Model Context Protocol (MCP) tools to bring product knowledge from GitHub, Jira and Java source files into coding agents.",
+                "I led a Python upgrade across more than 200 repositories, including a move from pip to uv. One repository’s CI/CD pipeline built 100× faster.",
+                "With 48 hours to meet a FIPS 140-3 deadline, I led the Java cryptography migration for Maximo Core and coordinated delivery across teams to prevent outages.",
+                "I built Jira dashboards with JQL for sprint planning and performance tracking. I also wrote questions and conducted technical interviews for the Spring 2027 software engineering co-op program.",
+            ],
+        },
+        {
+            name: "CTVBuyer",
+            url: "https://ctvbuyer.com/",
+            role: "Software Engineer (Contract)",
+            date: "January–June 2026",
+            icon: "tv",
+            story: 'I worked on both sides of a TV ad sale. I designed and built a marketplace used by more than ten <a href="https://ctvbuyer.com/publisher/">TV stations</a> and a dashboard where executives could analyze over $75 million in ad spending.',
+            notes: [
+                "I took the marketplace from Figma designs to a working React and TypeScript application.",
+                "With more than a billion bid requests a day, I used Datadog APM to identify slow PostgreSQL queries in Supabase and cut query times in half.",
+                "I introduced Linear for planning, automated code reviews with Claude Code and cut CI/CD build times by 40%.",
+            ],
+        },
+        {
+            name: "Clozure",
+            url: "https://www.getclozure.com/",
+            role: "Software Engineer (Contract)",
+            date: "December 2025–May 2026",
+            icon: "leaf",
+            story: 'Our seven-person team shipped mobile and web versions of <a href="https://www.getclozure.com/pages/how-it-works">a tool for end-of-life planning</a>. My work spanned the screens people used and the way we stored their private information.',
+            notes: [
+                "We built the mobile and web MVP with Flutter and Dart. I designed the Firestore data models and used AES-256 encryption to handle protected health information.",
+                "I automated the processing of over 2,000 records in Odoo, saving ten hours of manual entry each week.",
+            ],
+        },
+        {
+            name: "Colgate University",
+            url: "https://www.colgate.edu/academics/research-scholarship/scholar-communities/ous-scholars",
+            role: "Research and Teaching Assistant",
+            icon: "book",
+            story: 'I led study sessions for twelve first-year students in the Undergraduate Scholars Program. The course was <i>The History of Mathematics</i>, and I was also helping write its textbook.',
+            notes: [
+                "I worked with students from different technical backgrounds to make the mathematical concepts more approachable.",
+                "I researched material for the textbook and helped prepare the first draft in LaTeX.",
+            ],
+        },
+        {
+            name: "Colgate University",
+            url: "https://www.colgate.edu/academics/departments-programs/department-mathematics",
+            role: "Research Assistant",
+            icon: "graph",
+            story: 'In our computational algebraic geometry group, I wrote programs to look for patterns in bipartite graphs. You can see the diagrams in <a href="https://www.colgate.edu/sites/default/files/2024-12/CU%20Research%20Directory%20120924.pdf#page=120">our research abstract (PDF, p. 120)</a>.',
+            notes: [
+                "I used Python and Macaulay2 to study the polynomials for the Hilbert series of special monomial sets.",
+                "I presented our findings at the NASC fall poster session and Colgate’s summer research poster symposium.",
+            ],
+        },
+        {
+            name: "Ohana",
+            url: "https://liveohana.ai/",
+            role: "Software Engineering Intern",
+            icon: "home",
+            story: 'How do you know who’s on the other side of a sublet listing? I led frontend development at Ohana and added <a href="https://stripe.com/identity">identity verification</a> to help prevent scams.',
+            notes: [
+                "I worked with the co-founders to design pages in Figma and build them with JavaScript, TypeScript, HTML and CSS for more than 50,000 monthly users.",
+                'I integrated Stripe’s API and contributed to the fundraising strategy behind <a href="https://liveohana.ai/blog/ohana-neo">Ohana’s $625,000 pre-seed investment from Neo</a>.',
+            ],
+        },
+        {
+            name: "Moonlight Mile Recording",
+            role: "Audio Engineer Intern",
+            icon: "tape",
+            story: "I helped eight teams mix and master new music. In the studio, my job also meant keeping sessions moving as we switched between instruments and software.",
+            notes: [
+                "I managed and programmed hardware and software synthesizers for tracks that went on to be released.",
+            ],
+        },
+        {
+            name: "Blair Academy",
+            url: "https://www.blair.edu/academics/academic-departments/performing-arts",
+            role: "Digital Music Production Instructor",
+            icon: "keys",
+            story: 'I taught 22 students how to take an idea from music theory and turn it into an electronic track in <a href="https://www.apple.com/logic-pro/">Logic Pro X</a>. Three of them went on to study digital music at university.',
+            notes: [
+                "I designed and taught the production curriculum for eight hours of class each week.",
+            ],
+        },
+    ],
+    projects: [
+        {
+            name: "LightOS Weather Tool",
+            date: "January 2026",
+            art: "weather",
+            url: "https://github.com/ethanrackleff/lightWeather",
+            story: "I built a weather app for the Light Phone III. The current conditions fit on one small screen, with hourly and daily forecasts one tap away.",
+            notes: [
+                "I built the interface in React Native and used persistent storage to remember places between visits.",
+                "The app uses Google’s REST APIs for location autocomplete, geocoding and weather data.",
+            ],
+        },
+        {
+            name: "AI Reading App",
+            date: "November 2025",
+            art: "reader",
+            url: "https://github.com/ethanrackleff/gateHack",
+            story: "A bookmark tells you where you stopped. It doesn’t tell you what was happening. Our reader builds a short recap from the pages you’ve read so far.",
+            notes: [
+                "We built the mobile prototype in 24 hours at GateHacks 2025 and tied for first among 55 students.",
+                "I designed it in Figma and built it with React and TypeScript. We used OpenAI’s API to generate chapter summaries and scenes from prompts.",
+            ],
+        },
+        {
+            name: "Sway Screen Time",
+            art: "sway",
+            url: "https://github.com/ethanrackleff/SwayScreenTime",
+            story: "I wanted to see where my time went on Linux without opening another dashboard. This terminal app follows the focused window in Sway, shows usage by day or week and lets me set limits.",
+            notes: [
+                "I built the interface with ncurses and stored application usage in SQLite. Sway is a window manager for Wayland.",
+                "A separate thread monitors focus changes through swaymsg IPC, keeping the interface responsive. The app closes blocked programs when they reach their limits.",
+            ],
+        },
+        {
+            name: "Arch Linux for E Ink",
+            art: "eink",
+            url: "https://github.com/ethanrackleff/dotfiles",
+            linkLabel: "GitHub README",
+            story: "On an E Ink monitor, a full-screen refresh interrupts whatever you’re reading. I built a grayscale setup for my laptop that cut those refreshes by 60%.",
+            notes: [
+                "I used Bash scripts to switch the desktop and editor color schemes together. The configuration was designed to reduce eye strain and distractions.",
+            ],
+        },
+        {
+            name: "Classifying mathematical theorems",
+            art: "theorems",
+            url: "https://github.com/ethanrackleff/Classifying_Mathematical_Information_with_LLMs",
+            story: "Could a language model tell which branch of mathematics a theorem belongs to? We tested nine categories and improved classification accuracy from 60% to 92%.",
+            notes: [
+                "I fine-tuned DistilBERT and DistilGPT2 in Jupyter Notebook using Python and PyTorch.",
+                "I presented the results in a research poster and paper at a Colgate University natural language processing conference.",
+            ],
+        },
+        {
+            name: "Guitar distortion circuit",
+            date: "Colgate · COSC 255",
+            art: "circuit",
+            story: "Turning one knob on our breadboard changed both the volume and the amount of distortion. My lab partner and I wanted a warmer guitar sound without a big jump in volume.",
+            notes: [
+                "We built the circuit for Analog Music Effects in Colgate’s COSC 255 course. We used an op-amp and high-pass and low-pass filters to shape the signal.",
+            ],
+        },
+    ],
     skills: `
         <ul>
             <li>Languages

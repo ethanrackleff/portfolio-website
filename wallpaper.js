@@ -5,7 +5,25 @@
     const { width, height } = canvas;
     const flock = [[0, 0, 7], [-23, -11, 6], [-47, 9, 5]];
     const stars = [[622, 155], [754, 113], [706, 48], [833, 82], [531, 55], [399, 122]];
-    const glyphs = [[7,5,5,5,7], [2,6,2,2,7], [7,1,7,4,7], [7,1,6,1,7], [4,4,7,2,2], [2,7,2,2,7], [5,5,2,5,5]];
+    const cityWindows = [
+        [310,392], [326,386], [340,396], [352,379], [361,389], [379,382], [392,401],
+        [451,318], [456,332], [466,272], [479,265], [486,280], [482,322], [500,326],
+        [511,241], [524,238], [535,231], [520,251], [508,264], [529,266], [512,279],
+        [536,287], [550,294], [569,283], [582,292], [596,281], [604,271], [608,293],
+        [626,196], [638,201], [650,196], [658,206], [630,211], [642,216], [650,226],
+        [626,231], [638,226], [634,241], [654,236], [646,246], [626,256], [658,256],
+        [638,261], [650,266], [630,271], [642,276], [654,281], [626,286], [638,291],
+        [671,260], [679,271], [686,252], [695,268], [710,293], [681,309], [702,317],
+        [729,235], [739,242], [750,232], [757,237], [726,276], [738,266], [751,261],
+        [733,286], [757,279], [770,295], [731,311], [765,306], [786,275], [778,254],
+        [811,232], [816,257], [808,286], [819,303], [840,220], [848,237], [841,266],
+        [847,283], [837,300], [867,276], [870,305], [711,389], [720,375], [741,393],
+        [747,379], [767,373], [779,383], [496,384], [528,395], [585,392], [644,386],
+    ];
+    const bridgeLights = [
+        [445, 266], [481, 287], [517, 300], [553, 307], [589, 309],
+        [625, 304], [661, 294], [697, 278], [733, 257], [769, 232],
+    ];
     const boat = new Image();
     let theme, ink, paper, start, frame;
     let lastPaint = 0;
@@ -118,25 +136,38 @@
         water(t, 351, 420, 375, 70);
     }
 
-    function stream(x, y, seed, floor = height, length = 9) {
-        for (let j = 0; j < length; j++) {
-            const top = Math.floor(y / 8) * 8 - j * 8;
-            if (top < 0 || top > floor || (j > 4 && (j + seed) % 3 === 0)) continue;
-            const glyph = glyphs[(seed + top / 4) % glyphs.length];
-            for (let row = 0; row < 5; row++) {
-                for (let col = 0; col < 3; col++) {
-                    if (glyph[row] & (1 << col)) pixel(x - col, top + row);
-                }
+    function city(t) {
+        cityWindows.forEach(([x, y], i) => {
+            const light = Math.sin(t * (1.3 + i % 7 * .17) + i * 2.39);
+            if (light < .25) return;
+            pen.globalAlpha = (light - .25) / .75;
+            pen.fillStyle = paper;
+            pixel(x - 1, y - 1, 4, 5);
+            pen.fillStyle = ink;
+            pixel(x, y, 2, 3);
+            if (light > .81 && i % 3 === 0) pixel(x + 4, y, 2, 3);
+            if (light > .95 && i % 7 === 0) sparkle(x, y + 1, 3);
+        });
+        bridgeLights.forEach(([x, y], i) => {
+            const light = Math.sin(t * 2.1 - i * 2.45);
+            pen.globalAlpha = .65 + light * .35;
+            pen.fillStyle = paper;
+            pixel(x - 2, y - 2, 5, 5);
+            pen.fillStyle = ink;
+            sparkle(x, y, light > .9 ? 4 : light > .55 ? 2 : 1);
+        });
+        for (const x of [224, 642, 745]) {
+            for (let i = 0; i < 12; i++) {
+                const glint = Math.sin(t * 2.4 + i * 4 + x);
+                if (glint <= 0) continue;
+                const offset = Math.sin(i * 14 + x + t * .55) * (4 + i * 1.45);
+                pen.globalAlpha = glint * .85;
+                pixel(x + offset - 4, 423 + i * 7, 3 + Math.round(glint * 8));
             }
         }
-    }
-
-    function city(t) {
-        for (let i = 0; i < 10; i++) {
-            const y = (t * (22 + i % 4 * 7) + i * 103) % 386;
-            if (y < 221) stream(218 + i * 67, y, i, 166, 5);
-        }
-        if (t % 3 < 1.2) sparkle(642, 84, 2);
+        pen.globalAlpha = 1;
+        const beacon = Math.round((1 + Math.cos(t * 2.5)) * 2);
+        if (beacon) sparkle(642, 84, beacon);
         water(t, 273, 430, 500, 74);
     }
 
@@ -178,7 +209,15 @@
         pen.fillStyle = ink;
         if (overWater(x, y)) return ripple(x, y, age);
         if (theme === "newYork") {
-            for (let i = -1; i <= 1; i++) stream(x + i * 10, y + age * (64 + i * 9), i + 5);
+            if (age < .85) sparkle(x, y, Math.round(6 - age * 7));
+            for (const [wx, wy] of cityWindows) {
+                const distance = Math.hypot(wx - x, wy - y);
+                const pulse = 1 - Math.abs(age * 2.5 - distance / 32);
+                if (pulse <= 0 || distance > 168) continue;
+                pen.globalAlpha = pulse;
+                sparkle(wx, wy, 2);
+            }
+            pen.globalAlpha = 1;
         } else if (theme === "blairstown") meteor(x, y, age);
         else if (theme === "stowe" || theme === "austin") {
             pen.fillStyle = theme === "stowe" ? paper : ink;
@@ -205,12 +244,9 @@
             const radius = Math.min(size - 1, Math.floor((id - trail[0].id) / 12));
             pixel(x - radius, y - radius, 2 * radius + 1, 2 * radius + 1);
             if (radius) pixel(x - radius - 1, y + 1, 2, radius);
-        } else if (theme === "newYork") {
-            y += age * 38;
-            pen.fillStyle = paper;
-            pixel(x - 3, Math.floor(y / 8) * 8 - (size - 1) * 8 - 1, 5, size * 8);
-            pen.fillStyle = ink;
-            stream(x, y, id, height, size);
+        } else if (theme === "newYork" && !overWater(x, y)) {
+            if (id % 4 === 0) sparkle(x, y, size);
+            else pixel(x, y, size, size);
         } else if (theme === "blairstown" || theme === "stowe") {
             const snow = theme === "stowe";
             const radius = snow ? size : id % 3 ? size - 1 : size + 2;

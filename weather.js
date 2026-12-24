@@ -1,19 +1,32 @@
 (() => {
     const locations = {
-        hamilton: ["Colgate", 42.817, -75.54],
-        japan: ["Kyoto, Japan", 35.0116, 135.7681],
-        newYork: ["New York City", 40.7128, -74.006],
-        austin: ["Austin, TX", 30.2672, -97.7431],
-        blairstown: ["Blairstown, NJ", 40.9832, -74.9603],
-        sausalito: ["Sausalito, CA", 37.8591, -122.4853],
-        stowe: ["Stowe, VT", 44.4656, -72.685],
-        edinburgh: ["Edinburgh", 55.9533, -3.1883],
+        hamilton: ["Colgate", 42.817, -75.54, "America/New_York"],
+        japan: ["Kyoto, Japan", 35.0116, 135.7681, "Asia/Tokyo"],
+        newYork: ["New York City", 40.7128, -74.006, "America/New_York"],
+        austin: ["Austin, TX", 30.2672, -97.7431, "America/Chicago"],
+        blairstown: ["Blairstown, NJ", 40.9832, -74.9603, "America/New_York"],
+        sausalito: ["Sausalito, CA", 37.8591, -122.4853, "America/Los_Angeles"],
+        stowe: ["Stowe, VT", 44.4656, -72.685, "America/New_York"],
+        edinburgh: ["Edinburgh", 55.9533, -3.1883, "Europe/London"],
     };
     const weather = document.getElementById("weather");
     const place = document.getElementById("weather-place");
     const temperature = document.getElementById("temperature");
     const interval = 15 * 60 * 1000;
-    let station, current, request, timer;
+    const time = document.getElementById("time");
+    let station, current, request, timer, clock, clockTimer;
+
+    function tick() {
+        clearTimeout(clockTimer);
+        if (document.hidden) return;
+        const now = new Date();
+        time.textContent = clock.format(now);
+        time.dateTime = now.toISOString();
+        time.title = locations[station][0] + " · " + now.toLocaleDateString("en-US", {
+            timeZone: locations[station][3], weekday: "long", month: "long", day: "numeric",
+        });
+        clockTimer = setTimeout(tick, 60000 - Date.now() % 60000);
+    }
 
     function display() {
         const age = Date.now() - current?.time * 1000;
@@ -22,12 +35,7 @@
         const city = locations[station][0];
         place.textContent = city;
         temperature.textContent = value;
-        weather.hidden = !available;
-        weather.setAttribute("aria-label", city + " " + value + " · Weather by Open-Meteo");
-        if (available) {
-            const time = new Date(current.time * 1000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-            weather.title = city + " · " + value + " at " + time + " · Open-Meteo";
-        }
+        weather.title = available ? city + " · " + value + " at " + clock.format(current.time * 1000) + " · Open-Meteo" : city;
     }
 
     async function update() {
@@ -35,7 +43,7 @@
         clearTimeout(timer);
         display();
         const remaining = current?.time * 1000 + interval - Date.now();
-        if (remaining > 0 && remaining <= interval && !weather.hidden) {
+        if (remaining > 0 && remaining <= interval && temperature.textContent) {
             timer = setTimeout(update, remaining + 5000);
             return;
         }
@@ -60,7 +68,7 @@
             if (request === controller) {
                 request = null;
                 display();
-                timer = setTimeout(update, weather.hidden ? 60000 : interval);
+                timer = setTimeout(update, temperature.textContent ? interval : 60000);
             }
         }
     }
@@ -72,6 +80,10 @@
         clearTimeout(timer);
         request = null;
         station = next;
+        clock = new Intl.DateTimeFormat("en-US", {
+            timeZone: locations[station][3], hour: "numeric", minute: "2-digit",
+        });
+        tick();
         current = null;
         try {
             current = JSON.parse(localStorage.getItem("workstation." + station));
@@ -82,6 +94,7 @@
 
     new MutationObserver(changeLocation).observe(document.documentElement, { attributeFilter: ["data-theme"] });
     window.addEventListener("online", update);
+    document.addEventListener("visibilitychange", tick);
     document.addEventListener("visibilitychange", update);
     changeLocation();
 })();

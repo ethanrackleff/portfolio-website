@@ -14,13 +14,78 @@ const portfolio = (() => {
     }));
     const pages = new Map([...posts, ...notes, ...photos, ...sections].map(page => [page.key, page]));
 
-    function render(container, key) {
+    function renderWork(article, key, terminal) {
+        const projects = key === "projects";
+        const heading = projects ? "Projects" : "Experience";
+        const github = '<a class="work-link" href="https://github.com/ethanrackleff">GitHub ↗</a>';
+        const toggle = '<button class="work-all">Show all notes</button>';
+        const noteLabel = projects ? "Build notes" : "Work notes";
+        const items = resume[key].map((item, i) => {
+            const title = item.url ? `<a href="${item.url}">${item.name} ↗</a>` : item.name;
+            const date = item.date ? `<span class="work-date">${item.date}</span>` : "";
+            const notes = item.notes.map(note => `<li>${note}</li>`).join("");
+            if (terminal) {
+                const job = item.role ? `${item.role} at ` : "";
+                return `<li><strong>${job}${title}</strong> ${date}<ul><li>${item.story}</li>${notes}</ul></li>`;
+            }
+            const picture = projects
+                ? `<img src="illustrations/${item.art}.svg" alt="" width="116" height="84">`
+                : `<svg aria-hidden="true"><use href="#work-${item.icon}"/></svg>`;
+            const repo = projects && item.url
+                ? `<a class="work-link" href="${item.url}" aria-label="${item.name} on GitHub">${item.linkLabel || "GitHub"} ↗</a>` : "";
+            return `<section class="work-item">
+                ${picture}
+                <div class="work-copy">
+                    <div class="work-heading"><h2>${projects ? item.name : title}</h2>${date}</div>
+                    ${item.role ? `<div class="work-role">${item.role}</div>` : ""}
+                    <p>${item.story}</p>
+                    <div class="work-actions">
+                        <button aria-expanded="false" aria-controls="${key}-notes-${i}" aria-label="${noteLabel} for ${item.name}">${noteLabel}</button>
+                        ${repo}
+                    </div>
+                    <ul id="${key}-notes-${i}" hidden>${notes}</ul>
+                </div>
+            </section>`;
+        }).join("");
+        if (terminal) {
+            article.innerHTML = `<h1>${heading}</h1>${projects ? github : ""}<ul>${items}</ul>`;
+        } else {
+            article.classList.add("work");
+            article.innerHTML = `<header><h1>${heading}</h1>${projects ? github : toggle}</header>${items}`;
+            const options = [...article.querySelectorAll(".work-actions button")];
+            const all = article.querySelector(".work-all");
+            function expand(button, open) {
+                button.setAttribute("aria-expanded", String(open));
+                article.querySelector("#" + button.getAttribute("aria-controls")).hidden = !open;
+            }
+            function allOpen() {
+                return options.every(button => button.getAttribute("aria-expanded") === "true");
+            }
+            article.addEventListener("click", event => {
+                const button = event.target.closest("button");
+                if (!button) return;
+                if (button === all) {
+                    const open = !allOpen();
+                    for (const option of options) expand(option, open);
+                } else expand(button, button.getAttribute("aria-expanded") !== "true");
+                if (all) all.textContent = allOpen() ? "Hide all notes" : "Show all notes";
+            });
+        }
+        for (const link of article.querySelectorAll("a")) {
+            link.target = "_blank";
+            link.rel = "noreferrer";
+        }
+    }
+
+    function render(container, key, inTerminal = false) {
         const page = pages.get(key);
         if (!page) return false;
         const article = document.createElement("article");
         article.className = "reading";
         article.dataset.page = key;
-        if (Object.hasOwn(resume, key)) {
+        if (key === "projects" || key === "experience") {
+            renderWork(article, key, inTerminal);
+        } else if (Object.hasOwn(resume, key)) {
             article.classList.add("resume");
             article.innerHTML = resume[key];
         } else if (page.src) {
@@ -100,7 +165,7 @@ const portfolio = (() => {
         else if (command === "exit") document.querySelector("#close").click();
         else {
             const result = document.createElement("div");
-            if (render(result, command)) log.append(result);
+            if (render(result, command, true)) log.append(result);
             else echo(command + ": command not found");
         }
     }

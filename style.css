@@ -29,7 +29,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     z-index: 2;
     height: var(--bar-height);
     padding: 0 clamp(18px, 2vw, 32px);
-    gap: 1.65rem;
+    gap: 1.1rem;
     background: var(--paper);
     border-bottom: 2px solid;
     font-weight: 500;
@@ -79,13 +79,12 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     display: block;
     text-align: left;
     width: 100%;
-    padding: .48rem 1.25rem;
+    padding: .6rem 1.25rem;
 }
 .menu button:disabled { cursor: default; opacity: .55; }
 .menu hr { border: 0; border-top: 1px dotted; margin: .25rem 0; }
 .clock { margin-left: auto; gap: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #weather { font-size: .92em; }
-#weather:hover { text-decoration: underline; text-underline-offset: 3px; }
 #temperature:not(:empty) { margin-left: .25em; font-weight: 600; }
 .workspace {
     position: relative;
@@ -104,12 +103,14 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(12px, 3.7vh, 44px);
-    padding: clamp(19px, 5vh, 56px) 0 20px;
+    gap: clamp(0px, 3.7vh - 18px, 26px);
+    padding: clamp(10px, 5vh - 9px, 47px) 0 12px;
     overflow: auto;
     user-select: none;
 }
 .desk > * {
+    width: calc(100% - 12px);
+    padding: 9px 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -164,10 +165,10 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .title-bar {
     display: grid;
     gap: .5rem;
-    grid-template-columns: 30px minmax(0, 1fr) 30px;
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
     align-items: center;
-    padding: 2px 5px;
-    min-height: 36px;
+    padding: 0 2px;
+    min-height: 37px;
     background: var(--paper);
     border-bottom: 2px solid;
     touch-action: none;
@@ -176,7 +177,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #bar { cursor: grab; }
 #bar:active { cursor: grabbing; }
 .expanded #bar { cursor: default; }
-.title-bar button { display: grid; place-items: center; width: 30px; height: 29px; }
+.title-bar button { display: grid; place-items: center; width: 100%; height: 35px; }
 .title-bar button::before {
     content: "";
     width: 18px;
@@ -250,7 +251,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     font: .84rem/1.25 var(--mono);
 }
 .toolbar > div { display: flex; border: 1px solid; }
-.toolbar button { display: grid; place-items: center; width: 34px; height: 26px; }
+.toolbar button { display: grid; place-items: center; width: 40px; height: 33px; }
 .toolbar svg { width: 16px; height: 16px; }
 .toolbar button[aria-pressed=true], .toolbar button:hover { color: var(--paper); background: var(--ink); }
 .toolbar button:focus-visible, .columns button:focus-visible, .entry:focus-visible { outline-offset: -3px; }
@@ -262,7 +263,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     text-align: left;
     font-weight: 600;
     font-size: .87rem;
-    padding: .42rem .95rem;
+    padding: .57rem .95rem;
     white-space: nowrap;
 }
 .columns button + button { border-left: 1px solid; }
@@ -328,7 +329,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-height: 680px) and (min-width: 761px) {
     .viewer { top: 3vh; max-height: calc(100% - 6vh); }
     .pane { --pad: 24px; }
-    .desk { gap: 13px; padding-top: 18px; }
+    .desk { gap: 0; padding-top: 12px; }
+    .desk > * { padding-block: 6px; }
     .entry { min-height: 3.1rem; }
 }
 @media (max-width: 900px) {
@@ -354,7 +356,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         margin-inline: auto;
         padding: 8px 4px;
     }
-    .desk > * { gap: 4px; font-size: clamp(.6rem, 2.85vw, .78rem); }
+    .desk > * { width: auto; flex: 1 0 auto; padding: 0; gap: 4px; font-size: clamp(.6rem, 2.85vw, .78rem); }
     .desktop-icon { width: 38px; height: 38px; }
     .desk > * > span:last-child { padding: 2px; }
     .viewer, .viewer.expanded {
@@ -404,6 +406,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 380px) {
     .menu-bar { font-size: .82rem; padding-inline: 8px; }
+    .brand { padding-inline: .4rem; margin-left: -.4rem; }
     .menus summary { padding-inline: .32rem; }
 }
 @media (max-width: 340px) {
@@ -498,11 +501,12 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     display: grid;
     grid-template-columns: auto auto;
     align-items: center;
-    gap: .7rem;
+    gap: .22rem;
     border-top: 1px solid;
     padding-top: 1.4em;
     margin-top: 1.6em;
 }
+.preferences label { min-height: 32px; }
 .preferences label:has(input:disabled) { opacity: .65; cursor: default; }
 .preferences input:disabled { cursor: default; }
 .done {

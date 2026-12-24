@@ -18,7 +18,6 @@
     const notes = [...portfolio.notes, { key: "routes", title: "Favorite Routes" }, ...portfolio.photos];
     const pages = [...portfolio.sections, ...portfolio.posts, ...notes];
     const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
-    const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
     const calendar = new Intl.DateTimeFormat("en-US", {
         timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
     });
@@ -26,11 +25,6 @@
     let beforeTerminal = "blog";
     let current = "blog";
     let documentKey;
-
-    function tick() {
-        select("#time").textContent = clock.format(new Date());
-        setTimeout(tick, 60000 - Date.now() % 60000);
-    }
 
     function link(key, label) {
         const anchor = document.createElement("a");
@@ -295,6 +289,5 @@
     bar.addEventListener("lostpointercapture", () => { drag = undefined; });
     window.addEventListener("resize", () => contain());
     window.addEventListener("hashchange", () => render(true));
-    tick();
     render(false);
 })();
