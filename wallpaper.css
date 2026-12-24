@@ -36,7 +36,7 @@
 
 :root[data-theme="hamilton"] { --cursor: url("cursors/alpine.svg") 1 1; }
 :root[data-theme="japan"] { --cursor: url("cursors/eink.svg") 1 1; }
-:root[data-theme="softWhite"] { --cursor: url("cursors/softWhite.svg") 1 1; }
+:root[data-theme="stowe"] { --cursor: url("cursors/stowe.svg") 1 1; }
 :root[data-theme="blairstown"] { --cursor: url("cursors/midnight.svg") 1 1; }
 :root[data-theme="newYork"] { --cursor: url("cursors/matrix.svg") 1 1; }
 :root[data-theme="austin"] { --cursor: url("cursors/amber.svg") 1 1; }

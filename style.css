@@ -1,6 +1,6 @@
 [data-theme="hamilton"], :root { --paper: #f8f7ee; --ink: #18221c; }
 [data-theme="japan"] { --paper: #fff; --ink: #000; }
-[data-theme="softWhite"] { --paper: #fff1dc; --ink: #483226; }
+[data-theme="stowe"] { --paper: #fff1dc; --ink: #483226; }
 [data-theme="blairstown"] { --paper: #171e33; --ink: #d7e3fa; }
 [data-theme="newYork"] { --paper: #061309; --ink: #a7f6af; }
 [data-theme="austin"] { --paper: #231b15; --ink: #ffca78; }
@@ -91,7 +91,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     position: relative;
     height: calc(100vh - var(--bar-height));
     height: calc(100dvh - var(--bar-height));
-    min-height: 320px;
+    min-height: min(320px, 100dvh - var(--bar-height));
     background: var(--paper);
 }
 .workspace.plain {

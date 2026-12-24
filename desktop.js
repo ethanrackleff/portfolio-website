@@ -9,6 +9,11 @@
     const bar = select("#bar");
     const zoom = select("#zoom");
     const menus = [...document.querySelectorAll(".menus details")];
+    const applications = new Map([
+        ["bikes", { icon: "art-leaving-the-screen", mount: mountBikes }],
+        ["gear", { icon: "art-slow-display", mount: mountGear }],
+    ]);
+    let unmount;
     const notes = [...portfolio.notes, ...portfolio.photos];
     const pages = [...portfolio.sections, ...portfolio.posts, ...notes];
     const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
@@ -86,7 +91,7 @@
     const bytes = new TextEncoder();
 
     function displayName(item) {
-        const markdown = portfolio.notes.includes(item) || item.key === "experience" || item.key === "projects";
+        const markdown = (portfolio.notes.includes(item) && !applications.has(item.key)) || item.key === "experience" || item.key === "projects";
         return markdown ? item.title + ".md" : item.title;
     }
 
@@ -94,11 +99,15 @@
         const row = link(file.item.key, "");
         row.className = "entry";
         const art = document.getElementById("art-" + file.item.key);
-        const drawing = art
-            ? `<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#file"/><use href="#${art.id}" x="6" y="11" width="28" height="28"/></svg>`
-            : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
+        const app = applications.get(file.item.key);
+        const drawing = app
+            ? `<svg aria-hidden="true"><use href="#${app.icon}"/></svg>`
+            : art
+                ? `<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#file"/><use href="#${art.id}" x="6" y="11" width="28" height="28"/></svg>`
+                : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
         row.innerHTML = drawing + "<span></span>";
         row.querySelector("span").textContent = file.name;
+        if (app) row.classList.add("app-entry");
         if (file.item.date) {
             const date = document.createElement("time");
             date.dateTime = file.item.date;
@@ -106,7 +115,9 @@
             row.append(date);
         }
         const size = document.createElement("small");
-        size.textContent = !file.item.markdown ? "—" : file.size < 1024 ? file.size + " B" : (file.size / 1024).toFixed(1) + " KB";
+        if (app) size.textContent = "Application";
+        else if (!file.item.markdown) size.textContent = "—";
+        else size.textContent = file.size < 1024 ? file.size + " B" : (file.size / 1024).toFixed(1) + " KB";
         row.append(size);
         return row;
     }
@@ -114,7 +125,7 @@
     function directory(key) {
         const isBlog = key === "blog";
         const files = (isBlog ? portfolio.posts : notes).map(item => ({
-            item, name: displayName(item), size: bytes.encode(item.markdown || "").length,
+            item, name: displayName(item), size: applications.has(item.key) ? -1 : bytes.encode(item.markdown || "").length,
         }));
         pane.innerHTML = `
             <div class="folder-head">
@@ -125,7 +136,7 @@
                 </div>
             </div>
             <div class="toolbar">
-                <span>${files.length} ${files.length === 1 ? "file" : "files"}</span>
+                <span>${files.length} ${files.length === 1 ? "item" : "items"}</span>
                 <div role="group" aria-label="Folder view">
                     <button data-view="list" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list-view"/></svg></button>
                     <button data-view="grid" aria-label="Icon view" title="Icon view"><svg aria-hidden="true"><use href="#grid-view"/></svg></button>
@@ -135,7 +146,7 @@
                 <div class="columns">
                     <button data-sort="name">Name</button>
                     ${isBlog ? '<button data-sort="date">Published</button>' : ""}
-                    <button data-sort="size">Size</button>
+                    <button data-sort="size">${isBlog ? "Size" : "Size / kind"}</button>
                 </div>
                 <div class="entries"></div>
             </div>`;
@@ -185,6 +196,13 @@
     function render(focus) {
         const key = location.hash.slice(1) || "blog";
         if (key === "terminal" && current !== key) beforeTerminal = current;
+        if (unmount && key !== current) {
+            unmount();
+            unmount = null;
+            documentKey = undefined;
+            pane.removeAttribute("data-app");
+            pane.replaceChildren();
+        }
         current = key;
         viewer.hidden = key === "desktop";
         select("#toggle-size").disabled = viewer.hidden;
@@ -215,7 +233,12 @@
         } else {
             if (documentKey !== lastPage) {
                 documentKey = lastPage;
-                if (page) {
+                if (applications.has(key)) {
+                    pane.dataset.app = key;
+                    pane.innerHTML = `<div class="app-toolbar"><a class="back" href="#notes">← Notes</a></div>
+                        <div class="app-content"></div>`;
+                    unmount = applications.get(key).mount(pane.querySelector(".app-content"));
+                } else if (page) {
                     portfolio.render(pane, page.key);
                     if (!portfolio.sections.includes(page)) {
                         const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");

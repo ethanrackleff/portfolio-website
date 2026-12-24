@@ -1,11 +1,12 @@
 (() => {
     const locations = {
-        hamilton: ["Hamilton, NY", 42.817, -75.54],
+        hamilton: ["Colgate", 42.817, -75.54],
         japan: ["Kyoto, Japan", 35.0116, 135.7681],
         newYork: ["New York City", 40.7128, -74.006],
         austin: ["Austin, TX", 30.2672, -97.7431],
         blairstown: ["Blairstown, NJ", 40.9832, -74.9603],
         sausalito: ["Sausalito, CA", 37.8591, -122.4853],
+        stowe: ["Stowe, VT", 44.4656, -72.685],
         edinburgh: ["Edinburgh", 55.9533, -3.1883],
     };
     const weather = document.getElementById("weather");
@@ -65,8 +66,7 @@
     }
 
     function changeLocation() {
-        const theme = document.documentElement.dataset.theme;
-        const next = theme === "softWhite" ? "hamilton" : theme;
+        const next = document.documentElement.dataset.theme;
         if (next === station) return;
         request?.abort();
         clearTimeout(timer);

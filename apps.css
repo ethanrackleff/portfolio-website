@@ -1,0 +1,210 @@
+.files.notes { --columns: minmax(0, 1fr) 8rem; }
+.files.notes .app-entry small { font-family: var(--sans); font-weight: 600; }
+.grid .app-entry svg { width: 62px; }
+.viewer:has(#documents[data-app]):not(.expanded) { height: min(78dvh, 660px); }
+@media (min-width: 761px) and (aspect-ratio > 6/5) {
+    .viewer:has(#documents[data-app]):not(.expanded) { width: min(78vw, 1020px); }
+    .viewer:has(#documents[data-app="gear"]):not(.expanded) { width: min(76vw, 930px); height: min(64dvh, 550px); }
+}
+#documents[data-app] {
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    container-type: inline-size;
+}
+.app-toolbar {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    border-bottom: 1px solid;
+    flex-shrink: 0;
+    min-height: 45px;
+    padding: 6px 18px;
+}
+.app-toolbar .back { margin: 0; flex: none; }
+.app-toolbar h2 { margin: 0; padding: .2em 0 .2em 1rem; border-left: 1px solid var(--rule); font-size: 1.08rem; letter-spacing: -.025em; }
+.app-toolbar .strava { margin-left: auto; font-size: .92rem; white-space: nowrap; font-weight: 600; }
+.app-toolbar .strava:hover { text-decoration: underline; text-underline-offset: 3px; }
+.app-content { width: 100%; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.bike-room {
+    display: grid;
+    position: relative;
+    grid-template-columns: minmax(0,1fr) clamp(205px,24cqw,290px);
+    grid-template-rows: 1fr auto;
+    height: 100%;
+    min-height: 474px;
+}
+.bike-stage {
+    position: relative;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ink) 22%, transparent) .8px, transparent .95px) center / 18px 18px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+}
+.bike-stage canvas {
+    display: block;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    height: 0;
+    touch-action: none;
+    image-rendering: pixelated;
+    cursor: grab;
+    outline-offset: -3px;
+}
+.bike-stage canvas:active { cursor: grabbing; }
+.bike-angle {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    padding: 1px 5px;
+    background: var(--paper);
+    font: .74rem/1.4 var(--mono);
+    color: var(--muted);
+    pointer-events: none;
+    white-space: pre;
+}
+.bike-toolbar { display: flex; padding: 7px 14px 12px; gap: 7px; }
+.bike-toolbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    padding: .32em .8em;
+    min-height: 31px;
+    min-width: 34px;
+    font-weight: 600;
+    font-size: .86rem;
+    background: var(--paper);
+    border: 1px solid;
+    box-shadow: 1px 1px var(--ink);
+}
+.bike-toolbar :is([data-action="spin"],[data-action="pedal"])::before {
+    content: "";
+    border: 5px solid transparent;
+    border-left: 8px solid currentColor;
+    border-right: 0;
+}
+.bike-toolbar button[aria-pressed="true"]::before { border: solid currentColor; border-width: 0 3px; width: 9px; height: 10px; }
+.bike-toolbar :is([data-action="in"], [data-action="out"]) { font-size: 1.16rem; padding: 0 6px; }
+.bike-toolbar [data-action="out"] { margin-left: auto; }
+.bike-toolbar button:hover, .bike-room button[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+}
+.bike-marker {
+    position: absolute;
+    background: var(--ink);
+    color: var(--paper);
+    outline: 1px solid;
+    font: 600 .8rem/1.1 var(--sans);
+    padding: 6px 9px;
+    white-space: nowrap;
+    pointer-events: none;
+    transform: translate(var(--shift), calc(-100% - 19px));
+}
+.bike-marker.below { transform: translate(var(--shift),19px); }
+.bike-marker::before {
+    content: "";
+    width: 1px;
+    height: 16px;
+    background: var(--ink);
+    box-shadow: 1px 0 var(--paper);
+    position: absolute;
+    top: 100%;
+    left: calc(0px - var(--shift));
+}
+.bike-marker::after {
+    content: "";
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    top: calc(100% + 15px);
+    left: calc(-4px - var(--shift));
+    border: 2px solid var(--ink);
+    background: var(--paper);
+    outline: 1px solid var(--paper);
+}
+.bike-marker.below::before { top: -16px; }
+.bike-marker.below::after { top: -23px; }
+.bike-parts { border-left: 1px solid; }
+.bike-parts h3 { margin: 0; font-size: .95rem; padding: .85rem 1.2rem; border-bottom: 1px solid; }
+.bike-choices button {
+    display: flex;
+    width: 100%;
+    padding: .58em 1.15em;
+    gap: .78em;
+    font-size: .93rem;
+    align-items: center;
+    border-bottom: 1px dotted var(--rule);
+    outline-offset: -3px;
+}
+.bike-choices svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.7; fill: none; }
+.bike-choices button.pointed:not([aria-pressed="true"]) { background: color-mix(in srgb, var(--ink) 12%, var(--paper)); }
+.bike-description { padding: 1.1rem; }
+.bike-description h4, .bike-description p { margin: 0; }
+.bike-description h4 { font-size: 1.02rem; letter-spacing: -.02em; }
+.bike-description p { color: var(--muted); margin-top: .5rem; font-size: .9rem; line-height: 1.45; }
+.bike-footer {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: .7rem 1rem;
+    font-size: .85rem;
+    border-top: 1px solid;
+}
+.bike-footer button { font-weight: 600; flex-shrink: 0; }
+.bike-footer button::after { content: " …"; }
+.bike-footer button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ride-note:not([hidden]) {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    right: 5%;
+    bottom: 12%;
+    width: min(480px,90%);
+    max-height: 81%;
+    background: var(--paper);
+    border: 2px solid;
+    box-shadow: 4px 4px var(--ink);
+}
+.ride-note .title-bar { grid-template-columns: 28px 1fr; padding-right: 13px; }
+#documents .ride-note .reading { font-size: 1rem; padding: 18px; overflow: auto; outline-offset: -4px; }
+.ride-note .reading h2 { font-size: 1.14em; margin: 1em 0 .5em; }
+.ride-note .reading > :last-child { margin-bottom: 0; }
+@container (max-width: 690px) {
+    .bike-room { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(230px,1fr) auto auto; min-height: 455px; }
+    .bike-parts { border-left: 0; border-top: 1px solid; }
+    .bike-parts h3 { display: none; }
+    .bike-choices { display: grid; grid-template-columns: repeat(3,1fr); }
+    .bike-choices button { padding: 7px 3px; justify-content: center; font-size: .8rem; gap: .4em; }
+    .bike-choices button:not(:nth-child(3n)) { border-right: 1px dotted var(--rule); }
+    .bike-choices svg { width: 17px; height: 17px; }
+    .bike-description { padding: .85rem 1rem; min-height: 108px; }
+    .bike-description h4 { font-size: .94rem; }
+    .bike-description p { font-size: .84rem; margin-top: .3rem; line-height: 1.36; }
+    .bike-angle { top: 3px; left: 3px; font-size: .66rem; }
+    .bike-toolbar { gap: 6px; padding: 6px 9px 10px; }
+    .bike-toolbar button { font-size: .8rem; padding: 0 .52em; min-width: 30px; }
+    .bike-toolbar :is([data-action="in"], [data-action="out"]) { font-size: 1rem; }
+    .bike-footer { font-size: .76rem; padding: .65rem .75rem; }
+    .app-toolbar { padding-inline: 12px; gap: .7rem; }
+    .app-toolbar h2 { padding-left: .7rem; font-size: .94rem; }
+    .app-toolbar .back, .app-toolbar .strava { font-size: .84rem; }
+}
+@container (max-width: 420px) {
+    .bike-choices button { flex-direction: column; gap: 4px; }
+    .app-toolbar h2 { max-width: 14ch; font-size: .84rem; text-wrap: balance; }
+    .bike-toolbar button { font-size: .75rem; }
+    .bike-footer span { max-width: 22ch; }
+    .bike-room { min-height: 508px; }
+    .bike-description { min-height: 110px; }
+    .bike-marker { font-size: .73rem; }
+}

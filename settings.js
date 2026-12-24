@@ -1,13 +1,13 @@
 const settings = (() => {
     const choices = {
-        hamilton: { name: "Hamilton, NY", aliases: ["alpine", "colgate", "colgate university", "default"] },
+        hamilton: { name: "Colgate", aliases: ["alpine", "hamilton ny", "colgate university", "default"] },
         japan: { name: "Japan", aliases: ["eink", "kyoto"] },
         newYork: { name: "New York City", aliases: ["matrix", "nyc"] },
         austin: { name: "Austin", aliases: ["amber", "austin tx"] },
         blairstown: { name: "Blairstown", aliases: ["midnight", "blairstown nj"] },
         sausalito: { name: "Sausalito / SF", aliases: ["sf", "san francisco", "sausalito ca"] },
         edinburgh: { name: "Edinburgh", aliases: ["edinburgh scotland"] },
-        softWhite: { name: "Soft White", aliases: ["cabin"] },
+        stowe: { name: "Stowe", aliases: ["soft white", "cabin", "stowe vt"] },
     };
 
     function themeKey(value) {

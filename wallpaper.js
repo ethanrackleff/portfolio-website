@@ -81,14 +81,18 @@
             const h = (t * 13 + i * 31) % 78;
             const wind = h * .42 + Math.sin(h / 10 - t) * 4;
             const spread = Math.sin(i * 81) * (3 + h * .12);
-            if (i % 6 >= h / 16) pixel(737 - wind + spread, 185 - h, 2, 2);
+            if (i % 6 >= h / 16) pixel(561 - wind + spread, 309 - h, 2, 2);
         }
-        for (let i = 0; i < 84; i++) {
+        for (let i = 0; i < 76; i++) {
             const layer = i % 4;
             const x = 164 + (i * 137 + t * (4 + layer) + 8 * Math.sin(t + i) + width) % (width - 164);
             const y = (i * 93 + t * (12 + layer * 6)) % height;
-            if (layer === 3) sparkle(x, y, 1);
-            else pixel(x, y, 1 + layer % 2, 1 + layer % 2);
+            if (layer === 3) {
+                pen.fillStyle = ink;
+                sparkle(x, y, 1);
+                pen.fillStyle = paper;
+                pixel(x, y);
+            } else pixel(x, y, 1 + layer % 2, 1 + layer % 2);
         }
     }
 
@@ -166,7 +170,7 @@
 
     const animations = {
         hamilton: lake, japan: lake, newYork: city, austin, blairstown: night,
-        sausalito: bay, edinburgh, softWhite: winter,
+        sausalito: bay, edinburgh, stowe: winter,
     };
 
     function respond({ x, y, flight, time }, t) {
@@ -176,8 +180,8 @@
         if (theme === "newYork") {
             for (let i = -1; i <= 1; i++) stream(x + i * 10, y + age * (64 + i * 9), i + 5);
         } else if (theme === "blairstown") meteor(x, y, age);
-        else if (theme === "softWhite" || theme === "austin") {
-            pen.fillStyle = theme === "softWhite" ? paper : ink;
+        else if (theme === "stowe" || theme === "austin") {
+            pen.fillStyle = theme === "stowe" ? paper : ink;
             for (let i = 0; i < 18; i++) {
                 const radius = (i % 13 + 6) * Math.sqrt(age) * 3;
                 sparkle(x + Math.sin(i * 5) * radius + age * 21, y + Math.cos(i * 5) * radius + age ** 2 * 16, age < 1.8 ? 1 : 0);
@@ -203,8 +207,8 @@
             pixel(x - 3, Math.floor(y / 8) * 8 - (size - 1) * 8 - 1, 5, size * 8);
             pen.fillStyle = ink;
             stream(x, y, id, height, size);
-        } else if (theme === "blairstown" || theme === "softWhite") {
-            const snow = theme === "softWhite";
+        } else if (theme === "blairstown" || theme === "stowe") {
+            const snow = theme === "stowe";
             const radius = snow ? size : id % 3 ? size - 1 : size + 2;
             x += snow ? Math.sin(id + age * 4) * 4 : 0;
             y += age * (snow ? 24 : 6);
