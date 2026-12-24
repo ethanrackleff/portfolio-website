@@ -15,7 +15,14 @@ const settings = (() => {
     for (const [value, name] of Object.entries(choices)) {
         const label = document.createElement("label");
         label.innerHTML = `
-            <svg data-theme="${value}" aria-hidden="true"><use href="#theme-sample"/></svg>
+            <svg data-theme="${value}" viewBox="0 0 880 550" aria-hidden="true">
+                <filter id="tint-${value}" color-interpolation-filters="sRGB">
+                    <feFlood flood-color="currentColor"/>
+                    <feComposite in2="SourceAlpha" operator="in"/>
+                </filter>
+                <image href="scenes/${value}.png" width="880" height="550" filter="url(#tint-${value})"/>
+                ${value === "eink" ? '<image href="scenes/boat.png" x="558" y="401" width="168" height="66"/>' : ""}
+            </svg>
             <span><input type="radio" name="theme" value="${value}"> ${name}</span>`;
         group.append(label);
     }
@@ -31,7 +38,9 @@ const settings = (() => {
     function refresh() {
         const theme = root.dataset.theme;
         panel.querySelector(`input[value="${theme}"]`).checked = true;
-        document.querySelector("#current-theme").textContent = "Theme · " + choices[theme];
+        const image = document.querySelector(".wallpaper img");
+        const path = "scenes/" + theme + ".png";
+        if (image.getAttribute("src") !== path) image.src = path;
         document.querySelector(".workspace").classList.toggle("plain", !wallpaper.checked);
         toggle.textContent = wallpaper.checked ? "Hide wallpaper" : "Show wallpaper";
         motion.disabled = !wallpaper.checked || reduced.matches;

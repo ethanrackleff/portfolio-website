@@ -11,9 +11,12 @@
 </head>
 <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="sprites" aria-hidden="true">
-        <filter id="alpine-tint" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <filter id="wallpaper-ink" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feComponentTransfer result="pixels">
+                <feFuncA type="linear" slope="1.5" intercept="-.25"/>
+            </feComponentTransfer>
             <feFlood style="flood-color:var(--ink)"/>
-            <feComposite in2="SourceAlpha" operator="in"/>
+            <feComposite in2="pixels" operator="in"/>
         </filter>
         <symbol id="sprout" viewBox="0 0 32 32">
             <path d="M14 13V8h-4V7H7V5H5V1h6v1h2v2h2v3h1V5h2V3h2V2h7v3h-2v2h-3v1h-4v1h-2v4Z"/>
@@ -22,33 +25,42 @@
             <path d="M7 14h18v10H7ZM19 25h6v1h-6Z"/>
             <path class="light" d="M12 16h2v3h-2Zm6 0h2v3h-2Zm-6 4h2v1h-2Zm6 0h2v1h-2Zm-4 1h4v1h-4Z"/>
         </symbol>
-        <symbol id="folder" viewBox="0 0 32 32">
-            <path d="M1 6h1V5h11v1h2v1h1v1h12v1h1v6h2v5h-1v4h-1v4H2v-1H1Z"/>
-            <path class="light" d="M3 7h9v1h2v1h1v1h12v5H5v2H4v4H3ZM6 17h23v3h-1v3h-1v3H4v-3h1v-3h1Z"/>
-            <path d="M5 11h21v2H7v2H5ZM7 23h8v1H7Zm9 0h1v1h-1ZM6 25h1v1H6Zm2 0h1v1H8Zm2 0h1v1h-1ZM18 7V3h9V1h2v5h-2V4h-7v3Z"/>
+        <symbol id="folder" viewBox="0 0 24 24">
+            <path d="M0 4h10v2h2v1h12v14H0Z"/>
+            <path class="light" d="M2 6h7v2h2v1h11v10H2Z"/>
+            <path d="M2 10h20v1H2Z"/>
         </symbol>
-        <symbol id="case" viewBox="0 0 32 32">
-            <path d="M10 8V5h1V4h10v1h1v3h7v1h2v18h-1v1H2v-1H1V9h2V8Zm3 0h6V6h-6Z" fill-rule="evenodd"/>
-            <path class="light" d="M3 10h26v7H3ZM3 19h26v7H3Z"/>
-            <path d="M5 10h2v16H5Zm20 0h2v16h-2Zm-12 5h6v7h-6ZM8 24h1v1H8Zm2 0h1v1h-1Zm12 0h1v1h-1Zm-2 0h1v1h-1Z"/>
-            <path class="light" d="M14 16h4v5h-4Z"/><path d="M15 18h2v2h-2Z"/>
+        <symbol id="page" viewBox="0 0 24 24">
+            <path d="M3 0h12v1h2v2h2v2h2v19H3Z"/>
+            <path class="light" d="M5 2h9v6h5v14H5Zm11 2h1v1h2v1h-3Z"/>
         </symbol>
-        <symbol id="floppy" viewBox="0 0 32 32">
-            <path d="M3 2h23v2h2v2h2v24H3Z"/>
-            <path class="light" d="M8 3h15v10H8ZM6 16h21v12H6ZM4 4h2v2H4Zm22 6h2v2h-2Z"/>
-            <path d="M10 3h11v8H10ZM8 19h15v1H8Zm0 3h12v1H8Zm0 3h13v1H8Z"/>
-            <path class="light" d="M16 4h3v6h-3Z"/>
+        <symbol id="profile" viewBox="0 0 24 24">
+            <use href="#page"/>
+            <path d="M8 5h4v4H8ZM6 11h2v-1h4v1h2v3H6Zm1 5h10v1H7Zm0 3h7v1H7Z"/>
         </symbol>
-        <symbol id="notebook" viewBox="0 0 32 32">
-            <path d="M5 2h21v2h2v26H5v-1H4V3h1Z"/>
-            <path class="light" d="M6 4h18v22H6Zm0 23h20v1H6Z"/>
-            <path d="M9 4h2v22H9ZM2 7h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2ZM13 8h9v6h-9Zm5 11h4v1h-4Zm-4 2h8v1h-8Z"/>
-            <path class="light" d="M14 9h7v4h-7Z"/>
+        <symbol id="code" viewBox="0 0 24 24">
+            <use href="#page"/>
+            <path d="M9 10h2v2H9v2H7v1h2v2h2v2H9v-2H7v-2H6v-2h1v-1h2Zm6 0h-2v2h2v2h2v1h-2v2h-2v2h2v-2h2v-2h1v-2h-1v-1h-2Z"/>
         </symbol>
-        <symbol id="sheet" viewBox="0 0 32 32">
-            <path d="M5 1h15v2h2v2h2v2h2v2h1v22H5Z"/>
-            <path class="light" d="M7 3h11v8h7v18H7Zm13 2h1v2h2v2h-3Z"/>
-            <path d="M10 13h12v1H10Zm0 3h11v1H10Zm0 3h12v1H10Zm0 3h7v1h-7Zm0 3h9v1h-9Z"/>
+        <symbol id="notebook" viewBox="0 0 24 24">
+            <path d="M4 1h18v22H4Z"/>
+            <path class="light" d="M6 3h14v18H6Z"/>
+            <path d="M2 5h6v2H2zm0 6h6v2H2zm0 6h6v2H2zm8-11h8v2h-8zm0 4h6v1h-6Z"/>
+        </symbol>
+        <symbol id="sheet" viewBox="0 0 24 24">
+            <use href="#page"/>
+            <path d="M7 6h5v1H7zm0 4h10v1H7zm0 3h10v1H7zm0 3h8v1H7zm0 3h6v1H7Z"/>
+        </symbol>
+        <symbol id="file" viewBox="0 0 40 48">
+            <path d="M2 0h24v2h3v3h3v3h3v3h3v37H2Z"/>
+            <path class="light" d="M4 2h20v12h12v32H4ZM26 4h2v2h3v3h3v3h-8Z"/>
+            <path d="M8 7h11v2H8Zm0 31h24v2H8Zm0 4h17v1H8Z"/>
+        </symbol>
+        <symbol id="grid-view" viewBox="0 0 16 16">
+            <path d="M1 1h6v6H1zm8 0h6v6H9zm0 8h6v6H9zM1 9h6v6H1z"/>
+        </symbol>
+        <symbol id="list-view" viewBox="0 0 16 16">
+            <path d="M0 2h3v2H0zm5 0h11v2H5zM0 7h3v2H0zm5 0h11v2H5zM0 12h3v2H0zm5 0h11v2H5z"/>
         </symbol>
         <symbol id="art-leaving-the-screen" viewBox="0 0 32 32">
             <path d="M5 15h6v1h2v2h2v6h-2v2h-2v1H5v-1H3v-2H1v-6h2v-2h2ZM4 18v2H3v3h2v2h6v-2h2v-4h-2v-2H5v1Zm17-3h6v1h2v2h2v6h-2v2h-2v1h-6v-1h-2v-2h-2v-6h2v-2h2Zm0 2v1h-2v6h2v1h6v-1h2v-6h-2v-1Z" fill-rule="evenodd"/>
@@ -67,19 +79,6 @@
             <path class="light" d="M3 5h26v19H3Z"/>
             <path d="M5 7h22v13H5ZM21 21h4v2h-4Z"/>
             <path class="light" d="M9 9h2v2h2v2h2v2h-2v2h-2v1H9v-2h2v-1h1v-2h-1v-2H9Zm7 7h7v2h-7Z"/>
-        </symbol>
-        <pattern id="dots" width="2" height="2" patternUnits="userSpaceOnUse">
-            <path fill="white" d="M0 0h1v1H0zm1 1h1v1H1z"/>
-        </pattern>
-        <mask id="dither"><path fill="url(#dots)" d="M0 0h90v48H0Z"/></mask>
-        <symbol id="theme-sample" viewBox="0 0 90 48">
-            <circle cx="68" cy="12" r="7" fill="none" stroke="currentColor"/>
-            <path mask="url(#dither)" d="M0 18 22 8l16 11 10-8 18 16 17-12 7 6v14H0Z"/>
-            <path d="M0 23 35 13l21 13 4-2 8 5 16-9 6 2v11H0Zm0 12h60v1H0Zm65 1h17v1H65Zm-16 3h24v1H49Zm16 4h11v1H65Z"/>
-            <path d="M90 7 84 25h3l-5 9h4l-6 9-9 5h19ZM78 23l-4 10h2l-4 6h4v7h3v-7h4l-4-6h2Z"/>
-            <path d="M10 9h43v31H10Z"/>
-            <path class="light" d="M11 10h39v26H11Z"/>
-            <path d="M10 15h41v1H10Zm3-4h3v3h-3Zm5 0h30v1H18Zm0 2h30v1H18Zm-3 7h6v6h-6Zm9 1h19v1H24Zm0 3h15v1H24Zm-9 5h30v1H15Zm0 3h22v1H15Z"/>
         </symbol>
     </svg>
 
@@ -109,19 +108,19 @@
     </header>
     <div class="workspace">
         <div class="wallpaper" aria-hidden="true">
-            <img src="alpine.png" alt="">
+            <img src="scenes/alpine.png" alt="">
             <canvas width="880" height="550"></canvas>
         </div>
         <nav class="desk" aria-label="Desktop">
             <a href="#blog"><svg aria-hidden="true"><use href="#folder"/></svg><span>Blog</span></a>
-            <a href="#experience"><svg aria-hidden="true"><use href="#case"/></svg><span>Experience</span></a>
-            <a href="#projects"><svg aria-hidden="true"><use href="#floppy"/></svg><span>Projects</span></a>
+            <a href="#experience"><svg aria-hidden="true"><use href="#profile"/></svg><span>Experience.md</span></a>
+            <a href="#projects"><svg aria-hidden="true"><use href="#code"/></svg><span>Projects.md</span></a>
             <a href="#notes"><svg aria-hidden="true"><use href="#notebook"/></svg><span>Notes</span></a>
             <a href="#terminal" aria-label="Open terminal"><span class="icon-terminal" aria-hidden="true"></span><span>Terminal</span></a>
         </nav>
         <main class="viewer" aria-labelledby="window-title">
             <div class="title-bar" id="bar">
-                <button type="button" id="close" aria-label="Close window" title="Close window"></button>
+                <button type="button" id="close" class="close" aria-label="Close window" title="Close window"></button>
                 <h1 class="window-title" id="window-title">Blog</h1>
                 <button type="button" id="zoom" aria-label="Zoom window" title="Zoom window"></button>
             </div>
@@ -134,10 +133,7 @@
                         <p>Welcome to my portfolio.</p>
                     </div>
                 </div>
-                <div class="listing">
-                    <span>~/portfolio</span>
-                    <button data-settings id="current-theme" title="Open settings"></button>
-                </div>
+                <div class="listing">~/dev</div>
                 <div class="session">
                     <div role="log">Type <b>help</b> to explore my résumé.</div>
                     <form>
@@ -149,7 +145,7 @@
     </div>
     <dialog id="settings" aria-labelledby="settings-title">
         <div class="title-bar">
-            <button type="button" aria-label="Close settings" title="Close settings"></button>
+            <button type="button" class="close" aria-label="Close settings" title="Close settings"></button>
             <h2 class="window-title" id="settings-title">Settings</h2>
         </div>
         <form method="dialog">

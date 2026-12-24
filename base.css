@@ -1,11 +1,4 @@
-@font-face {
-    font-family: Caveat;
-    src: url("fonts/caveat.woff2") format("woff2");
-    font-weight: 400 700;
-    font-display: swap;
-}
 :root {
-    --hand: Caveat, "Bradley Hand", cursive;
     --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
     --serif: Georgia, "Times New Roman", serif;
     --paper: #faf9f3;

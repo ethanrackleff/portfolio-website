@@ -20,7 +20,10 @@
     pointer-events: none;
     image-rendering: pixelated;
 }
-.wallpaper img { filter: url(#alpine-tint); }
+.wallpaper img { filter: url(#wallpaper-ink); }
+@media (max-resolution: 1.25dppx) and (max-width: 1740px) and (max-height: 1130px) {
+    .wallpaper img { image-rendering: auto; }
+}
 @media (max-aspect-ratio: 13/10) {
     .wallpaper { --horizon-x: 67%; --horizon-y: 50%; }
 }

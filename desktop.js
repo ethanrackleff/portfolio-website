@@ -16,7 +16,6 @@
     const calendar = new Intl.DateTimeFormat("en-US", {
         timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
     });
-    let newestFirst = true;
     let lastPage = "blog";
     let beforeTerminal = "blog";
     let current = "blog";
@@ -38,7 +37,7 @@
         const menu = select(id);
         for (const group of groups.filter(group => group.length)) {
             if (menu.childElementCount) menu.append(document.createElement("hr"));
-            for (const item of group) menu.append(link(item.key, item.title));
+            for (const item of group) menu.append(link(item.key, displayName(item)));
         }
     }
 
@@ -76,60 +75,105 @@
         }
     });
 
-    function entry(item) {
-        const row = link(item.key, "");
+    const views = { blog: "list", notes: "list" };
+    const orders = { blog: { by: "date", asc: false }, notes: { by: "name", asc: true } };
+    const bytes = new TextEncoder();
+
+    function displayName(item) {
+        const markdown = portfolio.notes.includes(item) || item.key === "experience" || item.key === "projects";
+        return markdown ? item.title + ".md" : item.title;
+    }
+
+    function entry(file) {
+        const row = link(file.item.key, "");
         row.className = "entry";
-        const drawing = ["leaving-the-screen", "slow-display", "reading-a-route"].includes(item.key) ? "art-" + item.key : "sheet";
-        row.innerHTML = `<svg aria-hidden="true"><use href="#${drawing}"/></svg><span></span>`;
-        row.querySelector("span").textContent = item.title;
-        if (item.date) {
+        const art = document.getElementById("art-" + file.item.key);
+        const drawing = art
+            ? `<svg viewBox="0 0 40 48" aria-hidden="true"><use href="#file"/><use href="#${art.id}" x="6" y="11" width="28" height="28"/></svg>`
+            : '<svg aria-hidden="true"><use href="#sheet"/></svg>';
+        row.innerHTML = drawing + "<span></span>";
+        row.querySelector("span").textContent = file.name;
+        if (file.item.date) {
             const date = document.createElement("time");
-            date.dateTime = item.date;
-            date.textContent = calendar.format(new Date(item.date));
+            date.dateTime = file.item.date;
+            date.textContent = calendar.format(new Date(file.item.date));
             row.append(date);
         }
+        const size = document.createElement("small");
+        size.textContent = !file.item.markdown ? "—" : file.size < 1024 ? file.size + " B" : (file.size / 1024).toFixed(1) + " KB";
+        row.append(size);
         return row;
     }
 
-    function directory(isBlog) {
-        const items = isBlog ? portfolio.posts : notes;
+    function directory(key) {
+        const isBlog = key === "blog";
+        const files = (isBlog ? portfolio.posts : notes).map(item => ({
+            item, name: displayName(item), size: bytes.encode(item.markdown || "").length,
+        }));
         pane.innerHTML = `
-            <div class="intro">
+            <div class="folder-head">
                 <svg aria-hidden="true"><use href="#${isBlog ? "sprout" : "notebook"}"/></svg>
                 <div>
-                    <h2>${isBlog ? "Hi, I’m Ethan." : "My notebook"}</h2>
-                    <p>${isBlog ? "I write about the tools we live with." : "Things I read, ride, climb and carry."}</p>
+                    <h2>${isBlog ? "the things bouncing around in my head" : "My notebook"}</h2>
+                    ${isBlog ? "" : "<p>Things I read, ride, climb and carry.</p>"}
                 </div>
             </div>
-            <div class="listing"><span></span></div>
-            <div class="entries"></div>`;
-        const heading = pane.querySelector(".listing");
-        heading.firstElementChild.textContent = isBlog ? "Blog" : "Notes";
+            <div class="toolbar">
+                <span>${files.length} ${files.length === 1 ? "file" : "files"}</span>
+                <div role="group" aria-label="Folder view">
+                    <button data-view="list" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list-view"/></svg></button>
+                    <button data-view="grid" aria-label="Icon view" title="Icon view"><svg aria-hidden="true"><use href="#grid-view"/></svg></button>
+                </div>
+            </div>
+            <div class="files ${key}">
+                <div class="columns">
+                    <button data-sort="name">Name</button>
+                    ${isBlog ? '<button data-sort="date">Published</button>' : ""}
+                    <button data-sort="size">Size</button>
+                </div>
+                <div class="entries"></div>
+            </div>`;
+
         const list = pane.querySelector(".entries");
-        if (!items.length) {
-            list.textContent = "This folder is empty.";
-            return;
+        const order = orders[key];
+        const switches = pane.querySelectorAll("[data-view]");
+        const columns = pane.querySelectorAll("[data-sort]");
+
+        function changeView(view) {
+            views[key] = view;
+            pane.querySelector(".files").classList.toggle("grid", view === "grid");
+            for (const button of switches) button.setAttribute("aria-pressed", button.dataset.view === view);
         }
-        const sort = document.createElement("button");
+
         function draw() {
-            const sorted = [...items];
-            if (isBlog && !newestFirst) sorted.reverse();
-            sort.textContent = newestFirst ? "Newest first ↓" : "Oldest first ↑";
-            list.replaceChildren(...sorted.map(entry));
-        }
-        if (isBlog && items.length > 1) {
-            sort.addEventListener("click", () => {
-                newestFirst = !newestFirst;
-                draw();
+            for (const column of columns) {
+                const selected = column.dataset.sort === order.by;
+                const ascending = selected ? !order.asc : column.dataset.sort === "name";
+                column.dataset.direction = selected ? (order.asc ? "↑" : "↓") : "";
+                column.title = "Sort by " + column.textContent.toLowerCase() + (ascending ? " ascending" : " descending");
+                column.setAttribute("aria-label", column.title);
+            }
+            files.sort((a, b) => {
+                const direction = order.asc ? 1 : -1;
+                if (order.by === "size") return direction * (a.size - b.size);
+                if (order.by === "date") return direction * a.item.date.localeCompare(b.item.date);
+                return direction * a.name.localeCompare(b.name, "en");
             });
-            heading.append(sort);
+            list.replaceChildren(...files.map(entry));
+            if (!files.length) list.textContent = "This folder is empty.";
         }
+
+        for (const button of switches) button.onclick = () => changeView(button.dataset.view);
+        for (const column of columns) {
+            column.onclick = () => {
+                const by = column.dataset.sort;
+                order.asc = by === order.by ? !order.asc : by === "name";
+                order.by = by;
+                draw();
+            };
+        }
+        changeView(views[key]);
         draw();
-        if (isBlog) {
-            const footer = document.createElement("footer");
-            footer.append(link("about", "About me"), link("experience", "Experience →"));
-            pane.append(footer);
-        }
     }
 
     function render(focus) {
@@ -157,7 +201,7 @@
             if (item.hash === "#" + openApp) item.setAttribute("aria-current", "page");
             else item.removeAttribute("aria-current");
         }
-        title.textContent = isTerminal ? "Terminal" : page?.title || folders.find(item => item.key === parent).title;
+        title.textContent = isTerminal ? "Terminal" : page ? displayName(page) : folders.find(item => item.key === parent).title;
         document.title = "Ethan Rackleff — " + title.textContent;
         if (isTerminal) {
             prompt.focus({ preventScroll: true });
@@ -167,10 +211,12 @@
                 documentKey = lastPage;
                 if (page) {
                     portfolio.render(pane, page.key);
-                    const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
-                    back.className = "back";
-                    pane.prepend(back);
-                } else directory(parent === "blog");
+                    if (!portfolio.sections.includes(page)) {
+                        const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
+                        back.className = "back";
+                        pane.prepend(back);
+                    }
+                } else directory(parent);
                 pane.scrollTop = 0;
             }
             if (focus) pane.focus({ preventScroll: true });

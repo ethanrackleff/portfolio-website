@@ -2,13 +2,13 @@
 
 Open `index.html` directly in a browser. The site works offline with no build step or runtime dependencies.
 
-The Blog window opens on arrival. Use the desktop icons or the File and Go menus to switch documents. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. Use the desktop icons or the File and Go menus to switch documents. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
 Click **Ethan Rackleff** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Alpine is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-Click or tap the sky to send a flock across the mountains. Tap the lake to make ripples. Turn off **Animate wallpaper** to keep the image still. The desktop also respects the device’s reduced motion setting.
+Each theme has its own animated pixel landscape. Watch birds over the Alpine lake, a boat on the E Ink lake, snow at the Soft White cabin, meteors over the Midnight observatory, digital rain over the Matrix skyline or a car on the Amber highway. Click or tap the wallpaper for extra movement. In Alpine, tap the sky for birds or the lake for ripples. Turn off **Animate wallpaper** to keep the image still. The desktop also respects the device’s reduced motion setting.
 
 ## Content
 
@@ -32,10 +32,10 @@ Markdown supports headings, paragraphs, basic ordered and unordered lists, quote
 
 ## Terminal
 
-Click the terminal icon or press the backtick key. Try `help`, `experience`, `blog`, `books`, `theme list` or `theme set matrix`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
+Click the terminal icon or press the backtick key. Try `help`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set matrix`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
 
 The theme names are `alpine`, `eink`, `softWhite`, `midnight`, `matrix` and `amber`. Use `theme set alpine` to return to the original palette.
 
 ## Design
 
-`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` color the landscape in `alpine.png` and draw the moving parts. The pixel icons are in `index.html`. The local Caveat font and its SIL Open Font License are in `fonts/`.
+`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. The pixel icons are in `index.html`.

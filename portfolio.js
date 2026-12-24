@@ -60,20 +60,42 @@ const portfolio = (() => {
         log.append(line);
     }
 
+    function list(heading, items) {
+        echo(heading);
+        const ul = document.createElement("ul");
+        for (const item of items) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ul.append(li);
+        }
+        log.append(ul);
+    }
+
+    function theme(operation) {
+        if (!operation) echo("theme: no operation specified (type theme help for help)");
+        else if (operation === "help") {
+            echo("usage: theme <operation> [...]");
+            list("operations:", ["theme help", "theme set [options]", "theme list"]);
+        } else if (operation === "list") list("These are the available themes:", settings.themes);
+        else if (operation === "set") echo("theme set: no given theme (type theme list to see available themes)");
+        else if (operation.startsWith("set ")) {
+            const name = operation.slice(4).trim();
+            if (!settings.setTheme(name)) echo(`theme set: ${name} not a valid theme (type theme list to see available themes)`);
+        } else echo(`theme: ${operation} not valid (type theme help for help)`);
+    }
+
     function run(command) {
         echo("$ " + command);
         if (command === "clear") log.replaceChildren();
         else if (command === "help") {
-            echo(["help", ...Object.keys(resume), "blog", ...notes.map(note => note.key), "theme", "clear", "exit"].join("  "));
+            list("Type a command to explore my résumé:", [
+                "help", "about", "experience", "projects", "skills", "clear", "theme", "activities", "interests",
+            ]);
         } else if (command === "blog") {
             if (!posts.length) echo("No posts yet.");
             for (const post of posts) echo(post.key + " — " + post.title);
-        } else if (command === "theme list") echo(settings.themes.join("  "));
-        else if (command === "theme" || command === "theme help") echo("theme list  ·  theme set <name>");
-        else if (command.startsWith("theme set ")) {
-            if (settings.setTheme(command.slice(10).trim())) echo("Theme set to " + document.documentElement.dataset.theme + ".");
-            else echo("Unknown theme. Type theme list.");
-        } else if (command === "exit") document.querySelector("#close").click();
+        } else if (command === "theme" || command.startsWith("theme ")) theme(command.slice(5).trim());
+        else if (command === "exit") document.querySelector("#close").click();
         else {
             const result = document.createElement("div");
             if (render(result, command)) log.append(result);
