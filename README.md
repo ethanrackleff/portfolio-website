@@ -2,13 +2,13 @@
 
 Open `index.html` directly in a browser. The desktop works offline without a build step. The current temperature is the only live data request.
 
-Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. Use Go to open a folder, an application or a résumé section. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. Use Go to open any desktop item or written note. The X closes the window. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
 Click **Settings** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Colgate is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-The eight desktop icons follow the selected palette. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate. The Notes and Terminal windows reuse their desktop icons.
+The eight desktop icons follow the selected palette. Wide screens show two columns of four, with Settings aligned over the first column. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate. The Notes and Terminal windows reuse their desktop icons.
 
 The clock towers in Edinburgh and Stowe show the local time. Watch birds over Colgate, a small boat passing Mount Fuji, shimmering windows and bridge lights on the New York waterfront, bats over Austin, stars in Blairstown, gulls over the Golden Gate, birds above Edinburgh Castle or snow over Stowe’s church and ski trails.
 
@@ -22,6 +22,8 @@ Projects and Experience use matching pixel icons. The E Ink configuration links 
 
 Open individual notes for technical details, or choose **Show all notes** in Experience. The terminal prints the same entries with all the notes expanded. Edit the entries in `script.js`. The work pages use `portfolio.js`, `work.css`, the small symbols in `index.html` and the SVG artwork in `illustrations/`.
 
+**Build notes** includes three frames from the [LightOS Weather demo](https://github.com/ethanrackleff/lightWeather#readme), the [E Ink desktop screenshot](https://github.com/ethanrackleff/lifefiles/blob/6c62ebd1fbb85902b808eac683313bea348f9a64/Example.png) and an approved photo of the guitar circuit. These files live in `illustrations/builds/` so they work offline. Select an image to enlarge it. Use the arrow keys to browse a set and Escape to return.
+
 ## Desktop applications
 
 Open **Bikes**, **Favorite Routes** or **Gear** from the desktop, the Go menu or the terminal. All three run locally and follow the selected theme.
@@ -30,15 +32,17 @@ Open **Bikes**, **Favorite Routes** or **Gear** from the desktop, the Go menu or
 
 **Favorite Routes** opens an offline map of three Austin rides. Pick a route and press Ride, drag the distance slider, or select a lettered stop to zoom in. Drag to pan, use + and − to zoom, and press Home to fit the ride. The Strava link for each ride opens the same public athlete profile.
 
-Paths and mileage are illustrative. The two rides from northwest Austin start at a public intersection on Research Blvd. The map combines simplified [City of Austin trails](https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TRANSPORTATION_urban_trails_network/FeatureServer/0) and [park boundaries](https://maps.austintexas.gov/arcgis/rest/services/MapTiled/StreetMap/MapServer/199) with streets and water from [U.S. Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Road connections are approximate. Use a current cycling map for navigation.
+Southern Walnut Creek follows the [Austin-to-Manor extension](https://data.austintexas.gov/stories/s/Austin-to-Manor-Trail/98ti-bf7d) to a turnaround 13 miles from Govalle Park and retraces the route for a 26-mile ride. The other rides use a public start on Research Blvd. The northern estimate combines 1.8 miles to Balcones District Park and [4.4 miles to Oakbrook Drive](https://data.austintexas.gov/stories/s/Walnut-Creek-Trail-System/v3dz-djp9/) each way. The Mount Bonnell estimate follows the plotted loop.
 
-**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III and BOOX Palma 3. Drag a model to turn it, or use the arrow keys. Select one to open its note. Drag the note by its title bar, use the previous and next buttons to switch devices, or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
+The map combines simplified [City of Austin trails](https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TRANSPORTATION_urban_trails_network/FeatureServer/0) and [park boundaries](https://maps.austintexas.gov/arcgis/rest/services/MapTiled/StreetMap/MapServer/199) with streets and water from [U.S. Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Road connections are approximate. Use a current cycling map for navigation.
+
+**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a Daylight Computer incandescent bulb. Drag a model to turn it, or use the arrow keys. Select one to open its note. Drag the note by its title bar, use the previous and next buttons to switch devices, or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
 
 ## Content
 
-The three sample essays, their dates and the five new interest notes are filler for design review. Replace or remove them before publishing. The phone and pocket reader entries in Gear also use draft copy.
+The three sample essays, their dates and the five new interest notes are filler for design review. Replace or remove them before publishing. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
 
-- Edit the résumé in `script.js`. The reading view and terminal use the same text.
+- Edit Projects and Experience in `script.js`. About, Activities, Interests and Skills are Markdown files under `content/`. Notes, Go and Terminal read the same entries.
 - Edit `content/Gear.md` or any of the other notes under `content/`.
 - Add posts, notes and photos to `content/desktop.json` using paths relative to `content/`. Give each item a unique filename stem. Page URLs use that stem, such as `#bikes`. The first Markdown heading supplies the display title and the first paragraph supplies the excerpt.
 - Run `node scripts/sync-desktop.mjs` after changing the catalog or Markdown. Commit the generated `content/desktop-data.js` alongside the source files.
@@ -56,7 +60,7 @@ Markdown supports headings, paragraphs, basic ordered and unordered lists, quote
 
 ## Terminal
 
-Click the terminal icon or press the backtick key. Try `help`, `routes`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set New York City`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
+Click the terminal icon or press the backtick key. Type `notes` to list the files in Notes. Type a name such as `about` or `About.md` to open it. Try `help`, `routes`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set New York City`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
 
 Use the names in `theme list`, including spaces. For example, `theme set Sausalito / SF` selects the bay and `theme set Colgate` restores the default. Older commands and saved selections still work, including `alpine`, `eink`, `matrix`, `amber`, `midnight`, `Hamilton, NY` and `Soft White`.
 
@@ -68,4 +72,4 @@ Typing `rm -rf .` in this website’s simulated terminal runs a drawing effect i
 
 `bikes.js` handles the inspector and `bike-model.js` draws its geometry. `gear.js` renders hardware and its floating notes. `apps.css` and `gear.css` handle the layouts.
 
-`routes.js` and `routes.css` handle the ride viewer. In `content/austin-map.js` the basemap layers use SVG path data. Each ride has a polyline, an estimated distance in miles, and labeled stops indexed into the line. Each coordinate unit represents about 10 meters, east and south from 30.47° N, 97.90° W. The Northern Walnut Creek ride reuses the outward path in reverse for the return trip.
+`routes.js` and `routes.css` handle the ride viewer. In `content/austin-map.js` the basemap layers use SVG path data. Each ride has a polyline, an estimated distance in miles, and labeled stops indexed into the line. Each coordinate unit represents about 10 meters, east and south from 30.47° N, 97.90° W. Each Walnut Creek ride reuses the outward path in reverse for the return trip.

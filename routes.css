@@ -36,6 +36,7 @@
     border-left: 1px dotted;
 }
 .route-stops button { display: flex; align-items: center; gap: .72rem; height: 35px; font-size: .89rem; text-align: left; }
+.route-stops button small { font: .77rem/1 var(--mono); white-space: nowrap; }
 .route-stops span {
     flex-shrink: 0;
     display: grid;
@@ -46,7 +47,6 @@
     border: 1px solid;
 }
 .route-stops :is(button:hover, .visited) span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.routes-panel > small { padding: .95rem 1.2rem; color: var(--muted); font-size: .76rem; }
 .route-chart { min-width: 0; display: flex; flex-direction: column; }
 .route-map { flex: 1; position: relative; isolation: isolate; overflow: hidden; }
 .route-map canvas { position: absolute; width: 100%; height: 100%; cursor: grab; outline-offset: -3px; touch-action: none; }
@@ -116,7 +116,6 @@
     .route-stops { padding-block: .55rem .2rem; }
     .route-stops h3 { margin-bottom: .3rem; }
     .route-stops button { height: 29px; }
-    .routes-panel > small { padding-block: .5rem; }
 }
 @container (max-width: 714px) or (max-height: 420px) {
     .route-app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 278px; }
@@ -126,7 +125,7 @@
     .routes-list button + button { border-left: 1px dotted var(--rule); }
     .routes-list strong { font-size: clamp(.76rem, 3.4cqw, .94rem); display: block; }
     .routes-list small { font: .72rem/1.25 var(--sans); }
-    .routes-list svg, .route-stops, .routes-panel > small { display: none; }
+    .routes-list svg, .route-stops { display: none; }
     .route-player { gap: 9px; padding: 8px 10px; min-height: 48px; }
     .route-player output { font-size: .74rem; }
     .route-play { min-width: 68px; font-size: .78rem; gap: .33rem; }

@@ -1,9 +1,12 @@
 function mountRoutes(host) {
     const rides = [
-        { key: "south", name: "Southern Walnut Creek Trail", kind: "Point to point" },
-        { key: "north", name: "Northern Walnut Creek Trail", kind: "Out and back" },
-        { key: "bonnell", name: "Downtown & Mt. Bonnell", kind: "Loop" },
-    ].map(ride => ({ ...ride, ...austinMap[ride.key] }));
+        { key: "south", name: "Southern Walnut Creek Trail", outAndBack: true },
+        { key: "north", name: "Northern Walnut Creek Trail", outAndBack: true },
+        { key: "bonnell", name: "Downtown & Mt. Bonnell", outAndBack: false },
+    ].map(ride => ({
+        ...ride, ...austinMap[ride.key],
+        kind: ride.outAndBack ? "Out and back" : "Loop",
+    }));
     const profile = "https://www.strava.com/athletes/1096405167";
     const bar = host.previousElementSibling;
     bar.insertAdjacentHTML("beforeend", `
@@ -17,7 +20,6 @@ function mountRoutes(host) {
                     <h3>Along the way</h3>
                     <ol></ol>
                 </div>
-                <small>Approximate paths and distances</small>
             </aside>
             <div class="route-chart">
                 <div class="route-map">
@@ -190,10 +192,11 @@ function mountRoutes(host) {
         const position = (progress*ride.miles).toFixed(1)+" / "+ride.miles.toFixed(1)+" mi";
         $("output").textContent = position;
         slider.setAttribute("aria-valuetext",position);
-        const returning = ride.key==="north" && progress>.5;
+        const returning = ride.outAndBack && progress>.5;
         const along = returning ? lengths.at(-1)-target : target;
-        const active = ride.key==="bonnell" && progress===1 ? 0 :
-            ride.stops.findLastIndex(([,i])=>along+.01>=lengths[i]);
+        const active = returning
+            ? ride.stops.findIndex(([,i]) => lengths[i] >= along - .01)
+            : !ride.outAndBack && progress === 1 ? 0 : ride.stops.findLastIndex(([,i]) => along + .01 >= lengths[i]);
         for (const [i,button] of [...stops.querySelectorAll("button")].entries()) {
             button.classList.toggle("visited",i===active && (progress>0 || frame));
         }
@@ -240,7 +243,7 @@ function mountRoutes(host) {
         pause();
         ride = item;
         progress = 0;
-        route = ride.key==="north" ? ride.line.concat(ride.line.slice(0,-1).reverse()) : ride.line;
+        route = ride.outAndBack ? ride.line.concat(ride.line.slice(0,-1).reverse()) : ride.line;
         path = new Path2D("M"+ride.line.join(" "));
         lengths = [0];
         for (let i=1; i<route.length; i++) lengths.push(lengths[i-1]+distance(route[i-1],route[i]));
@@ -250,6 +253,11 @@ function mountRoutes(host) {
             const row = document.createElement("li");
             const button = document.createElement("button");
             button.innerHTML = `<span>${letter(i)}</span>${name}`;
+            if (ride.outAndBack && i === ride.stops.length - 1) {
+                const mileage = document.createElement("small");
+                mileage.textContent = ride.miles / 2 + " mi";
+                button.append(mileage);
+            }
             button.onclick = () => goTo(i);
             row.append(button);
             stops.append(row);
@@ -265,7 +273,7 @@ function mountRoutes(host) {
         const w = Math.max(...x)-Math.min(...x), h = Math.max(...y)-Math.min(...y);
         button.innerHTML = `<svg viewBox="${Math.min(...x)-12} ${Math.min(...y)-12} ${w+24} ${h+24}" aria-hidden="true">
             <path d="M${item.line.join(" ")}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
-            <span><strong>${item.name}</strong><small>≈ ${item.miles.toFixed(1)} mi<span>${item.kind}</span></small></span>`;
+            <span><strong>${item.name}</strong><small>${item.key === "south" ? "" : "≈ "}${item.miles} mi<span>${item.kind}</span></small></span>`;
         button.onclick = () => select(item);
         list.append(button);
     }

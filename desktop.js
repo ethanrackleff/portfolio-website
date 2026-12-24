@@ -15,11 +15,11 @@
         ["gear", mountGear],
     ]);
     let unmount;
-    const notes = portfolio.notes.filter(item => !applications.has(item.key));
+    const { notes, sections } = portfolio;
     const apps = [...applications.keys()].map(key => ({
         key, title: select(`.desk a[href="#${key}"]`).textContent,
     }));
-    const pages = [...portfolio.sections, ...portfolio.posts, ...notes, ...portfolio.photos, ...apps];
+    const pages = [...sections, ...portfolio.posts, ...notes, ...portfolio.photos, ...apps];
     const folders = [{ key: "blog", title: "Blog" }, { key: "notes", title: "Notes" }];
     const calendar = new Intl.DateTimeFormat("en-US", {
         timeZone: "UTC", month: "short", day: "numeric", year: "numeric",
@@ -45,15 +45,15 @@
             label.textContent = heading;
             menu.append(label);
         }
-        for (const item of items) menu.append(link(item.key, displayName(item)));
+        for (const item of items) menu.append(link(item.key, selector === "#places" ? item.title : displayName(item)));
     }
 
     addMenuGroup("#files", portfolio.posts, "Blog posts");
     addMenuGroup("#files", notes, "Files");
     addMenuGroup("#files", portfolio.photos, "Photos");
-    addMenuGroup("#places", folders);
+    addMenuGroup("#places", [folders[0], ...sections, folders[1]]);
     addMenuGroup("#places", [...apps, { key: "terminal", title: "Terminal" }], "Applications");
-    addMenuGroup("#places", portfolio.sections);
+    addMenuGroup("#places", notes, "Notes");
 
     function closeMenus(except) {
         for (const menu of menus) {
@@ -91,8 +91,7 @@
     const bytes = new TextEncoder();
 
     function displayName(item) {
-        const markdown = notes.includes(item) || item.key === "experience" || item.key === "projects";
-        return markdown ? item.title + ".md" : item.title;
+        return notes.includes(item) ? item.title + ".md" : item.title;
     }
 
     function entry(file) {
@@ -119,20 +118,13 @@
 
     function directory(key) {
         const isBlog = key === "blog";
+        const kind = isBlog ? "post" : "note";
         const files = (isBlog ? portfolio.posts : notes).map(item => ({
             item, name: displayName(item), size: bytes.encode(item.markdown || "").length,
         }));
         pane.innerHTML = `
-            <div class="folder-head">
-                ${isBlog ? '<svg aria-hidden="true"><use href="#sprout"/></svg>' :
-                    '<span class="desktop-icon notes-icon" aria-hidden="true"></span>'}
-                <div>
-                    <h2>${isBlog ? "the things bouncing around in my head" : "My notebook"}</h2>
-                    ${isBlog ? "" : "<p>On reading, climbing, hiking and running.</p>"}
-                </div>
-            </div>
-            <div class="toolbar">
-                <span>${files.length} ${files.length === 1 ? "item" : "items"}</span>
+            <div class="app-toolbar toolbar">
+                <h2>${isBlog ? "" : '<span class="desktop-icon notes-icon" aria-hidden="true"></span>'}${files.length} ${kind}${files.length === 1 ? "" : "s"}</h2>
                 <div role="group" aria-label="Folder view">
                     <button data-view="list" aria-label="List view" title="List view"><svg aria-hidden="true"><use href="#list-view"/></svg></button>
                     <button data-view="grid" aria-label="Icon view" title="Icon view"><svg aria-hidden="true"><use href="#grid-view"/></svg></button>
@@ -213,7 +205,7 @@
         const page = pages.find(item => item.key === key);
         const parent = notes.includes(page) || key === "notes" ? "notes" : "blog";
         const isTerminal = key === "terminal";
-        const openApp = isTerminal || applications.has(key) || portfolio.sections.includes(page) ? key : parent;
+        const openApp = isTerminal || applications.has(key) || sections.includes(page) ? key : parent;
         lastPage = isTerminal ? key : page?.key || parent;
         pane.hidden = isTerminal;
         terminal.hidden = !isTerminal;
@@ -231,12 +223,12 @@
                 documentKey = lastPage;
                 if (applications.has(key)) {
                     pane.dataset.app = key;
-                    pane.innerHTML = `<div class="app-toolbar"><a class="back" href="#desktop">← Desktop</a></div>
+                    pane.innerHTML = `<div class="app-toolbar"></div>
                         <div class="app-content"></div>`;
                     unmount = applications.get(key)(pane.querySelector(".app-content"));
                 } else if (page) {
                     portfolio.render(pane, page.key);
-                    if (!portfolio.sections.includes(page)) {
+                    if (notes.includes(page) || portfolio.posts.includes(page)) {
                         const back = link(parent, parent === "notes" ? "← Notes" : "← Blog");
                         back.className = "back";
                         pane.prepend(back);

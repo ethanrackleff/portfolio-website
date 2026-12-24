@@ -2,13 +2,16 @@ function mountGear(host) {
     host.previousElementSibling.insertAdjacentHTML("beforeend", "<h2>Hardware</h2>");
     const { markdown, source } = desktopData.gear;
     const sections = renderMarkdown(markdown, source);
+    const models = [
+        [/macbook/i, "mac", "MacBook Pro"], [/thinkpad/i, "yoga", "ThinkPad Yoga"],
+        [/light phone/i, "light"], [/palma/i, "palma"], [/remarkable/i, "tablet"],
+        [/game boy/i, "game"], [/daylight/i, "bulb", "Daylight Computer"],
+    ];
     const devices = [...sections.querySelectorAll("h3")].map(heading => {
         const body = document.createDocumentFragment();
         while (heading.nextSibling && !heading.nextSibling.matches("h1,h2,h3")) body.append(heading.nextSibling);
         const name = body.firstElementChild?.textContent || heading.textContent;
-        const model = /macbook/i.test(name) ? "mac" : /thinkpad/i.test(name) ? "yoga" :
-            /light phone/i.test(name) ? "light" : /palma/i.test(name) ? "palma" : "paper";
-        const label = model === "mac" ? "MacBook Pro" : model === "yoga" ? "ThinkPad Yoga" : name;
+        const [, model, label = name] = models.find(([test]) => test.test(name)) || [null, "paper"];
         return { title: heading.textContent, label, body, model };
     });
 
@@ -69,6 +72,7 @@ function mountGear(host) {
                 "1": [2,6,2,2,7], "0": [7,5,5,5,7], ":": [0,2,0,2,0], "8": [7,5,7,5,7],
                 B: [6,5,6,5,6], O: [7,5,5,5,7], X: [5,5,2,5,5], L: [4,4,4,4,7],
                 I: [7,2,2,2,7], G: [7,4,5,5,7], H: [5,5,7,5,5], T: [7,2,2,2,2],
+                R: [6,5,6,5,5], M: [5,7,7,5,5], E: [7,4,7,4,7], Y: [5,5,2,2,2],
                 D: [6,5,5,5,6], A: [2,5,7,5,5], S: [7,4,7,1,7], U: [5,5,5,5,7], N: [5,7,7,7,5],
             };
             for (const letter of text) {
@@ -79,16 +83,36 @@ function mountGear(host) {
             }
         }
 
+        function chassis(w, h, d, radius, front, rear, baseRadius = radius) {
+            const a = w / 2, z = d / 2;
+            for (const map of [front, rear]) {
+                for (const [end, r] of [[0, radius], [h - 1, baseRadius]]) {
+                    for (let i = 0; i < r; i++) {
+                        const cut = r - Math.round(Math.sqrt(r * r - (r - i) ** 2));
+                        const row = (end ? end - i : i) * w;
+                        map.data.fill(255, row, row + cut);
+                        map.data.fill(255, row + w - cut, row + w);
+                    }
+                }
+            }
+            faces.push([[-a,h,z],[a,h,z],[-a,0,z],front], [[a,h,-z],[-a,h,-z],[a,0,-z],rear]);
+            const rim = [];
+            for (const [cx, cy, r, start] of [[a-radius,h-radius,radius,0],[a-baseRadius,baseRadius,baseRadius,1],
+                [-a+baseRadius,baseRadius,baseRadius,2],[-a+radius,h-radius,radius,3]]) {
+                for (let k = 0; k <= 4; k++) {
+                    const angle = (start + k / 4) * Math.PI / 2;
+                    rim.push([cx + r * Math.sin(angle), cy + r * Math.cos(angle)]);
+                }
+            }
+            rim.forEach(([x,y], i) => {
+                const [u,v] = rim[(i + 1) % rim.length];
+                faces.push([[x,y,-z],[u,v,-z],[x,y,z], Math.round(10 - 6 * (u - x) / Math.hypot(u - x,v - y))]);
+            });
+        }
+
         function handheld(light) {
             const [w, h, d, radius] = light ? [74, 110, 12, 2] : [58, 118, 6, 5];
-            const skin = (base, paint) => texture(w, h, base, r => {
-                paint(r);
-                for (let i = 0; i < radius; i++) for (const y of [i, h - i - 1]) {
-                    r(0, y, radius - i, 1, 255);
-                    r(w - radius + i, y, radius - i, 1, 255);
-                }
-            });
-            const front = skin(light ? 15 : 3, r => {
+            const front = texture(w, h, light ? 15 : 3, r => {
                 if (light) {
                     r(2, 2, 70, 87, 16);
                     r(30, 4, 14, 1, 5);
@@ -124,7 +148,7 @@ function mountGear(host) {
                     stamp(r, "BOOX", 21, 110, 13);
                 }
             });
-            const rear = skin(light ? 14 : 2, r => {
+            const rear = texture(w, h, light ? 14 : 2, r => {
                 if (light) {
                     r(0, 34, w, 1, 16);
                     r(0, 35, w, 1, 8);
@@ -151,13 +175,8 @@ function mountGear(host) {
                 r(cx + 2, cy + 2, 1, 1, 5);
                 r(light ? 34 : 9, light ? 15 : 23, 5, 5, 0);
             });
-            const a = w / 2, z = d / 2, t = radius;
-            faces.push([[-a,h,z],[a,h,z],[-a,0,z],front], [[a,h,-z],[-a,h,-z],[a,0,-z],rear]);
-            const rim = [[-a+t,h],[a-t,h],[a,h-t],[a,t],[a-t,0],[-a+t,0],[-a,t],[-a,h-t]];
-            rim.forEach(([x,y], i) => {
-                const [u,v] = rim[(i + 1) % rim.length];
-                faces.push([[x,y,-z],[u,v,-z],[x,y,z], [4,8,11,13,16,13,9,6][i]]);
-            });
+            chassis(w, h, d, radius, front, rear);
+            const a = w / 2;
             if (light) {
                 box(-a - 1, 67, 0, 3, 16, 9, 11, 4, 12);
                 for (let y = 68; y < 83; y += 2) box(-a - 2, y, 0, 2, 1, 8, 6, 2, 4);
@@ -169,10 +188,143 @@ function mountGear(host) {
             }
         }
 
-        if (kind === "light" || kind === "palma") {
-            handheld(kind === "light");
-            return faces;
+        function tablet() {
+            const sheet = texture(86, 120, 2, r => {
+                r(4, 4, 78, 108, 8);
+                r(5, 5, 76, 106, 0);
+                r(1, 1, 1, 117, 9);
+                r(7, 8, 6, 38, 15);
+                for (let y = 10; y < 45; y += 6) r(9, y, 2, 2, 0);
+                r(18, 12, 32, 3, 15);
+                r(18, 18, 19, 1, 8);
+                for (let i = 0; i < 58; i++) {
+                    const y = 27 + Math.min(Math.abs(i - 33), 8 + Math.abs(i - 13), 13 + Math.abs(i - 50));
+                    r(18 + i, y, 1, 2, 14);
+                    if (i % 2 && i < 34) r(18 + i, y + 2, 1, 52 - y, 6);
+                }
+                for (let y = 0; y < 7; y++) r(18, 61 + y * 6, 56, 1, 4);
+                for (let i = 0; i < 5; i++) {
+                    r(18, 57 + i * 6, 4, 4, 15);
+                    r(19, 58 + i * 6, 2, 2, i < 2 ? 15 : 0);
+                    r(25, 58 + i * 6, 19 + (i * 7) % 21, 2, 11);
+                }
+                r(37, 115, 12, 1, 9);
+            });
+            const back = texture(86, 120, 4, r => {
+                r(83, 0, 2, 120, 11);
+                for (const x of [4, 77]) for (const y of [4, 114]) r(x, y, 4, 2, 7);
+                stamp(r, "RM", 39, 56, 11);
+            });
+            box(-2, 0, 0, 86, 120, 3, sheet, 2, 8, back);
+            box(-34, 120, 0, 11, 1, 2, 15, 5, 4);
+            box(43.5, 26, 0, 4.8, 65, 4.8, 14, 10, 11);
+            box(43.5, 84, 0, 5, 1, 5, 5, 4, 5);
+            box(43.5, 23, 0, 3, 3, 3, 12, 7, 9);
+            box(43.5, 19, 0, 1, 4, 1, 16, 9, 13);
         }
+
+        function gameBoy() {
+            const front = texture(68, 118, 6, r => {
+                r(3, 4, 62, 55, 16);
+                r(6, 58, 56, 2, 16);
+                r(12, 9, 44, 40, 10);
+                r(14, 11, 40, 36, 1);
+                r(6, 17, 3, 3, 0);
+                r(5, 22, 6, 1, 4);
+                stamp(r, "GAME", 16, 52, 0);
+                stamp(r, "BOY", 33, 52, 0);
+                for (let i = 0; i < 5; i++) r(46 + 2 * i, 53 + i % 2, 1, 4, 2 * i);
+                for (let x = 0; x < 40; x++) {
+                    const y = Math.min(21 + Math.abs(x - 26), 27 + Math.abs(x - 8));
+                    r(14 + x, y, 1, 47 - y, 7);
+                    const peak = Math.min(x % 13, 12 - x % 13);
+                    r(14 + x, 44 - peak, 1, 3 + peak, 13);
+                    if (Math.abs(x - 10) < 5) {
+                        const h = Math.floor(Math.sqrt(20 - (x - 10) ** 2));
+                        r(14 + x, 20 - h, 1, h * 2, 14);
+                    }
+                }
+                r(14, 47, 40, 2, 10);
+                r(14, 49, 40, 2, 16);
+                r(24, 64, 20, 4, 11);
+                r(25, 65, 18, 2, 6);
+                for (let i = 0; i < 6; i++) for (let j = 0; j < 6; j++) {
+                    if (i + j < 2 || i + j > 8) continue;
+                    r(47 + i * 3, 100 + j * 2 - i, 1, 1, 16);
+                }
+                for (const x of [23, 36]) r(x, 105, 9, 1, 11);
+                stamp(r, "A", 61, 82, 15);
+                stamp(r, "B", 47, 89, 15);
+            });
+            const back = texture(68, 118, 7, r => {
+                for (const x of [4,61]) for (const y of [7,57,105]) r(x, y, 3, 3, 14);
+                r(8, 0, 52, 43, 15);
+                r(9, 1, 50, 40, 10);
+                r(11, 46, 46, 13, 14);
+                for (const y of [48,51,54]) r(15, y, 35, 1, 4);
+            });
+            const battery = texture(50, 37, 8, r => {
+                r(15, 0, 20, 6, 14);
+                r(17, 0, 16, 4, 6);
+                for (const y of [25,28,31]) r(8, y, 34, 1, 12);
+            });
+            chassis(68, 118, 16, 4, front, back, 12);
+            box(0, 13, -10, 50, 37, 6, 8, 5, 11, battery);
+            box(0, 77, -9, 48, 39, 5, 10, 4, 15);
+            box(0, 98, -12, 41, 13, 1, 14, 8, 10);
+            box(-18, 30, 10, 23, 7, 4, 16, 9, 13);
+            box(-18, 22, 10, 7, 23, 4, 16, 9, 13);
+            box(-18, 28, 12, 4, 4, 1, 11, 7, 15);
+            for (const [x,y] of [[12,35],[23,41]]) {
+                for (let dy = -5; dy <= 5; dy++) {
+                    const w = 2 * Math.sqrt(30 - dy * dy);
+                    box(x, y + dy, 10, w, 1, 4, dy === 4 ? 7 : 16, 9, 11);
+                }
+            }
+            for (const x of [-7,6]) box(x, 16, 9, 8, 3, 2, 14, 8, 9);
+            box(34, 86, -1, 2, 10, 6, 9, 6, 14);
+            box(-34, 69, 0, 2, 13, 6, 9, 6, 14);
+        }
+
+        function bulb() {
+            const rings = [[0,5],[3,6],[6,12],[9,13],[11,12],[13,14],[15,12],[17,14],
+                [19,12],[21,14],[23,12],[25,14],[27,13],[30,15],[36,15],[47,17],
+                [63,23],[77,29],[88,31],[97,30],[104,27],[110,22],[115,15],[118,7],[120,3],[123,1]];
+            const sides = 24;
+            const point = (angle, y, r) => [Math.sin(angle) * r, y, Math.cos(angle) * r];
+            for (let i = 1; i < rings.length; i++) {
+                const [bottom, r0] = rings[i - 1], [top, r1] = rings[i];
+                for (let j = 0; j < sides; j++) {
+                    const a = j * 2 * Math.PI / sides, b = (j + 1) * 2 * Math.PI / sides;
+                    const silver = Math.round(4 + 5 * (1 + Math.sin(a * 3)));
+                    const shade = top <= 6 ? 15 : top <= 30 ? (r1 > r0 ? silver : 16) : -1;
+                    const ul = point(a,top,r1), ur = point(b,top,r1), ll = point(a,bottom,r0), lr = point(b,bottom,r0);
+                    const surface = shade < 0 ? { angle: (a + b) / 2 } : shade;
+                    faces.push([ul,ur,ll,surface,true], [lr,ll,ur,surface,true]);
+                }
+            }
+            box(0, 29, 0, 7, 19, 7, 7, 10, 5);
+            box(0, 47, 0, 2, 50, 2, 8, 6, 9);
+            for (let i = 0; i < 6; i++) {
+                const angle = i * Math.PI / 3;
+                const x = Math.sin(angle), z = Math.cos(angle);
+                const path = [[0,47,0], [x*10,54,z*10], [x*15,88,z*15], [0,97,0]];
+                for (let j = 1; j < path.length; j++) {
+                    const [u,v,w] = path[j-1];
+                    const [p,q,r] = path[j];
+                    for (const [dx,dz] of [[1.2,0], [0,1.2]]) {
+                        faces.push([[u,v,w], [u+dx,v,w+dz], [p,q,r], 15]);
+                        faces.push([[u+dx,v,w+dz], [u,v,w], [p+dx,q,r+dz], 15]);
+                    }
+                }
+            }
+        }
+
+        if (kind === "tablet") tablet();
+        else if (kind === "game") gameBoy();
+        else if (kind === "bulb") bulb();
+        else if (kind === "light" || kind === "palma") handheld(kind === "light");
+        if (faces.length) return faces;
 
         const panel = texture(116, 76, monitor ? 4 : 16, r => {
             if (mac) {
@@ -315,7 +467,7 @@ function mountGear(host) {
     function draw(device) {
         const { yaw, pitch, frameData, context, faces } = device;
         const c = Math.cos(yaw), s = Math.sin(yaw), a = Math.cos(pitch), b = Math.sin(pitch);
-        const middle = { paper: 43, palma: 59, light: 55 }[device.model] || 33;
+        const middle = { paper: 43, palma: 59, light: 55, tablet: 60, game: 59, bulb: 61 }[device.model] || 33;
         const scale = Math.min(1, 1.16 - b * .48);
         const center = 71 + (1 - scale) * 31;
         function project([x, y, z]) {
@@ -324,13 +476,17 @@ function mountGear(host) {
         }
         depth.fill(-Infinity);
         tones.fill(0);
-        for (const [origin, right, down, map] of faces) {
+        for (const [origin, right, down, map, triangle] of faces) {
             const [x, y, z] = project(origin);
             const [u, v, w] = project(right);
             const [p, q, r] = project(down);
             const dx = u - x, dy = v - y, ex = p - x, ey = q - y;
             const area = dx * ey - dy * ex;
             if (area <= 0) continue;
+            const glass = map.angle !== undefined;
+            const longitude = glass && Math.sin(map.angle - yaw);
+            const reflection = !glass ? 0 : Math.abs(longitude) > .94 ? 10 :
+                longitude < -.65 && longitude > -.84 ? 0 : 2 + Math.round(4 * longitude ** 2);
             const x0 = Math.max(0, Math.ceil(Math.min(x, u, p, u + ex)));
             const y0 = Math.max(0, Math.ceil(Math.min(y, v, q, v + ey)));
             const x1 = Math.min(width, Math.ceil(Math.max(x, u, p, u + ex)));
@@ -339,9 +495,13 @@ function mountGear(host) {
                 for (let i = x0; i < x1; i++) {
                     const h = ((i - x) * ey - (j - y) * ex) / area;
                     const k = ((j - y) * dx - (i - x) * dy) / area;
-                    if (h < 0 || h >= 1 || k < 0 || k >= 1) continue;
-                    const distance = z + h * (w - z) + k * (r - z);
+                    if (h < 0 || h >= 1 || k < 0 || k >= 1 || (triangle && h + k > 1)) continue;
                     const index = j * width + i;
+                    if (glass) {
+                        tones[index] = reflection + 1;
+                        continue;
+                    }
+                    const distance = z + h * (w - z) + k * (r - z);
                     if (distance <= depth[index]) continue;
                     const tone = typeof map === "number" ? map : map.data[Math.floor(h * map.w) + Math.floor(k * map.h) * map.w];
                     if (tone === 255) continue;
@@ -351,7 +511,7 @@ function mountGear(host) {
             }
         }
         const pixels = device.pixels;
-        const radius = { palma: 33, light: 41 }[device.model] || 63;
+        const radius = { palma: 33, light: 41, tablet: 49, game: 38, bulb: 25 }[device.model] || 63;
         const ground = center + 1 + middle * a * scale;
         for (let j = 0, n = 0; j < height; j++) {
             for (let i = 0; i < width; i++, n++) {
@@ -386,10 +546,12 @@ function mountGear(host) {
         note.style.top = Math.max(4, Math.min(top, floor.clientHeight - note.offsetHeight - 9)) + "px";
     }
 
+    let shelfPosition = 0;
     function choose(device) {
         const previous = current;
         const target = (device || previous).button;
         const from = target.getBoundingClientRect();
+        if (!previous) shelfPosition = shelf.scrollTop;
         current = device;
         room.classList.toggle("inspecting", !!device);
         for (const item of devices) {
@@ -397,6 +559,11 @@ function mountGear(host) {
             item.button.setAttribute("aria-expanded", String(item === device));
         }
         step.hidden = note.hidden = !device;
+        if (device) shelf.scrollTop = 0;
+        else {
+            const bottom = target.offsetTop + target.offsetHeight;
+            shelf.scrollTop = Math.max(bottom - shelf.clientHeight, Math.min(shelfPosition, target.offsetTop));
+        }
         if (!media.matches && (!previous || !device)) {
             const to = target.getBoundingClientRect();
             const x = from.left - to.left, y = from.top - to.top;
@@ -464,8 +631,8 @@ function mountGear(host) {
         const frameData = context.createImageData(width, height);
         Object.assign(device, {
             button, context, frameData, pixels: new Uint32Array(frameData.data.buffer),
-            faces: modelFor(device.model), yaw: [-.58,.52,.48,-.32,.37][i] ?? .3,
-            pitch: { paper: .19, light: .15, palma: .14 }[device.model] || .41, hold: 0,
+            faces: modelFor(device.model), yaw: [-.58,.52,.48,-.32,.37,-.38,.41,-.35][i] ?? .3,
+            pitch: { paper: .19, light: .15, palma: .14, tablet: .15, game: .23, bulb: .12 }[device.model] || .41, hold: 0,
         });
         shelf.append(button);
         let drag, moved;

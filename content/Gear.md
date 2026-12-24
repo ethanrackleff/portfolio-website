@@ -31,3 +31,21 @@ The brightness wheel is my favorite part. I can turn the screen down in a dark r
 BOOX Palma 3
 
 I like the idea of keeping a book in the pocket where I’d usually reach for a phone. A few minutes in line is enough time to read a page, and my thumb can turn it without covering the text.
+
+### Paper Tablet
+
+reMarkable Paper Pro
+
+I like being able to put a question in the margin, draw an arrow back to the paragraph that prompted it, and keep reading.
+
+### Gaming
+
+Game Boy Color
+
+I like the small ritual of picking a cartridge. By the time I flip the power switch, I’ve already decided what I want to play.
+
+### Incandescent Bulbs
+
+Daylight Computer incandescent bulbs
+
+I use these at night to cut down on short-wavelength light. Changing the light in the room matters to me just as much as dimming the screen.

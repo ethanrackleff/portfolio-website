@@ -12,8 +12,8 @@
     --rule: color-mix(in srgb, var(--ink) 46%, var(--paper));
     --sans: Geneva, "Helvetica Neue", Arial, sans-serif;
     --bar-height: 42px;
-    --rail: clamp(136px, 10.5vw, 180px);
-    --icon-size: clamp(32px, min(4.15vw, 5.45dvh), 54px);
+    --rail: clamp(230px, 18vw, 292px);
+    --icon-size: clamp(32px, min(4.15vw, 7dvh), 54px);
     font-family: var(--sans);
     color: var(--ink);
     background: var(--paper);
@@ -28,8 +28,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     position: relative;
     z-index: 2;
     height: var(--bar-height);
-    padding: 0 clamp(18px, 2vw, 32px);
-    gap: .5rem;
+    padding: 0 clamp(18px, 2vw, 32px) 0 6px;
     background: var(--paper);
     border-bottom: 3px double;
     font-weight: 500;
@@ -37,18 +36,12 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .brand {
     height: 100%;
-    padding: 0 .8rem;
-    margin-left: -.8rem;
+    justify-content: center;
+    width: calc((var(--rail) - 12px) / 2);
     font: 700 1em/1 "Helvetica Neue", Arial, sans-serif;
     letter-spacing: -.025em;
     white-space: nowrap;
 }
-.menus::before, #time::before {
-    content: "";
-    height: 1.05rem;
-    border-left: 1px solid var(--rule);
-}
-.menus::before { margin-right: .65rem; }
 .brand:focus-visible { outline-offset: -4px; }
 .brand:hover, body:has(#settings[open]) .brand { background: var(--ink); color: var(--paper); }
 .menus, .menus details { height: 100%; }
@@ -98,7 +91,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .menu hr { border: 0; border-top: 1px dotted; margin: .25rem 0; }
 .clock { margin-left: auto; gap: 1rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 #weather { font-size: .93em; }
-#time { display: flex; align-items: center; gap: 1rem; font: 600 .93em/1 var(--mono); letter-spacing: -.03em; }
+#time { font: 600 .93em/1 var(--mono); letter-spacing: -.03em; }
 #temperature:not(:empty) { margin-left: .25em; font-weight: 600; }
 .workspace {
     position: relative;
@@ -112,12 +105,16 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .desk {
     position: absolute;
-    inset: 0 auto 0 0;
+    top: 0;
+    left: 0;
+    max-height: 100%;
     width: var(--rail);
     display: grid;
-    grid-auto-rows: clamp(64px, (100dvh - var(--bar-height) - 4dvh) / 8, 122px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, clamp(72px, 12dvh, 124px));
+    grid-auto-flow: column;
     align-content: start;
-    padding: 2dvh 6px;
+    padding: clamp(10px, 2.5dvh, 30px) 6px;
     scrollbar-width: thin;
     overflow: auto;
     user-select: none;
@@ -130,8 +127,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     align-items: center;
     justify-content: center;
     gap: 6px;
-    flex-shrink: 0;
-    font-size: clamp(.81rem, 1.1vw, .94rem);
+    font-size: clamp(.78rem, 1.02vw, .94rem);
     line-height: 1.2;
     text-align: center;
     font-weight: 500;
@@ -151,7 +147,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 [href="#notes"] .desktop-icon, .notes-icon { background-position-x: 75%; }
 [href="#terminal"] .desktop-icon, .terminal-icon { background-position-x: 100%; }
 .desk > * > span:last-child {
-    padding: 2px 5px;
+    padding: 2px 3px;
     background: var(--paper);
     border: 1px solid var(--paper);
 }
@@ -163,7 +159,8 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .viewer {
     position: absolute;
     top: clamp(25px, 8.2vh, 130px);
-    left: max(calc(var(--rail) + 3vw), 17vw);
+    left: max(calc(var(--rail) + 18px), 17vw);
+    max-width: calc(100% - var(--rail) - 40px);
     width: min(53vw, 710px);
     max-height: calc(100% - clamp(25px, 8.2vh, 130px) - 36px);
     display: flex;
@@ -193,20 +190,24 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #bar { cursor: grab; }
 #bar:active { cursor: grabbing; }
 .expanded #bar { cursor: default; }
-.title-bar button { display: grid; place-items: center; width: 100%; height: 35px; }
+.title-bar button { display: grid; grid-template: 1fr / 1fr; place-items: center; width: 100%; height: 35px; }
 .title-bar button::before {
+    grid-area: 1 / 1;
     content: "";
     width: 18px;
     height: 18px;
     border: 2px solid currentColor;
 }
 .title-bar button:hover::before, .title-bar button:active::before { background: var(--ink); }
-.title-bar .close::before {
-    content: "X";
-    font: 700 14px/14px var(--mono);
-    text-align: center;
+.title-bar .close::after {
+    content: "";
+    grid-area: 1 / 1;
+    width: 10px;
+    height: 10px;
+    background: currentColor;
+    clip-path: polygon(0 0, 20% 0, 50% 30%, 80% 0, 100% 0, 100% 20%, 70% 50%, 100% 80%, 100% 100%, 80% 100%, 50% 70%, 20% 100%, 0 100%, 0 80%, 30% 50%, 0 20%);
 }
-.title-bar .close:is(:hover,:active)::before { color: var(--paper); border-color: var(--ink); }
+.title-bar .close:is(:hover,:active)::after { background: var(--paper); }
 .title-bar button:focus-visible { outline-offset: -1px; }
 #zoom::before {
     background: linear-gradient(var(--ink), var(--ink)) 0 7px / 9px 2px no-repeat,
@@ -239,33 +240,26 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .pane:focus { outline: 0; }
 .expanded .pane { width: 100%; flex: 1; }
-#documents { padding: clamp(16px, 1.75vw, 24px); text-align: left; }
+#documents { padding: clamp(16px, 1.75vw, 24px); text-align: left; container-type: inline-size; }
 #documents .reading { max-width: none; }
 #documents .reading, #documents .reading time { font-family: var(--sans); }
-#documents:has(.files) { padding: 0; }
-.folder-head, .intro {
+#documents:has(.files, .work) { padding: 0; }
+.intro {
     display: flex;
     align-items: center;
     gap: 1.1rem;
 }
-.folder-head { padding: 1.65rem 1.6rem 1.3rem; }
-.folder-head svg, .folder-head .desktop-icon, .intro .desktop-icon { width: 58px; height: 58px; flex: none; }
-.folder-head h2, .intro h2 {
+.intro .desktop-icon { width: 58px; height: 58px; flex: none; }
+.intro h2 {
     margin: 0;
     font-size: clamp(1.25rem, 1.85vw, 1.68rem);
     letter-spacing: -.034em;
     line-height: 1.14;
     text-wrap: balance;
 }
-.folder-head p, .intro p { margin: .3em 0 0; font-size: 1rem; line-height: 1.32; }
-.toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: .38rem 1.15rem .38rem 1.55rem;
-    border-block: 1px solid;
-    font: .84rem/1.25 var(--mono);
-}
+.intro p { margin: .3em 0 0; font-size: 1rem; line-height: 1.32; }
+.toolbar h2 { display: flex; gap: .6rem; align-items: center; }
+.toolbar .notes-icon { width: 28px; height: 28px; }
 .toolbar > div { display: flex; border: 1px solid; }
 .toolbar button { display: grid; place-items: center; width: 40px; height: 33px; }
 .toolbar svg { width: 16px; height: 16px; }
@@ -339,7 +333,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 .pane .reading h1 { font-size: 2em; }
 .pane .reading li strong { font-family: var(--sans); }
 @media (max-width: 1100px) {
-    .viewer { left: max(14vw, 144px); width: 59vw; }
+    .viewer { width: 59vw; }
     .files.blog { --columns: minmax(0, 1fr) 8.6rem 5.4rem; }
 }
 @media (max-height: 680px) and (min-width: 761px) {
@@ -355,11 +349,10 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-width: 760px), (max-aspect-ratio: 6/5) {
     :root { --bar-height: 42px; --rail-height: 94px; --mobile-rail: min(99vw, 810px); --icon-size: 38px; }
     .workspace { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-height)); }
-    .brand { padding-inline: .55rem; margin-left: -.55rem; }
+    .brand { width: auto; padding-inline: .55rem; margin-left: -.55rem; }
     .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px; }
     .menus summary { padding: 0 .5rem; }
-    .clock, #time { gap: .72rem; }
-    .menus::before { margin-right: .2rem; }
+    .clock { gap: .72rem; }
     .menus details { position: static; }
     .menu { left: auto; right: 12px; }
     .desk {
@@ -368,7 +361,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         height: var(--rail-height);
         flex-shrink: 0;
         grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-rows: none;
         grid-auto-rows: 1fr;
+        grid-auto-flow: row;
         gap: 2px;
         margin-inline: auto;
         padding: 8px 4px;
@@ -377,6 +372,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .desk > * > span:last-child { padding: 2px; }
     .viewer, .viewer.expanded {
         width: min(calc(100% - 28px), 565px);
+        max-width: none;
         max-height: calc(100% - var(--rail-height) - 20px);
         position: static;
         margin-inline: auto;
@@ -393,11 +389,10 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     }
     #bar { cursor: default; touch-action: auto; }
     .window-title { font-size: .93rem; gap: .5rem; }
-    .folder-head, .intro { gap: 12px; }
-    .folder-head { padding: 1.25rem 1rem 1rem; }
-    .folder-head svg, .folder-head .desktop-icon, .intro .desktop-icon { width: 46px; height: 46px; }
+    .intro { gap: 12px; }
+    .intro .desktop-icon { width: 46px; height: 46px; }
     .intro h2 { font-size: 1.55rem; }
-    .folder-head p, .intro p { font-size: .93rem; }
+    .intro p { font-size: .93rem; }
     .entry { font-size: 1rem; }
     .pane { --pad: clamp(16px, 5vw, 28px); }
     .pane .reading h1 { font-size: 1.85rem; }
@@ -415,7 +410,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-width: 570px), (min-width: 761px) and (max-width: 925px) {
     .files.blog { --columns: minmax(0, 1fr) 7.5rem; }
     .files.blog .columns button:last-child, .files.blog small { display: none; }
-    .columns button, .toolbar { padding-inline: .75rem; }
+    .columns button { padding-inline: .75rem; }
     .columns :first-child { padding-left: .9rem; }
     .columns button { font-size: .82rem; }
     .entry time, .entry small { font-size: .72rem; padding: 0 .65rem; }
@@ -425,8 +420,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 490px) {
     .menu-bar { padding-inline: 10px; gap: .25rem; }
-    .menus::before { margin-right: .1rem; }
-    #time::before { display: none; }
     .menus summary { padding-inline: .43rem; }
     .clock { flex-direction: column-reverse; align-items: end; gap: 1px; font-size: .8rem; }
     #weather { font-size: .86em; }
@@ -444,7 +437,6 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     :root { --mobile-rail: 99vw; }
     .files.blog { --columns: minmax(0, 1fr) 6.5rem; }
     .entry time { font-size: .67rem; padding-inline: .45rem; }
-    .folder-head h2 { font-size: 1.09rem; }
 }
 
 .terminal { height: min(490px, 57dvh); min-height: 0; padding: clamp(16px, 1.5vw, 26px); }

@@ -1,18 +1,58 @@
 const portfolio = (() => {
     function describe(file) {
-        const preview = renderMarkdown(file.markdown, file.source);
-        const title = preview.querySelector("h1")?.textContent || file.label.replace(/\.md$/i, "");
-        const summary = preview.querySelector("p")?.textContent || "";
+        const doc = renderMarkdown(file.markdown, file.source);
+        const title = doc.querySelector("h1")?.textContent || file.label.replace(/\.md$/i, "");
+        const summary = doc.querySelector("p")?.textContent || "";
         return { ...file, title, summary };
     }
 
     const posts = desktopData.posts.map(describe);
-    const notes = [desktopData.gear, ...desktopData.notes].map(describe);
+    const notes = desktopData.notes.filter(note => note.key !== "bikes").map(describe);
     const photos = desktopData.photos.map(photo => ({ ...photo, title: photo.alt, summary: photo.label }));
     const sections = Object.keys(resume).map(key => ({
         key, title: key[0].toUpperCase() + key.slice(1), summary: "",
     }));
     const pages = new Map([...posts, ...notes, ...photos, ...sections].map(page => [page.key, page]));
+
+    const preview = document.querySelector("#build-preview");
+    function showImage(item, index) {
+        const image = preview.querySelector("img");
+        const [previous, next] = preview.querySelectorAll(".preview-controls button");
+        const count = item.images.length;
+        previous.hidden = next.hidden = count === 1;
+        preview.querySelector("h2").textContent = item.name;
+        function change(step) {
+            index = (index + step + count) % count;
+            const [file, caption] = item.images[index];
+            image.src = "illustrations/builds/" + file;
+            image.alt = caption;
+            preview.querySelector("span").textContent = count === 1 ? caption : (index + 1) + " / " + count + " · " + caption;
+        }
+        previous.onclick = () => change(-1);
+        next.onclick = () => change(1);
+        preview.onkeydown = event => {
+            if (event.key === "ArrowLeft") change(-1);
+            if (event.key === "ArrowRight") change(1);
+        };
+        change(0);
+        preview.showModal();
+    }
+    preview.onclick = event => {
+        if (event.target === preview) preview.close();
+    };
+    window.addEventListener("hashchange", () => preview.close());
+
+    function buildImages(item, terminal) {
+        if (!item.images) return "";
+        const links = item.images.map(([file, caption]) => {
+            const src = "illustrations/builds/" + file;
+            if (terminal) return `<a href="${src}">${caption} ↗</a>`;
+            return `<button type="button" aria-haspopup="dialog" aria-label="Enlarge image · ${caption}">
+                <img src="${src}" alt="${caption}" loading="lazy">
+            </button>`;
+        });
+        return terminal ? `<li>${links.join(" · ")}</li>` : `<div class="build-images">${links.join("")}</div>`;
+    }
 
     function renderWork(article, key, terminal) {
         const projects = key === "projects";
@@ -27,7 +67,7 @@ const portfolio = (() => {
             const notes = item.notes.map(note => `<li>${note}</li>`).join("");
             if (terminal) {
                 const job = item.role ? `${item.role} at ` : "";
-                return `<li><strong>${job}${title}</strong> ${date}<ul><li>${item.story}</li>${notes}</ul></li>`;
+                return `<li><strong>${job}${title}</strong> ${date}<ul><li>${item.story}</li>${notes}${buildImages(item, true)}</ul></li>`;
             }
             const picture = projects
                 ? `<img src="illustrations/${item.art}.svg" alt="" width="32" height="32">`
@@ -44,7 +84,10 @@ const portfolio = (() => {
                         <button aria-expanded="false" aria-controls="${key}-notes-${i}" aria-label="${noteLabel} for ${item.name}">${noteLabel}</button>
                         ${repo}
                     </div>
-                    <ul id="${key}-notes-${i}" hidden>${notes}</ul>
+                    <div id="${key}-notes-${i}" hidden>
+                        <ul>${notes}</ul>
+                        ${buildImages(item, false)}
+                    </div>
                 </div>
             </section>`;
         }).join("");
@@ -52,7 +95,14 @@ const portfolio = (() => {
             article.innerHTML = `<h1>${heading}</h1>${projects ? github : ""}<ul>${items}</ul>`;
         } else {
             article.classList.add("work");
-            article.innerHTML = `<header><h1>${heading}</h1>${projects ? github : toggle}</header>${items}`;
+            const count = resume[key].length;
+            const kind = projects ? "project" : "role";
+            article.innerHTML = `<header class="app-toolbar"><h2>${count} ${kind}${count === 1 ? "" : "s"}</h2>${projects ? github : toggle}</header>${items}`;
+            article.querySelectorAll(".work-item").forEach((section, i) => {
+                section.querySelectorAll(".build-images button").forEach((button, j) => {
+                    button.onclick = () => showImage(resume[key][i], j);
+                });
+            });
             const options = [...article.querySelectorAll(".work-actions button")];
             const all = article.querySelector(".work-all");
             function expand(button, open) {
@@ -63,7 +113,7 @@ const portfolio = (() => {
                 return options.every(button => button.getAttribute("aria-expanded") === "true");
             }
             article.addEventListener("click", event => {
-                const button = event.target.closest("button");
+                const button = event.target.closest(".work-actions button, .work-all");
                 if (!button) return;
                 if (button === all) {
                     const open = !allOpen();
@@ -86,9 +136,6 @@ const portfolio = (() => {
         article.dataset.page = key;
         if (key === "projects" || key === "experience") {
             renderWork(article, key, inTerminal);
-        } else if (Object.hasOwn(resume, key)) {
-            article.classList.add("resume");
-            article.innerHTML = resume[key];
         } else if (page.src) {
             const img = new Image();
             img.src = page.src;
@@ -97,7 +144,7 @@ const portfolio = (() => {
         } else {
             article.append(renderMarkdown(page.markdown, page.source));
         }
-        if (!article.querySelector("h1")) {
+        if (!article.classList.contains("work") && !article.querySelector("h1")) {
             const title = document.createElement("h1");
             title.textContent = page.title;
             article.prepend(title);
@@ -156,9 +203,12 @@ const portfolio = (() => {
         else if (command === "clear") log.replaceChildren();
         else if (command === "gear" || command === "bikes" || command === "routes") location.hash = command;
         else if (command === "help") {
-            list("Type a command to explore my résumé:", [
-                "help", "about", "experience", "projects", "skills", "clear", "theme", "activities", "interests", "gear", "bikes", "routes",
-            ]);
+            list("Portfolio", ["blog", ...sections.map(item => item.key), "notes"]);
+            list("Notes", notes.map(note => note.key));
+            list("Applications", ["bikes", "routes", "gear"]);
+            list("Terminal", ["help", "clear", "theme", "exit"]);
+        } else if (command === "notes") {
+            list("Notes", notes.map(note => note.title + ".md"));
         } else if (command === "blog") {
             if (!posts.length) echo("No posts yet.");
             for (const post of posts) echo(post.key + " — " + post.title);
@@ -166,7 +216,9 @@ const portfolio = (() => {
         else if (command === "exit") document.querySelector("#close").click();
         else {
             const result = document.createElement("div");
-            if (render(result, command, true)) log.append(result);
+            const name = command.toLowerCase().replace(/\.md$/, "");
+            const key = notes.find(note => note.key === name)?.key ?? command;
+            if (render(result, key, true)) log.append(result);
             else echo(command + ": command not found");
         }
     }

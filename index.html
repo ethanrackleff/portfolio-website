@@ -109,13 +109,6 @@
             <path class="light" d="M4 8h3v2H4Zm5 0h3v2H9Zm11 0h8v2h-8ZM3 13h26v11H3Z"/>
             <path d="M6 12h3v7H8v5H7v-5H6Zm5 0h3v7h-1v5h-1v-5h-1Zm5 0h1v12h-1Zm4 0h3v7h-1v5h-1v-5h-1Zm5 0h3v7h-1v5h-1v-5h-1Z"/>
         </symbol>
-        <symbol id="sprout" viewBox="0 0 32 32">
-            <path d="M14 13V8h-4V7H7V5H5V1h6v1h2v2h2v3h1V5h2V3h2V2h7v3h-2v2h-3v1h-4v1h-2v4Z"/>
-            <path d="M4 10h24v1h1v17h-2v2H5v-2H3V11h1Z"/>
-            <path class="light" d="M5 12h22v15H5Zm2 16h18v1H7Z"/>
-            <path d="M7 14h18v10H7ZM19 25h6v1h-6Z"/>
-            <path class="light" d="M12 16h2v3h-2Zm6 0h2v3h-2Zm-6 4h2v1h-2Zm6 0h2v1h-2Zm-4 1h4v1h-4Z"/>
-        </symbol>
         <symbol id="page" viewBox="0 0 24 24">
             <path d="M3 0h12v1h2v2h2v2h2v19H3Z"/>
             <path class="light" d="M5 2h9v6h5v14H5Zm11 2h1v1h2v1h-3Z"/>
@@ -198,8 +191,8 @@
         </div>
         <nav class="desk" aria-label="Desktop">
             <a href="#blog"><span class="desktop-icon" aria-hidden="true"></span><span>Blog</span></a>
-            <a href="#experience"><span class="desktop-icon" aria-hidden="true"></span><span>Experience.md</span></a>
-            <a href="#projects"><span class="desktop-icon" aria-hidden="true"></span><span>Projects.md</span></a>
+            <a href="#experience"><span class="desktop-icon" aria-hidden="true"></span><span>Experience</span></a>
+            <a href="#projects"><span class="desktop-icon" aria-hidden="true"></span><span>Projects</span></a>
             <a href="#notes"><span class="desktop-icon" aria-hidden="true"></span><span>Notes</span></a>
             <a href="#bikes"><svg aria-hidden="true"><use href="#art-leaving-the-screen"/></svg><span>Bikes</span></a>
             <a href="#routes"><svg aria-hidden="true"><use href="#routes-icon"/></svg><span>Favorite Routes</span></a>
@@ -223,7 +216,7 @@
                 </div>
                 <div class="listing">~/dev</div>
                 <div class="session">
-                    <div role="log">Type <b>help</b> to explore my résumé.</div>
+                    <div role="log">Type <b>help</b> to explore my portfolio.</div>
                     <form>
                         <label>$ <input aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
                     </form>
@@ -231,6 +224,18 @@
             </section>
         </main>
     </div>
+    <dialog id="build-preview" aria-labelledby="preview-title">
+        <form class="title-bar" method="dialog">
+            <button class="close" aria-label="Close image"></button>
+            <h2 class="window-title" id="preview-title"></h2>
+        </form>
+        <img alt="">
+        <div class="preview-controls">
+            <button aria-label="Previous image">←</button>
+            <span aria-live="polite"></span>
+            <button aria-label="Next image">→</button>
+        </div>
+    </dialog>
     <dialog id="settings" aria-labelledby="settings-title">
         <div class="title-bar">
             <button type="button" class="close" aria-label="Close settings" title="Close settings"></button>

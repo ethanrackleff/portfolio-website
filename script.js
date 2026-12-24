@@ -1,27 +1,4 @@
 const resume = {
-    about: `
-        <p>I’m a software developer at IBM working on Maximo. I graduated from Colgate University in December 2025 with a B.A. in Computer Science and minors in Mathematics and Economics.</p>
-        <strong>Experience:</strong>
-        <ul>
-            <li>Software Developer at <i>IBM</i></li>
-            <li>Contract Software Engineer at <i>CTVBuyer</i></li>
-            <li>Contract Software Engineer at <i>Clozure</i></li>
-            <li>Research and Teaching Assistant at <i>Colgate University</i></li>
-            <li>Research Assistant at <i>Colgate University</i></li>
-            <li>Software Engineering Intern at <i>Ohana</i></li>
-            <li>Audio Engineer Intern at <i>Moonlight Mile Recording</i></li>
-            <li>Digital Music Production Instructor at <i>Blair Academy</i></li>
-        </ul>
-        <strong>Personal Projects:</strong>
-        <ul>
-            <li>LightOS Weather Tool</li>
-            <li>AI Reading App</li>
-            <li>Classifying Mathematical Information with LLMs</li>
-            <li>E-Ink Monitor Compatible Linux Interface</li>
-            <li>Sway Screen Time Application</li>
-            <li>Breadboard guitar distortion effect</li>
-        </ul>
-    `,
     experience: [
         {
             name: "IBM",
@@ -120,6 +97,11 @@ const resume = {
             name: "LightOS Weather Tool",
             date: "January 2026",
             art: "weather",
+            images: [
+                ["weather-locations.png", "Saved cities and temperatures on the Light Phone III emulator"],
+                ["weather-current.png", "Current weather in San Francisco"],
+                ["weather-daily.png", "Five-day forecast in San Francisco"],
+            ],
             url: "https://github.com/ethanrackleff/lightWeather",
             story: "I built a weather app for the Light Phone III. The current conditions fit on one small screen, with hourly and daily forecasts one tap away.",
             notes: [
@@ -151,6 +133,7 @@ const resume = {
         {
             name: "Arch Linux for E Ink",
             art: "eink",
+            images: [["eink.png", "My grayscale Sway desktop with Neovim and a terminal side by side"]],
             url: "https://github.com/ethanrackleff/lifefiles",
             story: "On an E Ink monitor, a full-screen refresh interrupts whatever you’re reading. I built a grayscale setup for my laptop that cut those refreshes by 60%.",
             notes: [
@@ -171,6 +154,7 @@ const resume = {
             name: "Guitar distortion circuit",
             date: "Colgate · COSC 255",
             art: "circuit",
+            images: [["circuit.jpg", "Our distortion circuit with a gain knob and two audio jacks on the breadboard"]],
             url: "https://github.com/colgate-cosc255-fall25/assign2-ethan-and-erik",
             private: true,
             story: "Turning one knob on our breadboard changed both the volume and the amount of distortion. My lab partner and I wanted a warmer guitar sound without a big jump in volume.",
@@ -179,81 +163,4 @@ const resume = {
             ],
         },
     ],
-    skills: `
-        <ul>
-            <li>Languages
-                <ul>
-                    <li>Python (Intermediate)</li>
-                    <li>JavaScript (Intermediate)</li>
-                    <li>HTML/CSS (Intermediate)</li>
-                    <li>C/C++ (Advanced)</li>
-                    <li>Java (Intermediate)</li>
-                    <li>Lua (Beginner)</li>
-                    <li>Kotlin (Beginner)</li>
-                    <li>TypeScript</li>
-                    <li>Dart</li>
-                    <li>Bash</li>
-                </ul>
-            </li>
-            <li>Tools
-                <ul>
-                    <li>Git</li>
-                    <li>Linux</li>
-                    <li>Vim</li>
-                    <li>SQL</li>
-                    <li>PostgreSQL</li>
-                    <li>SQLite</li>
-                    <li>Figma</li>
-                    <li>Jupyter Notebook</li>
-                    <li>Agile development</li>
-                    <li>Docker, Kubernetes, CI/CD, uv</li>
-                    <li>GitHub, Jira, JQL, Linear, Datadog APM, Odoo</li>
-                </ul>
-            </li>
-            <li>Web, mobile, and data
-                <ul>
-                    <li>React, React Native, Node.js, Flask, Flutter, Expo SDK, Vite</li>
-                    <li>REST APIs, Stripe API</li>
-                    <li>NoSQL, Firestore, Supabase, Elasticsearch</li>
-                </ul>
-            </li>
-            <li>AI and ML
-                <ul>
-                    <li>Model Context Protocol (MCP), retrieval-augmented generation (RAG)</li>
-                    <li>PyTorch, LangChain, Ollama, OpenAI API</li>
-                    <li>Claude Code, IBM Bob, Codex</li>
-                </ul>
-            </li>
-            <li>Systems and other tools
-                <ul>
-                    <li>Multithreading, inter-process communication (IPC), ncurses, Sway and Wayland</li>
-                    <li>LaTeX, Macaulay2, Logic Pro X</li>
-                </ul>
-            </li>
-        </ul>
-    `,
-    activities: `
-        <ul>
-            <li><strong>Unlauncher</strong> - <i>Open Source Contributor</i>
-                <ul>
-                    <li>Contributing user-requested accessibility improvements to an open-source Android launcher I use daily.</li>
-                    <li>Built three font-size presets in Kotlin for users with low vision, saved user preferences, and added tests for the preferences and settings dialog. Submitted the changes as <a href="https://github.com/jkuester/unlauncher/pull/297">Unlauncher pull request #297</a>.</li>
-                </ul>
-            </li>
-            <li><strong>Alternative Technology Club</strong> - <i>Founder and President</i> (September–December 2025)
-                <ul>
-                    <li>Taught 30+ Colgate students to customize Android devices, rebuild Android environments, and flash custom ROMs.</li>
-                </ul>
-            </li>
-            <li><strong>Hamilton Central School Coding Club</strong> - <i>Volunteer Instructor</i> (January–December 2025)
-                <ul>
-                    <li>Taught fourth-grade students coding fundamentals using Scratch and Edison robots.</li>
-                </ul>
-            </li>
-        </ul>
-    `,
-    interests: `
-        <p>When I'm not coding, you can find me hiking, long-distance running, biking, or exploring philosophy and meditation.</p>
-        <p>I’m also into bouldering and reading technosociology. I’m interested in how we can make everyday interfaces feel more humane, from the way a screen catches the light to the moment it lets us put it down.</p>
-    `,
 };

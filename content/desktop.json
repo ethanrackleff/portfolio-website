@@ -1,6 +1,9 @@
 {
   "gear": "Gear.md",
-  "notes": ["books.md", "bikes.md", "bouldering.md", "hiking.md", "running.md"],
+  "notes": [
+    "about.md", "activities.md", "books.md", "bouldering.md", "hiking.md",
+    "interests.md", "running.md", "skills.md", "bikes.md"
+  ],
   "posts": [
     { "file": "posts/leaving-the-screen.md", "date": "2026-12-18" },
     { "file": "posts/slow-display.md", "date": "2026-11-09" },

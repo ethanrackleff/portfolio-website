@@ -30,7 +30,3 @@ button { font: inherit; cursor: pointer; }
 .reading img { max-width: 100%; height: auto; }
 .reading pre { white-space: pre-wrap; }
 .reading a { text-decoration: underline; text-underline-offset: .15em; }
-.reading.resume > ul { padding: 0; list-style: none; }
-.reading.resume > ul > li { margin: 1em 0; }
-.reading.resume ul ul { font-size: .91em; list-style: disc; margin-top: .35em; }
-.reading.resume > ul > li:has(ul) { padding-top: .9em; border-top: 1px solid var(--rule); }
