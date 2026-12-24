@@ -56,7 +56,6 @@ function mountBikes(host) {
                 </div>
             </section>
             <aside class="bike-parts" aria-label="Bike components">
-                <h3>Parts</h3>
                 <div class="bike-choices"></div>
                 <section class="bike-description" aria-live="polite"><h4></h4><p></p></section>
             </aside>

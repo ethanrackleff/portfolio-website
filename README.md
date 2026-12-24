@@ -2,13 +2,13 @@
 
 Open `index.html` directly in a browser. The desktop works offline without a build step. The current temperature is the only live data request.
 
-Blog opens on arrival. Blog and Notes both start in list view. Blog shows publication dates and Notes shows edit dates. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. The X closes the window. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes start in text-only list view. Grid view shows file icons. Blog shows publication dates and Notes shows edit dates. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and written notes. The X closes the window. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
 Click the cog in the menu bar to open **Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Colgate is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-The eight desktop icons follow the selected palette. Wide screens show two columns of four, with the Settings cog aligned over the first column. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate.
+The eight desktop icons follow the selected palette. Wide screens show two columns of four. Projects uses the same floppy disk in every theme. The notebook carries a crest in Blairstown and a C at Colgate.
 
 The clock towers in Edinburgh and Stowe show the local time. Watch birds over Colgate, a small boat passing Mount Fuji, shimmering windows and bridge lights on the New York waterfront, bats over Austin, stars in Blairstown, gulls over the Golden Gate, birds above Edinburgh Castle or snow over Stowe’s church and ski trails.
 
@@ -36,7 +36,7 @@ Southern Walnut Creek follows the [Austin-to-Manor extension](https://data.austi
 
 The map combines simplified [City of Austin trails](https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TRANSPORTATION_urban_trails_network/FeatureServer/0) and [park boundaries](https://maps.austintexas.gov/arcgis/rest/services/MapTiled/StreetMap/MapServer/199) with streets and water from [U.S. Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Road connections are approximate. Use a current cycling map for navigation.
 
-**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Use **Pause spin** in the toolbar to stop automatic rotation. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
+**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Use **Pause spin** at the bottom left to stop automatic rotation. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
 
 ## Content
 
@@ -68,7 +68,7 @@ Typing `rm -rf .` in this website’s simulated terminal runs a drawing effect i
 
 ## Design
 
-`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds 32-pixel sprites for Blog, Experience, Projects, Notes and Terminal. The three other applications use symbols in `index.html`. The themed pointers in `cursors/` include the black-and-white Colgate torch, a calligraphy brush, a New York terminal block, an Austin road bike, the Blair Academy shield, fog over the bay and crossed skis. The script `weather.js` updates the temperature.
+`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds 32-pixel sprites for Blog, Experience, Projects, Notes and Terminal. The three other applications use symbols in `index.html`. The themed pointers in `cursors/` include the black-and-white Colgate torch, a calligraphy brush, a green New York pigeon, an Austin road bike, the Blair Academy shield, fog over the bay and crossed skis. The script `weather.js` updates the temperature.
 
 `bikes.js` handles the inspector and `bike-model.js` draws its geometry. `gear.js` renders hardware and its floating notes. `apps.css` and `gear.css` handle the layouts.
 

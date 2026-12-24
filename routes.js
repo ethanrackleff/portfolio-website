@@ -11,7 +11,7 @@ function mountRoutes(host) {
     const bar = host.previousElementSibling;
     bar.insertAdjacentHTML("beforeend", `
         <h2>Austin, TX</h2>
-        <a class="strava" href="${profile}" target="_blank" rel="noreferrer">Strava</a>`);
+        <a class="strava" href="${profile}" target="_blank" rel="noreferrer">Strava ↗</a>`);
     host.innerHTML = `
         <div class="route-app">
             <aside class="routes-panel">

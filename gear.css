@@ -7,6 +7,7 @@
     display: flex;
     flex-direction: column;
     container-type: inline-size;
+    background: radial-gradient(circle, color-mix(in srgb, var(--ink) 23%, transparent) .8px, transparent .9px) center / 18px 18px;
 }
 .gear-room [hidden] { display: none; }
 .gear-floor {
@@ -14,7 +15,6 @@
     min-height: 0;
     position: relative;
     container-type: size;
-    background: radial-gradient(circle, color-mix(in srgb, var(--ink) 23%, transparent) .8px, transparent .9px) center / 18px 18px;
 }
 .gear-shelf {
     position: absolute;
@@ -56,17 +56,14 @@
 .gear-item span { color: var(--muted); font-size: clamp(.74rem, 1.7cqw, .9rem); }
 .gear-item:is(:hover,:focus-visible) strong { background: var(--ink); color: var(--paper); }
 .gear-item:active, #gear-title:active { cursor: grabbing; }
-.gear-step:not([hidden]) { display: flex; align-items: center; gap: .65rem; }
+.gear-step { display: flex; align-items: center; gap: .65rem; }
 .gear-step button { width: 35px; }
-.gear-spin { white-space: nowrap; }
-.gear-spin::before { content: ""; border: solid transparent; border-width: 6px 0 6px 9px; border-left-color: currentColor; }
-.gear-spin.running::before { height: 11px; width: 9px; border: solid currentColor; border-width: 0 3px; }
+.gear-spin { flex: none; align-self: flex-start; margin: 10px 14px 12px; }
 .gear-step output { font: .84rem/1.25 var(--mono); }
 .app-toolbar .back { margin: 0; line-height: 34px; white-space: nowrap; }
 @container (max-width: 400px) {
     #documents[data-app="gear"] .app-toolbar { padding-inline: 8px; gap: 6px; }
-    .gear-step:not([hidden]) { gap: 5px; }
-    .gear-step output { display: none; }
+    .gear-step { gap: 5px; }
     .gear-step button { width: 31px; }
     .app-toolbar .back { font-size: .8rem; }
 }
@@ -113,6 +110,7 @@
 .gear-note .reading > :last-child { margin-bottom: 0; }
 .gear-note .reading p:first-child { font-weight: 600; }
 @container (max-width: 650px) {
+    .gear-spin { margin: 10px 9px; }
     .gear-room:not(.inspecting) .gear-shelf {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         grid-template-rows: repeat(4, minmax(150px, 1fr));

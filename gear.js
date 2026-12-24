@@ -1,19 +1,14 @@
 function mountGear(host) {
     const bar = host.previousElementSibling;
+    bar.hidden = true;
     bar.innerHTML = `
-        <h2>Hardware</h2>
-        <div class="gear-step" hidden>
+        <a class="back" href="#gear">← Hardware</a>
+        <div class="gear-step">
             <button aria-label="Previous item">←</button>
             <output></output>
             <button aria-label="Next item">→</button>
-        </div>
-        <button class="gear-spin"></button>`;
-    const hardware = bar.querySelector("h2");
-    const back = document.createElement("a");
-    back.href = "#gear";
-    back.className = "back";
-    back.textContent = "← Hardware";
-    const spin = bar.querySelector(".gear-spin");
+        </div>`;
+    const back = bar.querySelector(".back");
     const step = bar.querySelector(".gear-step");
     const { markdown, source } = desktopData.gear;
     const sections = renderMarkdown(markdown, source);
@@ -39,8 +34,10 @@ function mountGear(host) {
                     <article class="reading" tabindex="0"></article>
                 </section>
             </div>
+            <button class="gear-spin"></button>
         </div>`;
     const room = host.querySelector(".gear-room");
+    const spin = room.querySelector(".gear-spin");
     const shelf = room.querySelector(".gear-shelf");
     const floor = room.querySelector(".gear-floor");
     const note = room.querySelector(".gear-note");
@@ -576,9 +573,7 @@ function mountGear(host) {
             item.button.hidden = !!device && item !== device;
             item.button.setAttribute("aria-expanded", String(item === device));
         }
-        if (!previous) hardware.replaceWith(back);
-        else if (!device) back.replaceWith(hardware);
-        step.hidden = note.hidden = !device;
+        bar.hidden = note.hidden = !device;
         if (device) shelf.scrollTop = 0;
         else {
             const bottom = target.offsetTop + target.offsetHeight;

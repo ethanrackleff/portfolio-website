@@ -40,8 +40,8 @@
 :root[data-theme="stowe"] { --cursor: url("cursors/stowe.svg") 4 1; }
 :root[data-theme="blairstown"] { --cursor: url("cursors/midnight.svg") 15 1; }
 :root[data-theme="newYork"] { --cursor: url("cursors/matrix.svg") 16 16; }
-:root[data-theme="austin"] { --cursor: url("cursors/amber.svg") 1 1; }
-:root[data-theme="sausalito"] { --cursor: url("cursors/sausalito.svg") 1 1; }
+:root[data-theme="austin"] { --cursor: url("cursors/amber.svg") 16 16; }
+:root[data-theme="sausalito"] { --cursor: url("cursors/sausalito.svg") 16 16; }
 :root[data-theme="edinburgh"] { --cursor: url("cursors/edinburgh.svg") 1 1; }
 body, #settings { cursor: var(--cursor), auto; }
 a, button, .menus summary, #settings :is(label, input) { cursor: var(--cursor), pointer; }
