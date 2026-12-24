@@ -31,7 +31,9 @@ const settings = (() => {
     try {
         saved = JSON.parse(localStorage.getItem(storageKey));
     } catch {}
-    let animate = saved?.animate !== false;
+    const preview = location.protocol === "file:";
+    let animate = saved?.motion;
+    if (animate == null && !preview && saved?.animate === false) animate = false;
     wallpaper.checked = saved?.wallpaper !== false;
     root.dataset.theme = Object.hasOwn(choices, saved?.theme) ? saved.theme : "alpine";
 
@@ -43,17 +45,17 @@ const settings = (() => {
         if (image.getAttribute("src") !== path) image.src = path;
         document.querySelector(".workspace").classList.toggle("plain", !wallpaper.checked);
         toggle.textContent = wallpaper.checked ? "Hide wallpaper" : "Show wallpaper";
-        motion.disabled = !wallpaper.checked || reduced.matches;
-        motion.checked = !motion.disabled && animate;
-        motion.parentElement.title = reduced.matches ? "Reduced motion is enabled on this device" : "";
-        document.body.dataset.motion = motion.checked ? "on" : "off";
+        motion.disabled = !wallpaper.checked;
+        motion.checked = wallpaper.checked && (animate ?? (preview || !reduced.matches));
+        const state = motion.checked ? "on" : "off";
+        if (document.body.dataset.motion !== state) document.body.dataset.motion = state;
     }
 
     function save() {
         refresh();
         try {
             localStorage.setItem(storageKey, JSON.stringify({
-                theme: root.dataset.theme, wallpaper: wallpaper.checked, animate,
+                theme: root.dataset.theme, wallpaper: wallpaper.checked, motion: animate,
             }));
         } catch {}
     }

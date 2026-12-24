@@ -1,14 +1,18 @@
 # Ethan Rackleff · Workstation
 
-Open `index.html` directly in a browser. The site works offline with no build step or runtime dependencies.
+Open `index.html` directly in a browser. The desktop works offline without a build step. The Austin temperature is the only live data request.
 
-Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. Use the desktop icons or the File and Go menus to switch documents. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
+Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and notes. Use Go to open Blog, Notes, Terminal or a résumé section. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
 Click **Ethan Rackleff** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Alpine is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-Each theme has its own animated pixel landscape. Watch birds over the Alpine lake, a boat on the E Ink lake, snow at the Soft White cabin, meteors over the Midnight observatory, digital rain over the Matrix skyline or a car on the Amber highway. Click or tap the wallpaper for extra movement. In Alpine, tap the sky for birds or the lake for ripples. Turn off **Animate wallpaper** to keep the image still. The desktop also respects the device’s reduced motion setting.
+Each theme has its own animated pixel landscape. Watch birds over the Alpine lake, a boat on the E Ink lake, snow at the Soft White cabin, meteors over the Midnight observatory, digital rain over the Matrix skyline or a car on the Amber highway. Click or tap the wallpaper for extra movement. In Alpine, tap the sky for birds or the lake for ripples. Turn off **Animate wallpaper** to keep the image still. The local file preview starts animated. A hosted copy follows the device’s reduced motion preference until you set the switch yourself. That choice also controls cursor trails and is saved on this device.
+
+Each theme has a matching pixel cursor. Move over the wallpaper to leave a short trail. Crossing water makes tiny ripples.
+
+The menu bar shows Austin, Texas in Fahrenheit alongside the visitor’s local time. It uses [Open-Meteo](https://open-meteo.com/en/docs) for fixed Austin coordinates and never asks for the visitor’s location. The temperature refreshes about every 15 minutes. If the service is unavailable, a cached reading can appear for up to 45 minutes after its timestamp. Older readings are hidden.
 
 ## Content
 
@@ -38,4 +42,4 @@ The theme names are `alpine`, `eink`, `softWhite`, `midnight`, `matrix` and `amb
 
 ## Design
 
-`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. The pixel icons are in `index.html`.
+`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. The pixel icons are in `index.html`, the themed pointers are in `cursors/` and `weather.js` updates the temperature.

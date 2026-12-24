@@ -26,8 +26,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     position: relative;
     z-index: 2;
     height: var(--bar-height);
-    padding: 0 clamp(12px, 2.1vw, 36px) 0;
-    padding-left: calc((var(--rail) - var(--icon-size)) / 2);
+    padding: 0 clamp(18px, 2vw, 32px);
     gap: 1.65rem;
     background: var(--paper);
     border-bottom: 2px solid;
@@ -68,6 +67,12 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     padding: .25rem 0;
     background: var(--paper);
 }
+.menu h2 {
+    margin: 0;
+    padding: .4rem 1.25rem .16rem;
+    color: var(--muted);
+    font: 600 .78rem/1.3 var(--sans);
+}
 .menu :is(a,button) {
     display: block;
     text-align: left;
@@ -76,7 +81,10 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .menu button:disabled { cursor: default; opacity: .55; }
 .menu hr { border: 0; border-top: 1px dotted; margin: .25rem 0; }
-.clock { margin-left: auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock { margin-left: auto; gap: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#weather { font-size: .92em; }
+#weather:hover { text-decoration: underline; text-underline-offset: 3px; }
+#temperature:not(:empty) { margin-left: .25em; font-weight: 600; }
 .workspace {
     position: relative;
     height: calc(100vh - var(--bar-height));
@@ -216,7 +224,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 .pane:focus { outline: 0; }
 .expanded .pane { width: 100%; flex: 1; }
-#documents > :is(.reading,.back) { max-width: 42rem; margin-inline: auto; }
+#documents { padding: clamp(16px, 1.75vw, 24px); text-align: left; }
+#documents .reading { max-width: none; }
+#documents .reading, #documents .reading time { font-family: var(--sans); }
 #documents:has(.files) { padding: 0; }
 .folder-head, .intro {
     display: flex;
@@ -330,8 +340,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-width: 760px) {
     :root { --bar-height: 42px; --rail-height: 98px; --mobile-rail: min(95vw, 480px); }
     .workspace { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-height)); }
-    .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px 0 calc((100% - var(--mobile-rail)) / 2 + 4px); }
-    .menus summary { padding: 0 .6rem; }
+    .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px; }
+    .menus summary { padding: 0 .56rem; }
+    .clock { gap: .72rem; }
     .menus details { position: static; }
     .menu { left: auto; right: 12px; }
     .desk {
@@ -387,15 +398,25 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .entry span { padding-left: 2.85rem; }
     .grid .entries { grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); padding: 1.15rem .8rem; gap: .5rem; }
 }
-@media (max-width: 390px) {
-    .menu-bar { padding-right: 8px; }
+@media (max-width: 490px) {
+    .menu-bar { padding-inline: 10px; gap: .25rem; }
     .menus summary { padding-inline: .43rem; }
-    .clock { font-size: .8rem; }
+    .clock { font-size: .8rem; gap: .48rem; }
+    #weather span span { display: none; }
+    #temperature:not(:empty) { margin-left: 0; }
+}
+@media (max-width: 400px) {
+    #weather > span:first-child { display: none; }
+}
+@media (max-width: 380px) {
+    .menu-bar { font-size: .82rem; padding-inline: 8px; }
+    .menus summary { padding-inline: .32rem; }
+}
+@media (max-width: 340px) {
+    .clock { flex-direction: column-reverse; align-items: end; gap: 1px; font-size: .74rem; }
 }
 @media (max-width: 360px) {
     :root { --mobile-rail: 99vw; }
-    .clock { display: none; }
-    .menus { margin-left: auto; }
     .files.blog { --columns: minmax(0, 1fr) 6.5rem; }
     .entry time { font-size: .67rem; padding-inline: .45rem; }
     .folder-head h2 { font-size: 1.09rem; }

@@ -33,16 +33,22 @@
         return anchor;
     }
 
-    function populate(id, groups) {
-        const menu = select(id);
-        for (const group of groups.filter(group => group.length)) {
-            if (menu.childElementCount) menu.append(document.createElement("hr"));
-            for (const item of group) menu.append(link(item.key, displayName(item)));
+    function addMenuGroup(selector, items, heading) {
+        if (!items.length) return;
+        const menu = select(selector);
+        if (menu.childElementCount) menu.append(document.createElement("hr"));
+        if (heading) {
+            const label = document.createElement("h2");
+            label.textContent = heading;
+            menu.append(label);
         }
+        for (const item of items) menu.append(link(item.key, displayName(item)));
     }
 
-    populate("#files", [[...folders, { key: "terminal", title: "Terminal" }], portfolio.posts, notes]);
-    populate("#places", [portfolio.sections]);
+    addMenuGroup("#files", portfolio.posts, "Blog posts");
+    addMenuGroup("#files", notes, "Files");
+    addMenuGroup("#places", [...folders, { key: "terminal", title: "Terminal" }]);
+    addMenuGroup("#places", portfolio.sections);
 
     function closeMenus(except) {
         for (const menu of menus) {
@@ -112,7 +118,7 @@
         }));
         pane.innerHTML = `
             <div class="folder-head">
-                <svg aria-hidden="true"><use href="#${isBlog ? "sprout" : "notebook"}"/></svg>
+                <svg aria-hidden="true"><use href="#${isBlog ? "sprout" : "notebook-header"}"/></svg>
                 <div>
                     <h2>${isBlog ? "the things bouncing around in my head" : "My notebook"}</h2>
                     ${isBlog ? "" : "<p>Things I read, ride, climb and carry.</p>"}
