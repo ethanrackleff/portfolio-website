@@ -34,7 +34,7 @@ function mountGear(host) {
                     <article class="reading" tabindex="0"></article>
                 </section>
             </div>
-            <button class="gear-spin"></button>
+            <button class="gear-spin">Spin</button>
         </div>`;
     const room = host.querySelector(".gear-room");
     const spin = room.querySelector(".gear-spin");
@@ -696,8 +696,7 @@ function mountGear(host) {
 
     function setMotion(enabled) {
         playing = enabled;
-        spin.textContent = playing ? "Pause spin" : "Start spin";
-        spin.classList.toggle("running", playing);
+        spin.setAttribute("aria-pressed", String(playing));
         cancelAnimationFrame(frame);
         if (playing) frame = requestAnimationFrame(animate);
     }

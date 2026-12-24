@@ -14,13 +14,13 @@ The clock towers in Edinburgh and Stowe show the local time. Watch birds over Co
 
 Click the landscape for extra movement, or move the cursor across it to leave a short trail. Turn off **Animate wallpaper** to stop both. A local file preview starts animated. A hosted copy follows the device’s reduced motion preference until you set the switch yourself.
 
-The menu bar shows the selected place’s temperature in Fahrenheit and its local time. The location and clock still work offline. Hover over the time to see the date in that time zone. Japan uses Kyoto, Sausalito / SF uses Sausalito, Colgate uses Hamilton, NY, and Stowe uses Stowe, VT. [Open-Meteo](https://open-meteo.com/en/docs) supplies readings for fixed coordinates. The site never asks for the visitor’s location. Each location has its own cache. Temperatures refresh about every 15 minutes and disappear after 45 minutes without an update.
+The menu bar shows the selected place’s temperature in Fahrenheit and its local time. The location and clock still work offline. Hover over the time to see the date in that time zone. Japan uses Kyoto, Colgate uses Hamilton, NY, and Stowe uses Stowe, VT. [Open-Meteo](https://open-meteo.com/en/docs) supplies readings for fixed coordinates. The site never asks for the visitor’s location. Each location has its own cache. Temperatures refresh about every 15 minutes and disappear after 45 minutes without an update.
 
 ## Projects and Experience
 
 Projects and Experience use matching pixel icons. The E Ink configuration links to [lifefiles](https://github.com/ethanrackleff/lifefiles). The guitar circuit links to its private course repository and requires access. Experience includes company and product links, plus the Colgate research abstract.
 
-Open individual notes for technical details, or choose **Show all notes** in Experience. The terminal prints the same entries with all the notes expanded. Edit the entries in `script.js`. The work pages use `portfolio.js`, `work.css`, the small symbols in `index.html` and the SVG artwork in `illustrations/`.
+Open individual notes for technical details, or choose **Show all notes** in Projects or Experience. The terminal prints the same entries with all the notes expanded. Edit the entries in `script.js`. The work pages use `portfolio.js`, `work.css`, the small symbols in `index.html` and the SVG artwork in `illustrations/`.
 
 **Build notes** includes three frames from the [LightOS Weather demo](https://github.com/ethanrackleff/lightWeather#readme), the [E Ink desktop screenshot](https://github.com/ethanrackleff/lifefiles/blob/6c62ebd1fbb85902b808eac683313bea348f9a64/Example.png) and an approved photo of the guitar circuit. These files live in `illustrations/builds/` so they work offline. Select an image to enlarge it. Use the arrow keys to browse a set and Escape to return.
 
@@ -36,7 +36,7 @@ Southern Walnut Creek follows the [Austin-to-Manor extension](https://data.austi
 
 The map combines simplified [City of Austin trails](https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/TRANSPORTATION_urban_trails_network/FeatureServer/0) and [park boundaries](https://maps.austintexas.gov/arcgis/rest/services/MapTiled/StreetMap/MapServer/199) with streets and water from [U.S. Census TIGER/Line](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html). Road connections are approximate. Use a current cycling map for navigation.
 
-**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Use **Pause spin** at the bottom left to stop automatic rotation. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
+**Gear** shows the MacBook Pro, ThinkPad Yoga, DASUNG Paperlike 103 with its folding case and cable, Light Phone III, BOOX Palma 3, reMarkable Paper Pro, Game Boy Color and a [Daylight Computer T45](https://daylightcomputer.com/labs) incandescent bulb. Use **Spin** at the bottom left to pause or resume automatic rotation. Drag a model to turn it, or use the arrow keys. Select a device to move it to the upper left and open its note. Drag the note by its heading or use the arrow buttons to switch devices. Choose **← Hardware** or press Escape to return to the shelf. Each third-level heading in `content/Gear.md` starts a device note.
 
 ## Content
 
@@ -62,7 +62,7 @@ Markdown supports headings, paragraphs, basic ordered and unordered lists, quote
 
 Click the terminal icon or press the backtick key. Type `notes` to list the files in Notes. Type a name such as `about` or `About.md` to open it. Try `help`, `routes`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set New York City`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
 
-Use the names in `theme list`, including spaces. For example, `theme set Sausalito / SF` selects the bay and `theme set Colgate` restores the default. Older commands and saved selections still work, including `alpine`, `eink`, `matrix`, `amber`, `midnight`, `Hamilton, NY` and `Soft White`.
+Use the names in `theme list`, including spaces. For example, `theme set Sausalito` selects the bay and `theme set Colgate` restores the default. Older commands and saved selections still work, including `alpine`, `eink`, `matrix`, `amber`, `midnight`, `Hamilton, NY` and `Soft White`.
 
 Typing `rm -rf .` in this website’s simulated terminal runs a drawing effect in `fire.js` and disables the desktop until reload. The local preview plays the full effect. Hosted pages show a brief still frame when reduced motion is enabled. No shell runs and no files or preferences change.
 

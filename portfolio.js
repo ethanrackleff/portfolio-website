@@ -57,7 +57,7 @@ const portfolio = (() => {
     function renderWork(article, key, terminal) {
         const projects = key === "projects";
         const heading = projects ? "Projects" : "Experience";
-        const github = '<a class="work-link" href="https://github.com/ethanrackleff">GitHub ↗</a>';
+        const github = '<a class="work-link" href="https://github.com/ethanrackleff">Github Profile ↗</a>';
         const toggle = '<button class="work-all">Show all notes</button>';
         const noteLabel = projects ? "Build notes" : "Work notes";
         const items = resume[key].map((item, i) => {
@@ -97,7 +97,7 @@ const portfolio = (() => {
             article.classList.add("work");
             const count = resume[key].length;
             const kind = projects ? "project" : "role";
-            article.innerHTML = `<header class="app-toolbar"><h2>${count} ${kind}${count === 1 ? "" : "s"}</h2>${projects ? github : toggle}</header>${items}`;
+            article.innerHTML = `<header class="app-toolbar"><h2>${count} ${kind}${count === 1 ? "" : "s"}</h2>${projects ? github : ""}${toggle}</header>${items}`;
             article.querySelectorAll(".work-item").forEach((section, i) => {
                 section.querySelectorAll(".build-images button").forEach((button, j) => {
                     button.onclick = () => showImage(resume[key][i], j);
@@ -119,7 +119,7 @@ const portfolio = (() => {
                     const open = !allOpen();
                     for (const option of options) expand(option, open);
                 } else expand(button, button.getAttribute("aria-expanded") !== "true");
-                if (all) all.textContent = allOpen() ? "Hide all notes" : "Show all notes";
+                all.textContent = allOpen() ? "Hide all notes" : "Show all notes";
             });
         }
         for (const link of article.querySelectorAll("a")) {

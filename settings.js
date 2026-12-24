@@ -5,7 +5,7 @@ const settings = (() => {
         newYork: { name: "New York City", aliases: ["matrix", "nyc"] },
         austin: { name: "Austin", aliases: ["amber", "austin tx"] },
         blairstown: { name: "Blairstown", aliases: ["midnight", "blairstown nj"] },
-        sausalito: { name: "Sausalito / SF", aliases: ["sf", "san francisco", "sausalito ca"] },
+        sausalito: { name: "Sausalito", aliases: ["sausalito / sf", "sf", "san francisco", "sausalito ca"] },
         edinburgh: { name: "Edinburgh", aliases: ["edinburgh scotland"] },
         stowe: { name: "Stowe", aliases: ["soft white", "cabin", "stowe vt"] },
     };

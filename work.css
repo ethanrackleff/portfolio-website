@@ -2,6 +2,7 @@
 .work-heading, .work-actions { display: flex; align-items: center; gap: .6rem 1rem; flex-wrap: wrap; }
 .work-heading { justify-content: space-between; }
 .work h2 { margin: 0; }
+.work .app-toolbar .work-link { margin-left: auto; white-space: nowrap; }
 .work-item {
     display: grid;
     grid-template-columns: clamp(40px, 7cqw, 58px) minmax(0, 1fr);
@@ -100,4 +101,8 @@
     .work-role { font-size: .88rem; }
     .work-copy p { clear: both; }
     .work-copy ul { font-size: .96rem; }
+}
+@container (max-width: 324px) {
+    .work .app-toolbar { padding-inline: 8px; gap: 6px; }
+    .work .app-toolbar :is(.work-link, .work-all) { font-size: .75rem; }
 }
