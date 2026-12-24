@@ -1,9 +1,11 @@
-[data-theme="alpine"], :root { --paper: #f8f7ee; --ink: #18221c; }
-[data-theme="eink"] { --paper: #fff; --ink: #000; }
+[data-theme="hamilton"], :root { --paper: #f8f7ee; --ink: #18221c; }
+[data-theme="japan"] { --paper: #fff; --ink: #000; }
 [data-theme="softWhite"] { --paper: #fff1dc; --ink: #483226; }
-[data-theme="midnight"] { --paper: #171e33; --ink: #d7e3fa; }
-[data-theme="matrix"] { --paper: #061309; --ink: #a7f6af; }
-[data-theme="amber"] { --paper: #231b15; --ink: #ffca78; }
+[data-theme="blairstown"] { --paper: #171e33; --ink: #d7e3fa; }
+[data-theme="newYork"] { --paper: #061309; --ink: #a7f6af; }
+[data-theme="austin"] { --paper: #231b15; --ink: #ffca78; }
+[data-theme="sausalito"] { --paper: #f6f1e1; --ink: #204c60; }
+[data-theme="edinburgh"] { --paper: #f4f0e9; --ink: #483553; }
 :root {
     --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
     --accent: var(--ink);
@@ -120,21 +122,17 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     text-shadow: .2px 0;
     outline-offset: 0;
 }
-.desk svg, .desk .icon-terminal {
+.desktop-icon {
     width: var(--icon-size);
     height: var(--icon-size);
+    background: var(--icons) 0 0 / 500% 100% no-repeat;
     filter: drop-shadow(1px 0 var(--paper)) drop-shadow(-1px 0 var(--paper))
         drop-shadow(0 -1px var(--paper)) drop-shadow(0 1px var(--paper)) drop-shadow(2px 2px var(--ink));
 }
-.desk .icon-terminal {
-    height: auto;
-    aspect-ratio: 1.15;
-    color: var(--paper);
-    background: var(--ink);
-    border: 3px solid var(--ink);
-    box-shadow: inset 0 0 0 2px var(--paper);
-}
-.desk .icon-terminal::before { font-size: clamp(1.1rem, 1.5vw, 1.55rem); }
+[href="#experience"] .desktop-icon { background-position-x: 25%; }
+[href="#projects"] .desktop-icon { background-position-x: 50%; }
+[href="#notes"] .desktop-icon { background-position-x: 75%; }
+[href="#terminal"] .desktop-icon { background-position-x: 100%; }
 .desk > * > span:last-child {
     padding: 2px 5px;
     background: var(--paper);
@@ -337,11 +335,11 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     .viewer { width: 67vw; }
     .pane { --pad: 24px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
     :root { --bar-height: 42px; --rail-height: 98px; --mobile-rail: min(95vw, 480px); }
     .workspace { display: flex; flex-direction: column; height: calc(100dvh - var(--bar-height)); }
     .menu-bar { gap: .45rem; font-size: .9rem; padding: 0 12px; }
-    .menus summary { padding: 0 .56rem; }
+    .menus summary { padding: 0 .5rem; }
     .clock { gap: .72rem; }
     .menus details { position: static; }
     .menu { left: auto; right: 12px; }
@@ -357,8 +355,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         padding: 8px 4px;
     }
     .desk > * { gap: 4px; font-size: clamp(.6rem, 2.85vw, .78rem); }
-    .desk svg, .desk .icon-terminal { width: 38px; height: 38px; }
-    .desk .icon-terminal { height: 34px; margin-top: 4px; }
+    .desktop-icon { width: 38px; height: 38px; }
     .desk > * > span:last-child { padding: 2px; }
     .viewer, .viewer.expanded {
         width: min(calc(100% - 28px), 565px);
@@ -401,19 +398,16 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 @media (max-width: 490px) {
     .menu-bar { padding-inline: 10px; gap: .25rem; }
     .menus summary { padding-inline: .43rem; }
-    .clock { font-size: .8rem; gap: .48rem; }
-    #weather span span { display: none; }
+    .clock { flex-direction: column-reverse; align-items: end; gap: 1px; font-size: .8rem; }
+    #weather { font-size: .86em; }
     #temperature:not(:empty) { margin-left: 0; }
-}
-@media (max-width: 400px) {
-    #weather > span:first-child { display: none; }
 }
 @media (max-width: 380px) {
     .menu-bar { font-size: .82rem; padding-inline: 8px; }
     .menus summary { padding-inline: .32rem; }
 }
 @media (max-width: 340px) {
-    .clock { flex-direction: column-reverse; align-items: end; gap: 1px; font-size: .74rem; }
+    .clock { font-size: .74rem; }
 }
 @media (max-width: 360px) {
     :root { --mobile-rail: 99vw; }
@@ -457,7 +451,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #settings {
     color: var(--ink);
     background: var(--paper);
-    width: min(540px, 94vw);
+    width: min(746px, 94vw);
     max-height: calc(100dvh - 28px);
     max-width: none;
     padding: 0;
@@ -468,9 +462,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 #settings form { padding: clamp(16px, 3vw, 30px); }
 #settings fieldset { margin: 0; border: none; padding: 0; min-width: 0; }
 #settings legend { padding: 0 0 1em; font-weight: 700; font-size: 1.125rem; }
-.themes { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.25em 1em; }
+.themes { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.35em 1em; font-size: .94rem; }
 #settings label, #settings input { cursor: pointer; }
-.themes label { display: grid; justify-items: center; gap: .6em; }
+.themes label { display: grid; justify-items: center; align-content: start; gap: .6em; }
 .themes svg {
     color: var(--ink);
     background: var(--paper);
@@ -522,17 +516,22 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     font-weight: 600;
 }
 .done:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-@media (max-width: 760px) {
+@media (max-width: 760px), (max-aspect-ratio: 6/5) {
     .terminal { height: min(420px, 46dvh); }
     .session { font-size: .92rem; }
     .session input { font-size: 1rem; }
     .terminal .listing { font-size: .85rem; }
 }
+@media (max-width: 680px) {
+    #settings { width: min(440px, 94vw); }
+    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: .9rem; }
+    .themes svg { max-width: min(150px, 22dvh); }
+}
 @media (max-width: 500px) {
     #settings { font-size: .9rem; }
-    .themes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .95em 1.25em; }
+    .themes { gap: .8em 1em; font-size: clamp(.77rem, 3.7vw, .9rem); }
     .themes label { gap: .45em; }
-    .themes svg { max-width: 123px; }
+    .themes svg { max-width: min(131px, 17.5dvh); }
     .preferences { padding-top: 1em; margin-top: 1.15em; }
     .done { padding: .5em .8em; }
 }

@@ -259,7 +259,7 @@
     let drag;
     bar.addEventListener("pointerdown", event => {
         if (event.target.closest("button") || event.button !== 0 || !event.isPrimary ||
-            viewer.classList.contains("expanded") || matchMedia("(max-width: 760px)").matches) return;
+            viewer.classList.contains("expanded") || matchMedia("(max-width: 760px), (max-aspect-ratio: 6/5)").matches) return;
         drag = { x: event.clientX - viewer.offsetLeft, y: event.clientY - viewer.offsetTop };
         bar.setPointerCapture(event.pointerId);
     });

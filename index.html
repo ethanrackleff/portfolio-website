@@ -18,39 +18,12 @@
             <feFlood style="flood-color:var(--ink)"/>
             <feComposite in2="pixels" operator="in"/>
         </filter>
-        <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feFlood style="flood-color:var(--paper)"/>
-            <feComposite in2="SourceAlpha" operator="in"/>
-        </filter>
         <symbol id="sprout" viewBox="0 0 32 32">
             <path d="M14 13V8h-4V7H7V5H5V1h6v1h2v2h2v3h1V5h2V3h2V2h7v3h-2v2h-3v1h-4v1h-2v4Z"/>
             <path d="M4 10h24v1h1v17h-2v2H5v-2H3V11h1Z"/>
             <path class="light" d="M5 12h22v15H5Zm2 16h18v1H7Z"/>
             <path d="M7 14h18v10H7ZM19 25h6v1h-6Z"/>
             <path class="light" d="M12 16h2v3h-2Zm6 0h2v3h-2Zm-6 4h2v1h-2Zm6 0h2v1h-2Zm-4 1h4v1h-4Z"/>
-        </symbol>
-        <symbol id="folder" viewBox="0 0 32 32">
-            <path d="M1 6h1V5h11v1h2v1h1v1h12v1h1v6h2v5h-1v4h-1v4H2v-1H1Z"/>
-            <path class="light" d="M3 7h9v1h2v1h1v1h12v5H5v2H4v4H3ZM6 17h23v3h-1v3h-1v3H4v-3h1v-3h1Z"/>
-            <path d="M5 11h21v2H7v2H5ZM7 23h8v1H7Zm9 0h1v1h-1ZM6 25h1v1H6Zm2 0h1v1H8Zm2 0h1v1h-1ZM18 7V3h9V1h2v5h-2V4h-7v3Z"/>
-        </symbol>
-        <symbol id="case" viewBox="0 0 32 32">
-            <path d="M10 8V5h1V4h10v1h1v3h7v1h2v18h-1v1H2v-1H1V9h2V8Zm3 0h6V6h-6Z" fill-rule="evenodd"/>
-            <path class="light" d="M3 10h26v7H3ZM3 19h26v7H3Z"/>
-            <path d="M5 10h2v16H5Zm20 0h2v16h-2Zm-12 5h6v7h-6ZM8 24h1v1H8Zm2 0h1v1h-1Zm12 0h1v1h-1Zm-2 0h1v1h-1Z"/>
-            <path class="light" d="M14 16h4v5h-4Z"/><path d="M15 18h2v2h-2Z"/>
-        </symbol>
-        <symbol id="floppy" viewBox="0 0 32 32">
-            <path d="M3 2h23v2h2v2h2v24H3Z"/>
-            <path class="light" d="M8 3h15v10H8ZM6 16h21v12H6ZM4 4h2v2H4Zm22 6h2v2h-2Z"/>
-            <path d="M10 3h11v8H10ZM8 19h15v1H8Zm0 3h12v1H8Zm0 3h13v1H8Z"/>
-            <path class="light" d="M16 4h3v6h-3Z"/>
-        </symbol>
-        <symbol id="notebook" viewBox="0 0 32 32">
-            <path d="M5 2h21v2h2v26H5v-1H4V3h1Z"/>
-            <path class="light" d="M6 4h18v22H6Zm0 23h20v1H6Z"/>
-            <path d="M9 4h2v22H9ZM2 7h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2Zm0 5h6v2H2ZM13 8h9v6h-9Zm5 11h4v1h-4Zm-4 2h8v1h-8Z"/>
-            <path class="light" d="M14 9h7v4h-7Z"/>
         </symbol>
         <symbol id="page" viewBox="0 0 24 24">
             <path d="M3 0h12v1h2v2h2v2h2v19H3Z"/>
@@ -119,23 +92,23 @@
             </details>
         </nav>
         <div class="clock">
-            <a id="weather" hidden href="https://open-meteo.com/" rel="noreferrer" target="_blank" title="Austin, TX weather from Open-Meteo">
-                <span>Austin<span>, TX</span></span> <span id="temperature"></span>
+            <a id="weather" hidden href="https://open-meteo.com/" rel="noreferrer" target="_blank" title="Weather from Open-Meteo">
+                <span id="weather-place"></span> <span id="temperature"></span>
             </a>
             <time id="time"></time>
         </div>
     </header>
     <div class="workspace">
         <div class="wallpaper" aria-hidden="true">
-            <img src="scenes/alpine.png" alt="">
+            <img src="scenes/hamilton.png" alt="">
             <canvas width="880" height="550"></canvas>
         </div>
         <nav class="desk" aria-label="Desktop">
-            <a href="#blog"><svg aria-hidden="true"><use href="#folder"/></svg><span>Blog</span></a>
-            <a href="#experience"><svg aria-hidden="true"><use href="#case"/></svg><span>Experience.md</span></a>
-            <a href="#projects"><svg aria-hidden="true"><use href="#floppy"/></svg><span>Projects.md</span></a>
-            <a href="#notes"><svg aria-hidden="true"><use href="#notebook"/></svg><span>Notes</span></a>
-            <a href="#terminal" aria-label="Open terminal"><span class="icon-terminal" aria-hidden="true"></span><span>Terminal</span></a>
+            <a href="#blog"><span class="desktop-icon" aria-hidden="true"></span><span>Blog</span></a>
+            <a href="#experience"><span class="desktop-icon" aria-hidden="true"></span><span>Experience.md</span></a>
+            <a href="#projects"><span class="desktop-icon" aria-hidden="true"></span><span>Projects.md</span></a>
+            <a href="#notes"><span class="desktop-icon" aria-hidden="true"></span><span>Notes</span></a>
+            <a href="#terminal" aria-label="Open terminal"><span class="desktop-icon" aria-hidden="true"></span><span>Terminal</span></a>
         </nav>
         <main class="viewer" aria-labelledby="window-title">
             <div class="title-bar" id="bar">

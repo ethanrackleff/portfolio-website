@@ -1,18 +1,18 @@
 # Ethan Rackleff · Workstation
 
-Open `index.html` directly in a browser. The desktop works offline without a build step. The Austin temperature is the only live data request.
+Open `index.html` directly in a browser. The desktop works offline without a build step. The current temperature is the only live data request.
 
 Blog opens on arrival. Blog and Notes both start in list view. Click a column heading to sort, or use the view buttons to switch between lists and icons. File lists individual blog posts and notes. Use Go to open Blog, Notes, Terminal or a résumé section. Drag the title bar, toggle the wallpaper under View, or expand a window to read.
 
 ## Desktop settings
 
-Click **Ethan Rackleff** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Alpine is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
+Click **Ethan Rackleff** in the menu bar or choose **View → Settings**. The theme applies to the entire desktop, including the wallpaper and the terminal. Hamilton, NY is the default. The browser remembers the palette and both wallpaper switches when local storage is available.
 
-Each theme has its own animated pixel landscape. Watch birds over the Alpine lake, a boat on the E Ink lake, snow at the Soft White cabin, meteors over the Midnight observatory, digital rain over the Matrix skyline or a car on the Amber highway. Click or tap the wallpaper for extra movement. In Alpine, tap the sky for birds or the lake for ripples. Turn off **Animate wallpaper** to keep the image still. The local file preview starts animated. A hosted copy follows the device’s reduced motion preference until you set the switch yourself. That choice also controls cursor trails and is saved on this device.
+The wallpaper and all five desktop icons are drawn for each place. Watch birds over Colgate, a small boat passing Mount Fuji, lights on the New York waterfront, bats over Austin, stars in Blairstown, gulls over the Golden Gate, birds above Edinburgh Castle or snow at the Soft White cabin.
 
-Each theme has a matching pixel cursor. Move over the wallpaper to leave a short trail. Crossing water makes tiny ripples.
+Click the landscape for extra movement, or move the cursor across it to leave a short trail. Turn off **Animate wallpaper** to stop both. A local file preview starts animated. A hosted copy follows the device’s reduced motion preference until you set the switch yourself.
 
-The menu bar shows Austin, Texas in Fahrenheit alongside the visitor’s local time. It uses [Open-Meteo](https://open-meteo.com/en/docs) for fixed Austin coordinates and never asks for the visitor’s location. The temperature refreshes about every 15 minutes. If the service is unavailable, a cached reading can appear for up to 45 minutes after its timestamp. Older readings are hidden.
+The menu bar shows the selected place’s temperature in Fahrenheit next to the visitor’s local time. Japan uses Kyoto, Sausalito / SF uses Sausalito, and Soft White uses Hamilton, NY. [Open-Meteo](https://open-meteo.com/en/docs) supplies readings for fixed coordinates. The site never asks for the visitor’s location. Each location has its own cache. Temperatures refresh about every 15 minutes and disappear after 45 minutes without an update.
 
 ## Content
 
@@ -36,10 +36,10 @@ Markdown supports headings, paragraphs, basic ordered and unordered lists, quote
 
 ## Terminal
 
-Click the terminal icon or press the backtick key. Try `help`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set matrix`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
+Click the terminal icon or press the backtick key. Try `help`, `theme help`, `experience`, `blog`, `books`, `theme list` or `theme set New York City`. Use the up and down arrows for command history. Press Escape or type `exit` to return to the previous view. The terminal keeps its session when you switch between documents.
 
-The theme names are `alpine`, `eink`, `softWhite`, `midnight`, `matrix` and `amber`. Use `theme set alpine` to return to the original palette.
+Use the names in `theme list`, including spaces. For example, `theme set Sausalito / SF` selects the bay and `theme set Hamilton, NY` restores the default. Older commands and saved selections still work, including `alpine`, `eink`, `matrix`, `amber` and `midnight`.
 
 ## Design
 
-`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. The pixel icons are in `index.html`, the themed pointers are in `cursors/` and `weather.js` updates the temperature.
+`index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds five 32-pixel icons in desktop order. The themed pointers are in `cursors/` and `weather.js` updates the temperature.
