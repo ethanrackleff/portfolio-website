@@ -153,8 +153,6 @@ function createBikeModel(canvas, sections) {
     }
     for (const s of [-1,1]) {
         tube([407,614,37*s],[407+s*91,614,39*s],11,7,.94,.58);
-        tube([407+s*91,614,39*s],[407+s*91,614,63*s],4,4,.83);
-        tube([407+s*91,614,46*s],[407+s*91,614,70*s],8,7,.94,1.3);
     }
     tube([407,614,42],[407,614,44],9,8,.63);
     decal("105",[436,614,45],[468,614,45],8,.31,true);
@@ -220,6 +218,28 @@ function createBikeModel(canvas, sections) {
         for (const s of [-1,1]) line(radar(s*4,-11+6*i,2.4),radar(s*8,-11+6*i,2.4),.21,1.5);
     }
     line(radar(-5,14,1.1),radar(5,14,1.1),.4,1.2);
+
+    part = sections["garmin-rally-xc"];
+    for (const side of [-1, 1]) {
+        pivot = side;
+        const at = (x, y, z) => [407 + 91*side + x, 614 + y, (70 + z)*side];
+        tube(at(0,0,-32), at(0,0,-10), 4,3,.48);
+        tube(at(0,0,-23), at(0,0,-15), 5,5,.9);
+        tube(at(0,0,-16), at(0,0,15), 6,6,.93);
+        tube(at(0,0,15), at(0,0,16), 4.7,4.7,.46);
+        tube(at(0,0,16), at(0,0,16.5), 3.4,3.4,.89);
+        if (side < 0) line(at(-2,0,16.6),at(2,0,16.6),.15,1.2);
+        for (const s of [-1, 1]) {
+            path([at(-13,0,s*8),at(-9,0,s*12),at(9,0,s*12),at(13,0,s*8)],2.8,.95);
+            tube(at(-11*s,-3*s,-9),at(-11*s,-3*s,9),2.7,2.7,.75);
+            path([at(-11*s,-3*s,-7),at(-14*s,-8*s,-6),at(-14*s,-8*s,6),at(-11*s,-3*s,7)],1.7,.26);
+            path([at(9*s,-2*s,-8),at(12*s,-7*s,-6),at(12*s,-7*s,6),at(9*s,-2*s,8)],2.2,.33);
+            tube(at(10*s,-4*s,-10),at(10*s,-4*s,10),1.2,1.2,.25);
+            for (const z of [-6,6]) tube(at(-7,-5*s,z),at(7,-5*s,z),1.3,1.3,.43);
+            tube(at(12*s,-4*s,0),at(15*s,-4*s,0),1.8,1.8,.78);
+        }
+    }
+    pivot = 0;
     const projected = points.map(() => [0,0,0]);
     let depth, ids, image, pixels, shades, w, h, scale;
     function palette() {
@@ -313,7 +333,11 @@ function createBikeModel(canvas, sections) {
         for(let i=0;i<points.length;i++){
             const p=points[i];
             let {x,y,z,pivot}=p;
-            if(pivot && phase){
+            if (pivot === 1 || pivot === -1) {
+                // Each pedal orbits the crank but stays level on its own axle.
+                x += pivot*91*(crankC-1);
+                y += pivot*91*crankS;
+            } else if(pivot && phase){
                 const crank=pivot===407;
                 const xc=crank?crankC:rimC, xs=crank?crankS:rimS, yc=crank?614:576;
                 const dx=x-pivot, dy=y-yc;

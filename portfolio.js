@@ -143,6 +143,13 @@ const portfolio = (() => {
             article.append(img);
         } else {
             article.append(renderMarkdown(page.markdown, page.source));
+            if (page.date) {
+                for (const heading of [...article.querySelectorAll("h1")].slice(1)) {
+                    const section = document.createElement("h2");
+                    section.append(...heading.childNodes);
+                    heading.replaceWith(section);
+                }
+            }
         }
         if (!article.classList.contains("work") && !article.querySelector("h1")) {
             const title = document.createElement("h1");

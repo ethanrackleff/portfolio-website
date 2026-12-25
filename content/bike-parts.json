@@ -34,5 +34,11 @@
     "name": "Bottles",
     "title": "Elite bottles × 2",
     "copy": "Two lightweight black bottles with high-flow valves. One sits on the seat tube and the other follows the down tube."
+  },
+  {
+    "key": "garmin-rally-xc",
+    "name": "Power meter pedals",
+    "title": "Garmin Rally XC",
+    "copy": "Single-sided SPD pedals with a power meter in the left pedal. Garmin doubles the left-side reading to estimate total power, so I can see my watts on the Edge without needing a sensor on both sides. This can lead to an inaccuracy of power (e.g. if your right leg is stronger than your left, your power reading will be lower than the actual), but it saves you a lottttt of cash :)."
   }
 ]

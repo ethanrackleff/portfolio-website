@@ -85,8 +85,11 @@ export async function plan(pages, previous, decisions = {}) {
             const key = recordKey(item);
             if (seen.has(key)) throw Error("Duplicate row " + key);
             seen.add(key);
-            const saved = previous[key], local = site.get(key), target = fingerprint(item);
+            const saved = previous[key], local = site.get(key);
             const decision = decisions[key] ?? {};
+            const published = item.section === "Blog" && !item.date ? decision.published || saved?.published : undefined;
+            if (published) item.date = published;
+            const target = fingerprint(item);
             if (review && saved?.review !== review && !decision.reviewed) {
                 throw Error("Review the new reference or render notes for " + key);
             }
@@ -97,7 +100,7 @@ export async function plan(pages, previous, decisions = {}) {
                 putRecord(item, files, decision);
                 changed.push(key);
             }
-            state[key] = {page:id, edited, content:target, review};
+            state[key] = {page:id, edited, content:target, review, published};
         } catch (error) { errors.push(error.message); }
     }
     if (errors.length) throw Error(errors.join("\n"));

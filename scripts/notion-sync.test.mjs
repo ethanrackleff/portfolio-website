@@ -78,3 +78,17 @@ test("conflicting changes, duplicate keys, missing source blocks and unsafe path
     await assert.rejects(plan([page({title:"clear",section:"Terminal",body:"clash"},930)],baseline),/Duplicate/);
     await assert.rejects(plan([page({title:"Bad date",section:"Blog",date:"2026-02-30",body:"Test"},940)],baseline),/publication date/);
 });
+
+test("an explicit release date persists while Published is blank", async () => {
+    const post = { section:"Blog", title:"Release fixture 957", body:"A short post." };
+    const key = "Blog/release-fixture-957";
+    const batch = [page(post, 957)];
+    await assert.rejects(plan(batch, baseline), /Published date/);
+    const first = await plan(batch, baseline, { [key]:{ published:"2026-12-24" } });
+    const decision = JSON.parse(first.files.get(ledger))[key];
+    assert.equal(decision.published, "2026-12-24");
+    assert.equal(JSON.parse(first.files.get("content/desktop.json")).posts.at(-1).date, decision.published);
+    const existing = rows[0];
+    const saved = { ...baseline, [recordKey(existing)]:{ ...baseline[recordKey(existing)], published:existing.date } };
+    assert.equal((await plan([page({ ...existing, date:undefined }, 0)], saved)).files.size, 0);
+});

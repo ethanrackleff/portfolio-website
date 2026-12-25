@@ -28,7 +28,7 @@ Open individual notes for technical details, or choose **Show all notes** in Pro
 
 Open **Bikes**, **Favorite Routes** or **Gear** from the desktop or the terminal. All three run locally and follow the selected theme.
 
-**Bikes** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. The Strava link opens Ethan’s athlete profile in a new tab.
+**Bikes** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Select Power meter pedals to follow the left Garmin Rally XC as you pedal. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. The Strava link opens Ethan’s athlete profile in a new tab.
 
 **Favorite Routes** opens an offline map of three Austin rides. Press Ride to play the route in nine seconds, drag the distance slider, or select a lettered stop to zoom in. Drag to pan, use + and − to zoom, and press Home to fit the ride. The Strava link for each ride opens the same public athlete profile.
 
@@ -56,7 +56,7 @@ Keep existing keys. You can leave a new key blank. New hardware uses [the Gear s
 
 ## Content
 
-The three sample essays, their dates and the four interest notes are filler for design review. Replace or remove them before publishing. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
+The four interest notes are filler for design review. The phone, pocket reader, tablet, handheld console and lighting entries in Gear also use draft copy.
 
 - Edit Projects and Experience in `script.js`. About, Activities, Interests and Skills are Markdown files under `content/`. Notes, File and Terminal read the same entries.
 - Keep `content/gear.json` in the same order as the hardware notes in `content/Gear.md`. Bike descriptions live in `content/bike-parts.json` and command responses in `content/commands.json`.
@@ -67,7 +67,7 @@ The three sample essays, their dates and the four interest notes are filler for 
 {
   "gear": "Gear.md",
   "notes": ["books.md", "hiking.md"],
-  "posts": [{ "file": "posts/leaving-the-screen.md", "date": "2026-12-18" }],
+  "posts": [{ "file": "posts/about-my-portfolio-website.md", "date": "2026-12-24" }],
   "photos": [{ "file": "photos/a-photo.jpg", "alt": "Description of the photo" }]
 }
 ```

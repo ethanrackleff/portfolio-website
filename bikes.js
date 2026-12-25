@@ -29,6 +29,12 @@ const bikeMounts = {
         view: { yaw: -0.29, pitch: 0.21, zoom: 2.53, center: [460,485,0] },
         icon: "M5 6H11L12 9V21H4V9ZM5 3H11M7 2H9M15 6H20L21 9V21H15ZM15 3H20M5 12H11M16 12H20",
     },
+    "garmin-rally-xc": {
+        at: phase => [407+91*Math.cos(phase),614+91*Math.sin(phase),83],
+        view: { yaw: 2.62, pitch: .94, zoom: 5,
+            center: phase => [407-91*Math.cos(phase),614-91*Math.sin(phase),-69] },
+        icon: "M2 12H6M6 8 9 5H18L21 8V16L18 19H9L6 16ZM10 8H17L18 11H9ZM10 16H17L18 13H9Z",
+    },
 };
 if (typeof module !== "undefined") module.exports = bikeMounts;
 
@@ -84,13 +90,15 @@ function mountBikes(host) {
         return button;
     });
 
+    const position = point => typeof point === "function" ? point(camera.phase) : point;
+
     function label() {
         const part = hover || selected;
         if (!part || part === selected || !project || transition || drag) {
             marker.hidden = true;
             return;
         }
-        const [x,y] = project(part.at);
+        const [x,y] = project(position(part.at));
         const px = x*canvas.clientWidth, py = y*canvas.clientHeight;
         marker.hidden = x<0 || x>1 || y<0 || y>1;
         marker.textContent = part.title;
@@ -113,6 +121,7 @@ function mountBikes(host) {
     }
 
     function paint() {
+        if (!transition && selected) camera.center = position(selected.view.center);
         project = model.draw(camera);
         label();
     }
@@ -128,7 +137,7 @@ function mountBikes(host) {
                 const {start,from,to} = transition;
                 const progress = 1-Math.pow(1-clamp((now-start)/370,0,1),3);
                 for (const key of ["yaw","pitch","zoom"]) camera[key] = from[key]+(to[key]-from[key])*progress;
-                camera.center = to.center.map((v,i)=>from.center[i]+(v-from.center[i])*progress);
+                camera.center = position(to.center).map((v,i)=>from.center[i]+(v-from.center[i])*progress);
                 if (progress===1) transition = null;
             } else if (spin && !drag && !hover) camera.yaw = (camera.yaw+elapsed*.00042)%tau;
             if (pedal) camera.phase = (camera.phase+elapsed*.0025)%tau;
@@ -151,7 +160,7 @@ function mountBikes(host) {
         const to = { ...view, yaw };
         if (reduced.matches) {
             transition = null;
-            Object.assign(camera,to);
+            Object.assign(camera,to,{center:position(to.center)});
             paint();
         } else {
             transition = { from:{...camera}, to, start:performance.now() };

@@ -107,25 +107,11 @@ const desktopData = {
     ],
     "posts": [
         {
-            "label": "leaving-the-screen.md",
-            "source": "content/posts/leaving-the-screen.md",
-            "markdown": "# A computer you can leave\n\nA bicycle has a useful property. When you reach the library, you can lock it to a railing and forget about it.\n\nThere’s no prompt to circle the block again. No little red number on the handlebars telling you how many of your friends are still out riding. The bike waits outside while you do the thing you came to do.\n\nI keep thinking about this when I open a weather app. I want to know whether to take a jacket. If the answer is yes, the next useful thing I can do is walk over to the hook by the door.\n\n## Designing the last screen\n\nImagine a weather tool that opens to a single line.\n\n> Rain around four. Dry on the way home.\n\nThere’s a forecast underneath if I want to check the wind. I can change the town. And then the page ends.\n\nThis is a small design decision with a surprisingly difficult question behind it. If I put the phone down after three seconds, how does the person who made the app know it worked?\n\nThey could ask me, later, whether I got wet.\n",
-            "date": "2026-12-18",
-            "key": "leaving-the-screen"
-        },
-        {
-            "label": "slow-display.md",
-            "source": "content/posts/slow-display.md",
-            "markdown": "# What a slow screen reveals\n\nTry counting the things that move while you’re waiting for a page to sit still.\n\nA cursor blinks. A sidebar eases into place. A photograph loads and nudges the paragraph you were halfway through down by two lines. On an ordinary display these events can pass almost unnoticed. On an E Ink panel, each one has a small physical cost.\n\n## A different kind of speed\n\nSetting up a black-and-white Linux desktop made me pay attention to how much of the screen changes when I press a key. Moving down a line in a text editor ought to disturb about one line of ink. A smooth scroll can disturb every line at once.\n\nThere’s something appealing about the constraint. It makes the work visible. It also makes a poor excuse for a delay when I’m trying to get something done. My Paperlike monitor spends more time on the shelf than I expected.\n\nI’d like to keep one habit from that experiment, even on a fast screen. Before adding movement, name the thing a reader would lose if the interface stayed still.\n",
-            "date": "2026-11-09",
-            "key": "slow-display"
-        },
-        {
-            "label": "reading-a-route.md",
-            "source": "content/posts/reading-a-route.md",
-            "markdown": "# Reading a route\n\nFrom the ground, a climbing problem looks like a sequence of decisions about your hands. A few moves up, it becomes a question about your feet.\n\nA little edge that looked decorative turns out to hold most of your weight. The big inviting hold is only useful once you’ve turned your left hip toward the wall.\n\n## What the hand knows\n\nA drawing of the holds could be perfectly accurate and still leave out the most important information. Which way can I pull? Can I stand up here? How far can I lean before the rubber slips?\n\nI think about the gap between a picture of a tool and the experience of using it. A knob tells your fingers where it starts, how far it turns and when you’ve reached the end. A circle on a touchscreen has to teach you those things some other way.\n\nOne test for a new interface might be to watch a person try it with their eyes on the work in front of them. Where do they have to stop and look down?\n",
-            "date": "2026-10-14",
-            "key": "reading-a-route"
+            "label": "about-my-portfolio-website.md",
+            "source": "content/posts/about-my-portfolio-website.md",
+            "markdown": "# About my Portfolio Website\n\n# Starting with the CLI\n\nThe initial website was just a terminal written in classic, raw, hand-crafted JavaScript and HTML. It was one of the few times I coded JS without a framework, and it helped me understand how frameworks manipulate the DOM (Document Object Model). At the time, I was using my ThinkPad a lot (see the Gear app), and the terminal was my window into Arch Linux. It made sense to show my work in the same interface I used to do it.\n\n# Inventing the GUI\n\nWell, my ThinkPad’s battery was basically dead. It became much more of a desktop than a laptop. I’d also graduated and was doing less reading and more typing on my computer, so the ThinkPad, which was optimized for my E Ink monitor, went into the “random gadgets I’ll use later” bag. I really ought to replace the battery and start tinkering with that thing again.\n\nAnyways, it was back to the Mac! Much less exciting, but also much less to think about. When I began revamping my portfolio website for the next round of the much-anticipated job search (this is sarcasm), I made the site a true desktop.\n\nThere were a whopping three applications on the desktop: the terminal I’d originally written, a blog folder that displayed Markdown posts, and a `Gear.md` file describing the tech I used. Up to this point, my brain and my keyboard were writing each piece of code.\n\n# An AI Era\n\nI neglected both `Gear.md` and the blog folder. The desktop was honestly pretty boring. The themes from the original terminal app made it a little more fun, but it was still rather bland. Part of me liked that, since computers tend to feel messy with all their tabs, apps, and folders. It was peaceful, but not like a beautiful walk. More like an empty, quiet room.\n\nBored with this, I decided it was time. It was time to inject the models into this hand-coded masterpiece. Things got a lot more fun. A portfolio website is a great place to stretch your creativity. With AI, I could try ideas faster, and the site became a playground.\n\nThe desktop gained several more applications that were much more feature-rich than my original terminal. Most notably, we got animated backgrounds and stylized cursors. What a win. All of this took about a day of walking around my apartment and sitting in the café, talking at my computer and letting my imagination run wild.\n\nIt was good fun, and the result is the desktop you’re looking at now. If you’re sick of looking at your computer and now find yourself looking at yet another computer on your computer, I encourage you to type `rm -rf .` in this site’s terminal—not your own.\n\nThanks for reading to the end.\n\nFrom,\n\nMy brain not the models\n",
+            "date": "2026-12-24",
+            "key": "about-my-portfolio-website"
         }
     ],
     "photos": [],
@@ -165,6 +151,12 @@ const desktopData = {
             "name": "Bottles",
             "title": "Elite bottles × 2",
             "copy": "Two lightweight black bottles with high-flow valves. One sits on the seat tube and the other follows the down tube."
+        },
+        {
+            "key": "garmin-rally-xc",
+            "name": "Power meter pedals",
+            "title": "Garmin Rally XC",
+            "copy": "Single-sided SPD pedals with a power meter in the left pedal. Garmin doubles the left-side reading to estimate total power, so I can see my watts on the Edge without needing a sensor on both sides. This can lead to an inaccuracy of power (e.g. if your right leg is stronger than your left, your power reading will be lower than the actual), but it saves you a lottttt of cash :)."
         }
     ],
     "commands": [

@@ -156,11 +156,12 @@
 .bike-description h4 { font-size: 1.02rem; letter-spacing: -.02em; }
 .bike-description p { color: var(--muted); margin-top: .5rem; font-size: .9rem; line-height: 1.45; }
 @container (max-width: 690px) {
-    .bike-room { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(230px,1fr) auto; min-height: 415px; }
+    .bike-room { grid-template-columns: minmax(0,1fr); grid-template-rows: max(230px, 100% - 216px) max-content; min-height: 415px; }
     .bike-parts { border-left: 0; border-top: 1px solid; overflow: visible; }
     .bike-choices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
     .bike-choices button { padding: 7px 3px; justify-content: center; font-size: .8rem; gap: .4em; }
     .bike-choices button:not(:nth-child(3n)) { border-right: 1px dotted var(--rule); }
+    .bike-choices button:last-child:nth-child(3n+1) { grid-column: 1 / -1; flex-direction: row; border-right: 0; }
     .bike-choices svg { width: 17px; height: 17px; }
     .bike-description { padding: .85rem 1rem; min-height: 108px; }
     .bike-description h4 { font-size: .94rem; }
@@ -178,7 +179,7 @@
     .bike-choices button { flex-direction: column; gap: 4px; }
     .pane .app-toolbar h2 { font-size: .86rem; text-wrap: balance; }
     .bike-toolbar button, .gear-spin { font-size: .75rem; }
-    .bike-room { min-height: 455px; }
+    .bike-room { grid-template-rows: max(230px, 100% - 250px) max-content; min-height: 455px; }
     .bike-description { min-height: 110px; }
     .bike-marker { font-size: .73rem; }
 }
