@@ -141,6 +141,7 @@
 .bike-parts { border-left: 1px solid; min-width: 0; overflow-y: auto; overflow-wrap: anywhere; }
 .bike-choices button {
     display: flex;
+    text-align: left;
     width: 100%;
     padding: .58em 1.15em;
     gap: .78em;
