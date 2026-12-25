@@ -24,7 +24,7 @@ function mountRoutes(host) {
             <div class="route-chart">
                 <div class="route-map">
                     <canvas tabindex="0" aria-label="Ride map. Arrow keys pan, plus and minus zoom, and Home fits the route."></canvas>
-                    <div class="route-rider" hidden><svg aria-hidden="true"><use href="#art-leaving-the-screen"/></svg></div>
+                    <div class="route-rider" hidden><svg aria-hidden="true"><use href="#art-leaving-the-screen"/></svg><span aria-hidden="true"></span></div>
                     <div class="route-north" aria-hidden="true">N<svg viewBox="0 0 18 22"><path d="M9 0 18 22 9 17 0 22Z"/><path class="light" d="M10 6v10l5 3Z"/></svg></div>
                     <div class="route-tools">
                         <button aria-label="Zoom in" title="Zoom in">+</button>
@@ -32,6 +32,19 @@ function mountRoutes(host) {
                         <button aria-label="Fit route" title="Fit route"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1H6V3H3V6H1ZM10 1H15V6H13V3H10ZM1 10H3V13H6V15H1ZM13 10H15V15H10V13H13ZM6 6H10V10H6Z"/></svg></button>
                     </div>
                     <span class="route-scale"></span>
+                </div>
+                <div class="route-profile">
+                    <div class="route-stats">
+                        <span>Elevation <strong class="route-height"></strong></span>
+                        <span>Total gain <strong class="route-gain"></strong></span>
+                    </div>
+                    <div class="route-plot" aria-hidden="true">
+                        <div class="route-ticks"><span></span><span></span></div>
+                        <div class="route-graph">
+                            <canvas></canvas>
+                            <i></i>
+                        </div>
+                    </div>
                 </div>
                 <div class="route-player">
                     <button class="route-play" aria-pressed="false">Ride</button>
@@ -41,9 +54,13 @@ function mountRoutes(host) {
             </div>
         </div>`;
     const $ = selector => host.querySelector(selector);
-    const canvas = $("canvas");
+    const canvas = $(".route-map canvas");
     const ctx = canvas.getContext("2d");
     const rider = $(".route-rider");
+    const graph = $(".route-graph");
+    const chart = graph.querySelector("canvas");
+    const cursor = graph.querySelector("i");
+    const altitude = $(".route-height");
     const play = $(".route-play");
     const slider = $(".route-player input");
     const list = $(".routes-list");
@@ -58,6 +75,7 @@ function mountRoutes(host) {
     const letter = index => String.fromCharCode(65 + index);
     let width, height, fitScale, center, bounds, zoom, ride, route, path, lengths, progress;
     let frame, lastTick, drag, markers = [], ink, paper, parkFill, waterFill;
+    let heights, low, high, inspecting = false;
     const scale = () => fitScale * zoom;
     const screen = ([x,y]) => [width/2 + (x-center[0])*scale(), height/2 + (y-center[1])*scale()];
     const world = ([x,y]) => [center[0]+(x-width/2)/scale(), center[1]+(y-height/2)/scale()];
@@ -80,6 +98,54 @@ function mountRoutes(host) {
         waterFill = pattern(11,6,[[0,0,7,1],[4,3,7,1]]);
     }
 
+    function buildProfile() {
+        const outward = routeElevations[ride.key];
+        heights = ride.outAndBack ? outward.concat(outward.slice(0,-1).reverse()) : outward;
+        low = Math.floor(Math.min(...heights)/10)*10;
+        high = Math.ceil(Math.max(...heights)/10)*10;
+        const gain = heights.slice(1).reduce((sum,h,i)=>sum+Math.max(0,h-heights[i]),0);
+        $(".route-gain").textContent = gain.toLocaleString("en-US")+" ft";
+        $(".route-ticks span:first-child").textContent = high+"′";
+        $(".route-ticks span:last-child").textContent = low+"′";
+        slider.setAttribute("aria-description", "Elevation ranges from "+Math.min(...heights)+" to "+Math.max(...heights)+" feet. Total gain "+gain+" feet.");
+        drawProfile();
+    }
+
+    function heightAt(fraction) {
+        const offset = fraction * (heights.length-1);
+        const index = Math.floor(offset);
+        const current = heights[index];
+        const next = heights[index+1] ?? current;
+        return current + (next-current) * (offset-index);
+    }
+
+    function drawProfile() {
+        const w = chart.width = graph.clientWidth;
+        const h = chart.height = graph.clientHeight;
+        if (!w || !h) return;
+        const pen = chart.getContext("2d");
+        pen.fillStyle = ink;
+        pen.globalAlpha = .35;
+        for (let x=0; x<w; x+=5) {
+            for (const y of [0, Math.floor(h/2), h-1]) pen.fillRect(x,y,2,1);
+        }
+        pen.globalAlpha = 1;
+        pen.beginPath();
+        for (let i=0; i<heights.length; i++) {
+            const x = Math.round((w-1)*i/(heights.length-1));
+            const y = Math.round((h-1)*(high-heights[i])/(high-low));
+            pen.lineTo(x,y);
+        }
+        pen.strokeStyle = ink;
+        pen.lineWidth = 1.8;
+        pen.lineJoin = "round";
+        pen.stroke();
+        pen.lineTo(w,h);
+        pen.lineTo(0,h);
+        pen.fillStyle = pattern(4,4,[[0,0,1,1],[2,2,1,1]]);
+        pen.fill();
+    }
+
     function fit() {
         if (!width || !height) return;
         const xs = ride.line.map(p=>p[0]), ys = ride.line.map(p=>p[1]);
@@ -95,6 +161,7 @@ function mountRoutes(host) {
     function draw() {
         if (!width || !height) return;
         center = center.map((v,i)=>clamp(v,...bounds[i]));
+        canvas.style.touchAction = zoom===1 && host.scrollHeight>host.clientHeight ? "pan-y" : "none";
         const k = scale();
         const [left,top] = screen([0,0]);
         ctx.fillStyle = paper;
@@ -141,8 +208,9 @@ function mountRoutes(host) {
     function placeMarkers() {
         const compact = width<475;
         const short = {"Walnut Creek Sports Park":"Sports Park", "Balcones District Park":"Balcones Park", "Walnut Creek Metro Park":"Walnut Creek Park"};
+        const tiny = height<180 && zoom===1;
         const size = compact ? 11 : 13;
-        const occupied = [[0,0,40,65],[width-55,0,width,120],[0,height-37,100,height],[width-155,height-30,width,height]];
+        const occupied = [[0,0,40,65],[width-55,0,width,120],[0,height-37,100,height]];
         const clear = ([x,y,r,b]) => x>3 && r<width-3 && y>3 && b<height-3 &&
             !occupied.some(([a,c,d,e])=>r>a && x<d && b>c && y<e);
         ctx.font = "bold "+size+"px Geneva, Arial, sans-serif";
@@ -155,6 +223,13 @@ function mountRoutes(host) {
         const screenLine = ride.line.map(screen);
         for (const {name,x,y,tag} of markers) {
             if (x<0 || x>width || y<0 || y>height) continue;
+            if (tiny && tag!=="A" && !(ride.outAndBack && tag===markers.at(-1).tag)) {
+                ctx.fillStyle = ink;
+                ctx.fillRect(x-5,y-5,10,10);
+                ctx.fillStyle = paper;
+                ctx.fillRect(x-3,y-3,6,6);
+                continue;
+            }
             const w = ctx.measureText(name).width+9;
             const options = [[x+16,y-10],[x-w-16,y-10],[x-w/2,y-37],[x-w/2,y+17],
                 [x-w-10,y-37],[x+10,y-37],[x-w-10,y+17],[x+10,y+17],
@@ -178,30 +253,39 @@ function mountRoutes(host) {
         }
     }
 
-    function showPosition() {
-        const target = progress*lengths.at(-1);
+    function showPosition(position = progress) {
+        const target = position*lengths.at(-1);
         let end = lengths.findIndex(value=>value>=target);
         end = Math.max(1,end);
         const a = route[end-1], b = route[end];
         const fraction = (target-lengths[end-1])/(lengths[end]-lengths[end-1]);
         const [x,y] = screen([a[0]+(b[0]-a[0])*fraction, a[1]+(b[1]-a[1])*fraction]);
-        rider.hidden = !progress && !frame;
+        const value = heightAt(position);
+        const heightText = Math.round(value)+" ft";
+        altitude.textContent = rider.querySelector("span").textContent = heightText;
+        cursor.style.left = position*100+"%";
+        cursor.style.setProperty("--level",(high-value)/(high-low)*100+"%");
+        rider.hidden = !position && !frame && !inspecting;
         rider.style.transform = "translate("+Math.round(x-17)+"px,"+Math.round(y-17)+"px)";
-        slider.value = Math.round(progress*1000);
-        const position = (progress*ride.miles).toFixed(1)+" / "+ride.miles.toFixed(1)+" mi";
-        $("output").textContent = position;
-        slider.setAttribute("aria-valuetext",position);
-        const returning = ride.outAndBack && progress>.5;
+        rider.classList.toggle("below",y<43);
+        const mileage = (position*ride.miles).toFixed(1)+" / "+ride.miles.toFixed(1)+" mi";
+        $(".route-player output").textContent = mileage;
+        if (!inspecting) {
+            slider.value = Math.round(position*1000);
+            slider.setAttribute("aria-valuetext",mileage+", elevation "+heightText);
+        }
+        const returning = ride.outAndBack && position>.5;
         const along = returning ? lengths.at(-1)-target : target;
         const active = returning
             ? ride.stops.findIndex(([,i]) => lengths[i] >= along - .01)
-            : !ride.outAndBack && progress === 1 ? 0 : ride.stops.findLastIndex(([,i]) => along + .01 >= lengths[i]);
+            : !ride.outAndBack && position === 1 ? 0 : ride.stops.findLastIndex(([,i]) => along + .01 >= lengths[i]);
         for (const [i,button] of [...stops.querySelectorAll("button")].entries()) {
-            button.classList.toggle("visited",i===active && (progress>0 || frame));
+            button.classList.toggle("visited",i===active && (position>0 || frame));
         }
     }
 
     function pause() {
+        inspecting = false;
         cancelAnimationFrame(frame);
         frame = 0;
         play.textContent = "Ride";
@@ -216,6 +300,7 @@ function mountRoutes(host) {
     }
     play.onclick = () => {
         if (frame) return pause();
+        inspecting = false;
         if (progress===1) progress=0;
         fit();
         play.textContent = "Pause";
@@ -223,12 +308,58 @@ function mountRoutes(host) {
         lastTick = performance.now();
         frame = requestAnimationFrame(tick);
     };
-    slider.oninput = () => {
+    function seek(position) {
         pause();
-        progress = slider.valueAsNumber/1000;
+        progress = position;
         if (zoom!==1 || center.some((v,i)=>v!==(bounds[i][0]+bounds[i][1])/2)) fit();
         else showPosition();
+    }
+    slider.oninput = () => seek(slider.valueAsNumber/1000);
+
+    function endPreview() {
+        if (!inspecting) return;
+        inspecting = false;
+        showPosition();
+    }
+    function preview(position) {
+        if (frame) return;
+        inspecting = true;
+        showPosition(position);
+    }
+    function graphPosition(e) {
+        const rect = graph.getBoundingClientRect();
+        return clamp((e.clientX-rect.left)/rect.width,0,1);
+    }
+    graph.onpointerdown = e=>{
+        if (!e.isPrimary || e.button!==0) return;
+        graph.setPointerCapture(e.pointerId);
+        seek(graphPosition(e));
     };
+    graph.onpointermove = e=>{
+        if (!e.isPrimary) return;
+        if (graph.hasPointerCapture(e.pointerId)) seek(graphPosition(e));
+        else if (e.pointerType==="mouse") preview(graphPosition(e));
+    };
+    graph.onpointerleave = endPreview;
+    graph.onpointercancel = endPreview;
+
+    function routePosition([x,y]) {
+        let nearest = 10, position;
+        let a = screen(ride.line[0]);
+        for (let i=1; i<ride.line.length; i++) {
+            const b = screen(ride.line[i]);
+            const dx = b[0]-a[0], dy = b[1]-a[1];
+            const t = clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy),0,1);
+            const gap = Math.hypot(x-a[0]-dx*t,y-a[1]-dy*t);
+            if (gap<nearest) {
+                nearest = gap;
+                const along = (lengths[i-1]+(lengths[i]-lengths[i-1])*t)/lengths.at(-1);
+                position = ride.outAndBack && progress>.5 ? 1-along : along;
+            }
+            a = b;
+        }
+        return position;
+    }
 
     function goTo(index) {
         pause();
@@ -246,6 +377,7 @@ function mountRoutes(host) {
         path = new Path2D("M"+ride.line.join(" "));
         lengths = [0];
         for (let i=1; i<route.length; i++) lengths.push(lengths[i-1]+distance(route[i-1],route[i]));
+        buildProfile();
         [...list.children].forEach((button,i)=>button.setAttribute("aria-pressed",String(rides[i]===ride)));
         stops.replaceChildren();
         ride.stops.forEach(([name],i)=>{
@@ -293,19 +425,26 @@ function mountRoutes(host) {
         return [e.clientX-rect.left,e.clientY-rect.top];
     };
     canvas.onwheel = e => {
-        if (e.ctrlKey || e.metaKey) return;
+        if (e.ctrlKey || e.metaKey || (zoom===1 && host.scrollHeight>host.clientHeight)) return;
         e.preventDefault();
         changeZoom(Math.exp(-clamp(e.deltaY,-75,75)*.004),pointer(e));
     };
     canvas.onpointerdown = e=>{
         if (!e.isPrimary || e.button!==0) return;
+        endPreview();
         drag = {start:pointer(e), center, moved:false};
         canvas.setPointerCapture(e.pointerId);
     };
     canvas.onpointermove = e=>{
         const p = pointer(e);
         if (!drag || !canvas.hasPointerCapture(e.pointerId)) {
-            canvas.classList.toggle("over-pin", markers.some(m=>distance([m.x,m.y],p)<15));
+            const pin = markers.some(m=>distance([m.x,m.y],p)<15);
+            canvas.classList.toggle("over-pin",pin);
+            if (e.pointerType==="mouse" && !frame) {
+                const position = routePosition(p);
+                if (position == null) endPreview();
+                else preview(position);
+            }
             return;
         }
         if (!drag.moved && distance(drag.start,p)<4) return;
@@ -323,8 +462,13 @@ function mountRoutes(host) {
             if (d<nearest) { match = i; nearest = d; }
         });
         if (!drag.moved && match>=0) goTo(match);
+        else if (!drag.moved) {
+            const position = routePosition(p);
+            if (position != null) seek(position);
+        }
         drag = null;
     };
+    canvas.onpointerleave = endPreview;
     canvas.onlostpointercapture = ()=>{ drag=null; };
     canvas.onkeydown = e=>{
         const shift = {ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
@@ -345,9 +489,10 @@ function mountRoutes(host) {
         canvas.width = Math.round(width*ratio);
         canvas.height = Math.round(height*ratio);
         ctx.setTransform(ratio,0,0,ratio,0,0);
+        drawProfile();
         fit();
     });
-    const theme = new MutationObserver(()=>{ colors(); draw(); });
+    const theme = new MutationObserver(()=>{ colors(); drawProfile(); draw(); });
     colors();
     select(rides[0]);
     resize.observe(canvas);

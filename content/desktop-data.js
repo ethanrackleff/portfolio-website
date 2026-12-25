@@ -63,13 +63,6 @@ const desktopData = {
             "key": "activities"
         },
         {
-            "label": "books.md",
-            "source": "content/books.md",
-            "markdown": "# Books\n\nI read technosociology to understand what happens to a routine, a neighborhood or a workplace after a new tool arrives.\n\n## A reading list\n\n- **Tools for Conviviality** by Ivan Illich. Who gets to change a tool once it’s in use?\n- **The Whale and the Reactor** by Langdon Winner. What decisions get built into an artifact?\n- **The Real World of Technology** by Ursula Franklin. What happens when the person doing the work loses control over the process?\n\n## In the margins\n\nPick an ordinary object, like a ticket machine. Sketch the line that forms in front of it. Which parts of that line did the designer get to see?\n",
-            "edited": "2026-12-23",
-            "key": "books"
-        },
-        {
             "label": "bouldering.md",
             "source": "content/bouldering.md",
             "markdown": "# Bouldering\n\nThe interesting part of a short climb is how many answers fit on the same patch of wall. Two people can start on the same holds and solve entirely different problems.\n\n## Things to try\n\n- Read the route from the last move back to the start.\n- Try a familiar problem with quieter feet.\n- Watch where another climber rests.\n\nA good route leaves room for the person who climbs it.\n",
@@ -115,6 +108,20 @@ const desktopData = {
         }
     ],
     "photos": [],
+    "books": [
+        {
+            "title": "Information Anxiety",
+            "author": "Richard Saul Wurman"
+        },
+        {
+            "title": "Protocols",
+            "author": "Andrew Huberman"
+        },
+        {
+            "title": "System Design Interview An Insider’s Guide",
+            "author": "Alex Xu"
+        }
+    ],
     "bikeParts": [
         {
             "key": "frame",
@@ -186,7 +193,12 @@ const desktopData = {
             "body": "List my written notes. Type a filename with or without the .md suffix to read it."
         },
         {
-            "name": "bikes",
+            "name": "books",
+            "builtin": true,
+            "body": "Open my bookshelf. Select a spine to see the title and author."
+        },
+        {
+            "name": "bike",
             "builtin": true,
             "body": "Open my SuperSix EVO 5 and inspect its components."
         },

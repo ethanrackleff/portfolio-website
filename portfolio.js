@@ -207,15 +207,18 @@ const portfolio = (() => {
     const definitions = new Map(desktopData.commands.map(item => [item.name, item]));
     const custom = desktopData.commands.filter(item => !item.builtin).map(item => item.name);
 
+    const applications = ["books", "bike", "routes", "gear"];
+
     function run(command) {
         echo("$ " + command);
+        if (command === "bikes" || command === "help bikes") command = command.slice(0, -1);
         if (command === "rm -rf .") burnDesktop();
         else if (command === "clear") log.replaceChildren();
-        else if (command === "gear" || command === "bikes" || command === "routes") location.hash = command;
+        else if (applications.includes(command)) location.hash = command;
         else if (command === "help") {
             list("Portfolio", ["blog", ...sections.map(item => item.key), "notes"]);
             list("Notes", notes.map(note => note.key));
-            list("Applications", ["bikes", "routes", "gear"]);
+            list("Applications", applications);
             list("Terminal", ["help", "clear", "theme", "exit", ...custom]);
         } else if (command.startsWith("help ") || custom.includes(command)) {
             const name = command.replace(/^help /, "").trim();

@@ -3,9 +3,9 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDesktop } from "./sync-desktop.mjs";
 import { read, readSite, root, slug } from "./site-records.mjs";
-import { fingerprint, fromPage, pending, recordKey } from "./notion-pages.mjs";
+import { fingerprint, fromBookshelf, fromPage, pending, recordKey } from "./notion-pages.mjs";
 import { updateWork } from "./work-records.mjs";
-import bikeMounts from "../bikes.js";
+import bikeMounts from "../bike.js";
 
 const ledger = ".agents/skills/portfolio-sync/state.json";
 const pretty = value => JSON.stringify(value, null, 2) + "\n";
@@ -34,6 +34,8 @@ function putRecord(row, files, decision) {
         }
         if (post && !date) throw Error("Add a Published date to " + title);
         files.set("content/" + (names[index] ?? path), "# " + title + "\n\n" + body + "\n");
+    } else if (section === "Applications" && key === "books") {
+        save("content/books.json", JSON.parse(body));
     } else if (section === "Gear") {
         const devices = data("content/gear.json");
         const path = "content/" + data("content/desktop.json").gear;
@@ -51,7 +53,7 @@ function putRecord(row, files, decision) {
         if (index < 0) parts[parts.length-1] = parts.at(-1).trimEnd() + "\n\n";
         parts[position+1] = label + "\n\n" + body + (position+1 === devices.length ? "\n" : "\n\n");
         files.set(path, parts.join("### "));
-    } else if (section === "Bikes") {
+    } else if (section === "Bike") {
         if (!Object.hasOwn(bikeMounts, key)) throw Error("Use $render-bike-part to add a mount for " + key);
         const list = data("content/bike-parts.json");
         const i = list.findIndex(d => d.key === key);
@@ -71,17 +73,20 @@ function putRecord(row, files, decision) {
     }
 }
 
-export async function plan(pages, previous, decisions = {}) {
+export async function plan(batch, previous, decisions = {}) {
+    const pages = Array.isArray(batch) ? batch : batch?.pages;
     if (!Array.isArray(pages)) throw Error("Expected an array of Notion fetch responses");
+    const incomingRows = pages.map(page => () => fromPage(page, previous));
+    if (Object.hasOwn(batch, "bookshelf")) incomingRows.push(() => fromBookshelf(batch.bookshelf, previous));
     const state = { ...previous };
     const files = new Map(), changed = [], seen = new Set();
     const site = new Map(readSite().map(row => [recordKey(row), fingerprint(row)]));
     const errors = [];
-    for (const page of pages) {
+    for (const parse of incomingRows) {
         try {
-            const incoming = fromPage(page, previous);
+            const incoming = parse();
             if (!incoming) continue;
-            const { item, review, edited, page:id } = incoming;
+            const { item, review, edited, page:id, source } = incoming;
             const key = recordKey(item);
             if (seen.has(key)) throw Error("Duplicate row " + key);
             seen.add(key);
@@ -100,7 +105,7 @@ export async function plan(pages, previous, decisions = {}) {
                 putRecord(item, files, decision);
                 changed.push(key);
             }
-            state[key] = {page:id, edited, content:target, review, published};
+            state[key] = {page:id, edited, content:target, review, published, source};
         } catch (error) { errors.push(error.message); }
     }
     if (errors.length) throw Error(errors.join("\n"));

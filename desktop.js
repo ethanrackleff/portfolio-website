@@ -10,7 +10,8 @@
     const zoom = select("#zoom");
     const menus = [...document.querySelectorAll(".menus details")];
     const applications = new Map([
-        ["bikes", mountBikes],
+        ["books", mountBooks],
+        ["bike", mountBike],
         ["routes", mountRoutes],
         ["gear", mountGear],
     ]);
@@ -168,6 +169,7 @@
     }
 
     function render(focus) {
+        if (location.hash === "#bikes") history.replaceState(null, "", "#bike");
         const key = location.hash.slice(1) || "blog";
         if (key === "terminal" && current !== key) beforeTerminal = current;
         if (unmount && key !== current) {

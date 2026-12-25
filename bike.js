@@ -38,7 +38,7 @@ const bikeMounts = {
 };
 if (typeof module !== "undefined") module.exports = bikeMounts;
 
-function mountBikes(host) {
+function mountBike(host) {
     const home = { yaw: -.16, pitch: .09, zoom: 1, center: [464,498,0] };
     const parts = desktopData.bikeParts.map(({ key, name, title, copy }) => ({
         key, name, title, copy, ...bikeMounts[key],

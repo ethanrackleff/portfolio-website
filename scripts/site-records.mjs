@@ -2,11 +2,16 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readWork } from "./work-records.mjs";
+import { validateBooks } from "./books.mjs";
 
 export const root = fileURLToPath(new URL("../", import.meta.url));
 export const slug = s => s.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const read = path => readFileSync(resolve(root, path), "utf8");
 export const json = path => JSON.parse(read(path));
+
+export function bookRecord(books) {
+    return { section:"Applications", key:"books", title:"Books", body:JSON.stringify(validateBooks(books)) };
+}
 
 export function readSite(load = read) {
     const content = name => load("content/" + name);
@@ -18,6 +23,7 @@ export function readSite(load = read) {
         result.push({ section: date ? "Blog" : "Notes", key: slug(file.split("/").pop().slice(0, -3)),
             title: heading.slice(2), date, body: body.join("\n").trim() });
     }
+    result.push(bookRecord(JSON.parse(content("books.json"))));
     const devices = JSON.parse(content("gear.json"));
     const entries = content(catalog.gear).split(/^### /m).slice(1);
     if (devices.length !== entries.length) throw Error("Gear notes and models must match");
@@ -26,7 +32,7 @@ export function readSite(load = read) {
         result.push({ section: "Gear", key, title, label, body: lines.join("\n").trim() });
     });
     for (const {key, title, name, copy} of JSON.parse(content("bike-parts.json"))) {
-        result.push({ section: "Bikes", key, title, label: name, body: copy });
+        result.push({ section: "Bike", key, title, label: name, body: copy });
     }
     for (const {name, body} of JSON.parse(content("commands.json"))) {
         result.push({ section: "Terminal", key: slug(name), title: name, body });
