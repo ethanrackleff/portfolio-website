@@ -28,7 +28,9 @@ Open individual notes for technical details, or choose **Show all notes** in Pro
 
 Open **Books**, **Bike**, **Favorite Routes** or **Gear** from the desktop or terminal. All four run locally and follow the selected theme.
 
-**Books** shows the titles from the linked Notion library. Select a spine to see the title and author. Select the cover or press Escape to put it back. Click the shelf objects to change the scene. The shelf adds rows as the library grows.
+**Books** opens a reader when you select a spine. A ribbon marks books with entries. Turn pages with the arrows, click either side of the book or swipe. Use **← Bookshelf** or Escape to return. Books without entries open to “No notes yet”. Click the carvings, stones, vase, clock and lantern to change the scene. New rows appear automatically, with title and author search from ten books onward.
+
+The shelf mirrors the linked Notion library on each sync. Quote blocks and ordinary paragraphs in eligible books become public reader pages in order. Put a printed page reference such as `— p. 53` on its own line after an entry to include it. Drafts and books with the **Interview Prep** tag are excluded, even if they have other tags.
 
 **Bike** shows the SuperSix EVO 5. Drag the model or use the arrow keys to turn it. Hover over a part to identify it, or choose it for a close-up. Select Power meter pedals to follow the left Garmin Rally RS110 road pedal as the crank turns. Use the wheel or the + and − buttons to zoom. Spin turns the whole bike and Pedal turns the crank and wheels. Reset or Home returns to the starting view. The Strava link opens Ethan’s athlete profile in a new tab.
 
@@ -51,7 +53,7 @@ In **Side Projects → Portfolio Website → Portfolio editor**, open a row to e
 | Blog | Title, Published date and post body |
 | Notes | Title and Markdown body |
 | Gear | Product name, role under Label, description and optional reference |
-| Applications | Open Books and edit the linked library. The next sync mirrors additions, edits and removals using only Book and Author. |
+| Applications | Edit the linked Books library. The next sync mirrors eligible books and their quotes and notes, including removals. |
 | Bike | Product name, part under Label, short description and mounting details under Render notes |
 | Terminal | Lowercase command name and its response. Built-in entries describe `help name`. |
 | Projects and Experience | Story and bullet notes, optional date line, public link and role |
@@ -91,7 +93,7 @@ Typing `rm -rf .` in this website’s simulated terminal runs a drawing effect i
 
 `index.html`, `desktop.js` and `style.css` contain this design. `portfolio.js` and `base.css` handle the document reader and terminal. `settings.js` manages desktop preferences. `wallpaper.css` and `wallpaper.js` set the crop and draw the moving parts of the landscapes in `scenes/`. Each SVG in `icons/` holds 32-pixel sprites for Blog, Experience, Projects, Notes and Terminal. The four other applications use symbols in `index.html`. The themed pointers in `cursors/` include the black-and-white Colgate torch, a calligraphy brush, a green New York pigeon, an Austin road bike, the Blair Academy shield, fog over the bay and crossed skis. The script `weather.js` updates the temperature.
 
-`books.js` lays out the spines and covers from `content/books.json`. `book-trinkets.js` draws the shelf objects and `books.css` styles the bindings.
+`books.js` lays out the shelves from `content/books.json`. `book-reader.js` paginates entries for the available space. `book-trinkets.js` draws the interactive ornaments and `books.css` styles the bindings and pages.
 
 `bike.js` handles the inspector and `bike-model.js` draws its geometry. `gear.js` renders hardware and its floating notes. `apps.css` and `gear.css` handle the layouts.
 

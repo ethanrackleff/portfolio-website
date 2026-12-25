@@ -27,7 +27,7 @@
   {
     "name": "books",
     "builtin": true,
-    "body": "Open my bookshelf. Select a spine to see the title and author."
+    "body": "Open my bookshelf. Select a spine to read my quotes and notes. Use the arrow keys to turn pages and Escape to return to the shelf."
   },
   {
     "name": "bike",

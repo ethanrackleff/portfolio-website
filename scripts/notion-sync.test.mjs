@@ -23,7 +23,14 @@ const application = {
     url:"https://app.notion.com/p/" + "a".repeat(32), Link:"https://www.notion.so/Books-" + "b".repeat(32),
 };
 const books = JSON.parse(read("content/books.json"));
-const bookshelf = { application, has_more:false, results:books.map(({title,author}) => ({Book:title, Author:author})) };
+function bookRow({title,author,pages = []}, i = 0) {
+    const id = (i + 1).toString(16).padStart(32, "0");
+    const body = pages.map(({kind,text,source}) =>
+        (kind === "quote" ? "> " : "") + text + (source ? "\n— p. " + source : "")).join("\n\n");
+    return { Book:title, Author:author, "Topic / Category":null, url:"https://app.notion.com/p/" + id,
+        page:{id, text:"<content>\n" + body + "\n</content>"} };
+}
+const bookshelf = { application, has_more:false, results:books.map(bookRow) };
 const index = {results:[...pages.map(p => JSON.parse(p.text.split("\n")[1])), application], has_more:false,
     bookshelf:{results:bookshelf.results, has_more:false}};
 const initial = await plan({pages,bookshelf}, {});
@@ -38,23 +45,31 @@ test("the whole catalog round-trips, including rendered work links and built-ins
     assert.throws(() => pending({has_more:true}, baseline), /all result pages/);
 });
 
-test("the bookshelf detects edits independently of the app timestamp and exports only titles and authors", async () => {
-    const results = [{Book:"<b>Small Signals</b>",Author:"A. Writer",Notes:"private journal",url:"https://private.example"},
+test("the bookshelf detects page edits independently of app timestamps without exporting private metadata", async () => {
+    const book = {title:"Small Signals",author:"A. Writer",pages:[{kind:"quote",text:"Look twice.",source:"42"}]};
+    const results = [{...bookRow(book),Notes:"private journal"},
+        {Book:"Private practice", "Topic / Category":'["Interview Prep"]'},
         {Book:"Unpublished book",Stage:"Draft"}];
     const query = {...index, bookshelf:{results, has_more:false}};
     assert.deepEqual(pending(query, baseline), [{Section:"Applications",Name:"Books",url:application.url}]);
     const {changed,files} = await plan({pages:[],bookshelf:{...bookshelf,results}}, baseline);
     assert.deepEqual(changed, ["Applications/books"]);
-    assert.deepEqual(JSON.parse(files.get("content/books.json")), [{title:"Small Signals",author:"A. Writer"}]);
+    assert.deepEqual(JSON.parse(files.get("content/books.json")), [book]);
     assert.match(files.get("content/desktop-data.js"),/Small Signals/);
-    assert.doesNotMatch([...files.values()].join(""),/private journal|Unpublished book|private\.example|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/);
+    assert.match(files.get("content/desktop-data.js"),/Look twice/);
+    assert.doesNotMatch([...files.values()].join(""),/private journal|Unpublished book|Private practice|bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/);
     const next = JSON.parse(files.get(ledger));
     results[0].Notes = "Another private note";
     assert.deepEqual(pending(query, next), []);
+    results[0].page.text = "<content>Changed my mind.</content>";
+    assert.deepEqual(pending(query, next), [{Section:"Applications",Name:"Books",url:application.url}]);
+    delete results[0].page;
+    assert.throws(() => pending(query, next), /page/i);
+    await assert.rejects(plan({pages:[],bookshelf:{...bookshelf,results}}, next), /page/i);
 });
 
 test("the mirror blocks partial results, source changes, identity collisions and local drift", async () => {
-    const batch = (overrides = {}) => ({pages:[],bookshelf:{...bookshelf, results:[{Book:"New title"}], ...overrides}});
+    const batch = (overrides = {}) => ({pages:[],bookshelf:{...bookshelf, results:[bookRow({title:"New title"})], ...overrides}});
     assert.throws(() => pending({...index,bookshelf:{...index.bookshelf,has_more:true}}, baseline), /all Books/);
     assert.throws(() => pending({...index,results:[]}, baseline), /one Books application/);
     await assert.rejects(plan(batch({has_more:true}),baseline), /all Books/);
