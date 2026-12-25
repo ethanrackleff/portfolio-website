@@ -25,7 +25,12 @@
     "body": "List my written notes. Type a filename with or without the .md suffix to read it."
   },
   {
-    "name": "bikes",
+    "name": "books",
+    "builtin": true,
+    "body": "Open my bookshelf. Select a spine to read my quotes and notes. Use the arrow keys to turn pages and Escape to return to the shelf."
+  },
+  {
+    "name": "bike",
     "builtin": true,
     "body": "Open my SuperSix EVO 5 and inspect its components."
   },

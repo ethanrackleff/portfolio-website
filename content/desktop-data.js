@@ -63,13 +63,6 @@ const desktopData = {
             "key": "activities"
         },
         {
-            "label": "books.md",
-            "source": "content/books.md",
-            "markdown": "# Books\n\nI read technosociology to understand what happens to a routine, a neighborhood or a workplace after a new tool arrives.\n\n## A reading list\n\n- **Tools for Conviviality** by Ivan Illich. Who gets to change a tool once it’s in use?\n- **The Whale and the Reactor** by Langdon Winner. What decisions get built into an artifact?\n- **The Real World of Technology** by Ursula Franklin. What happens when the person doing the work loses control over the process?\n\n## In the margins\n\nPick an ordinary object, like a ticket machine. Sketch the line that forms in front of it. Which parts of that line did the designer get to see?\n",
-            "edited": "2026-12-23",
-            "key": "books"
-        },
-        {
             "label": "bouldering.md",
             "source": "content/bouldering.md",
             "markdown": "# Bouldering\n\nThe interesting part of a short climb is how many answers fit on the same patch of wall. Two people can start on the same holds and solve entirely different problems.\n\n## Things to try\n\n- Read the route from the last move back to the start.\n- Try a familiar problem with quieter feet.\n- Watch where another climber rests.\n\nA good route leaves room for the person who climbs it.\n",
@@ -115,6 +108,55 @@ const desktopData = {
         }
     ],
     "photos": [],
+    "books": [
+        {
+            "title": "1984",
+            "author": "George Orwell"
+        },
+        {
+            "title": "Amusing Ourselves to Death",
+            "author": "Neil Postman"
+        },
+        {
+            "title": "Brave New World",
+            "author": "Aldous Huxley"
+        },
+        {
+            "title": "Information Anxiety",
+            "author": "Richard Saul Wurman",
+            "pages": [
+                {
+                    "kind": "quote",
+                    "text": "When you can admit to ignorance, you will realize that if ignorance isn't exactly bliss, it is an ideal state from which to learn. The fewer perceptions you have about the material and the more relaxed you feel about not knowing, the more you will increase your ability to understand and learn.",
+                    "source": "53"
+                },
+                {
+                    "kind": "quote",
+                    "text": "If you are always trying to disguise your ignorance of a subject, you will be distracted from understanding it.",
+                    "source": "54"
+                },
+                {
+                    "kind": "quote",
+                    "text": "Put ten, fifteen reporters out to cover the same fire and see what happens. Based on their own understanding of the world and the influences under which they operate, each reporter will recognize certain details and miss others. They will report on the event through the context of their own understanding, which will determine what they choose to emphasize or omit. The pitfalls and seductions of writing and graphic design apply to anyone trying to understand or communicate information.",
+                    "source": "57"
+                },
+                {
+                    "kind": "quote",
+                    "text": "Whatever problems you have in life—personal relationships, putting together a business deal, designing a house—can be illuminated by asking these questions: How can I pull myself out of the situation? How do I see it by changing scale? How can I look at the problem from different vantage points? How do I divide it into smaller pieces? How can I arrange and rearrange these pieces to shed new light on the problem?",
+                    "source": "65"
+                },
+                {
+                    "kind": "quote",
+                    "text": "Typewriters were historically designed with carriages that moved from left to right to accommodate keys that were always struck in the same place, and IBM asked the question: Why couldn't the paper stay in the same place and the printing mechanism move across the page? That question revolutionized office machines. Volvo designed its production process from an opposite.",
+                    "source": "73"
+                }
+            ]
+        },
+        {
+            "title": "Protocols",
+            "author": "Andrew Huberman"
+        }
+    ],
     "bikeParts": [
         {
             "key": "frame",
@@ -186,7 +228,12 @@ const desktopData = {
             "body": "List my written notes. Type a filename with or without the .md suffix to read it."
         },
         {
-            "name": "bikes",
+            "name": "books",
+            "builtin": true,
+            "body": "Open my bookshelf. Select a spine to read my quotes and notes. Use the arrow keys to turn pages and Escape to return to the shelf."
+        },
+        {
+            "name": "bike",
             "builtin": true,
             "body": "Open my SuperSix EVO 5 and inspect its components."
         },

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { slug } from "./site-records.mjs";
+import { bookRecord, slug } from "./site-records.mjs";
+import { booksFromRows } from "./books.mjs";
 
 export const digest = data => createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 24);
 export const recordKey = item => item.section + "/" + item.key;
@@ -11,12 +12,43 @@ function pageId(url) {
 }
 
 export function pending(input, state) {
-    if (input.has_more) throw Error("Include all result pages before comparing the index");
+    if (input.has_more || input.next_cursor || input.truncated) throw Error("Include all result pages before comparing the index");
     const previous = new Map(Object.values(state).map(item => [item.page, item.edited]));
     const rows = input.results ?? input;
     if (!Array.isArray(rows)) throw Error("Expected query results");
-    return rows.filter(row => row.Stage !== "Draft" && (!row.Edited || previous.get(pageId(row.url)) !== row.Edited))
+    const apps = rows.filter(row => row.Section === "Applications" && row.Key === "books");
+    if (apps.length > 1 || (input.bookshelf && !apps.length)) throw Error("Expected one Books application row");
+    const [application] = apps;
+    const shelf = input.bookshelf && fromBookshelf({...input.bookshelf, application}, state);
+    const saved = state["Applications/books"];
+    const refresh = !shelf || !saved || saved.content !== fingerprint(shelf.item) || saved.source !== shelf.source;
+    return rows.filter(row => row.Stage !== "Draft" && ((row === application && refresh) ||
+        !row.Edited || previous.get(pageId(row.url)) !== row.Edited))
         .map(({Section,Name,url}) => ({Section,Name,url}));
+}
+
+function checkIdentity(state, id, key) {
+    const saved = Object.keys(state).find(name => state[name].page === id);
+    if (saved && saved !== key) throw Error("Section or Key changed for " + saved + ". Review the move manually.");
+    if (state[key] && state[key].page !== id) throw Error("Duplicate Notion identity: " + key);
+}
+
+export function fromBookshelf(snapshot, state) {
+    const app = snapshot?.application;
+    if (app?.Stage === "Draft") return null;
+    if (app?.Section !== "Applications" || app.Key !== "books" || app.Name !== "Books" || !app.Edited) {
+        throw Error("Expected the Books application row with its Edited timestamp");
+    }
+    const page = pageId(app.url);
+    const key = "Applications/books";
+    checkIdentity(state, page, key);
+    const db = new URL(app.Link);
+    if (db.protocol !== "https:" || !/^(?:(?:www|app)\.)?notion\.(?:so|com)$/i.test(db.hostname)) {
+        throw Error("Expected a Notion database link for Books");
+    }
+    const source = pageId(db.pathname.replace(/\/$/, ""));
+    if (state[key]?.source && state[key].source !== source) throw Error("Books database changed. Review the source first.");
+    return { item:bookRecord(booksFromRows(snapshot)), page, edited:app.Edited, source };
 }
 
 function markdown(text) {
@@ -36,6 +68,7 @@ export function fromPage(page, state) {
     if (!properties) throw Error("Missing Notion properties");
     const p = JSON.parse(properties);
     if (p.Stage === "Draft") return null;
+    if (p.Section === "Applications") throw Error("Use a complete bookshelf query for the Books application");
     const raw = page.text.match(/<content>\n([\s\S]*?)\n<\/content>/)?.[1];
     if (raw == null || page.truncated || page.unknown_block_count || page.unknown_block_ids?.length) {
         throw Error("Incomplete page or unsupported blocks in " + p.Name);
@@ -49,14 +82,13 @@ export function fromPage(page, state) {
         date: p["date:Published:start"] || "", body: markdown(raw),
     };
     const key = recordKey(item);
-    if (saved && saved !== key) throw Error("Section or Key changed for " + saved + ". Review the move manually.");
-    if (state[key] && state[key].page !== id) throw Error("Duplicate Notion identity: " + key);
+    checkIdentity(state, id, key);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(item.key) || item.key.length > 90 || !item.title || /[\n\r\0]/.test(item.title + item.label)) {
         throw Error("Invalid key, name or label: " + key);
     }
     if (!item.body) throw Error("Empty page body: " + key);
     if (!p.Edited) throw Error("Missing Edited timestamp: " + key);
-    const reference = ["Bikes","Gear"].includes(item.section) ? item.link : "";
+    const reference = ["Bike","Gear"].includes(item.section) ? item.link : "";
     if (reference) item.link = "";
     const notes = (p["Render notes"] || "").trim();
     const review = reference || notes ? digest([reference, notes]) : undefined;

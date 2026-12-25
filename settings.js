@@ -1,7 +1,7 @@
 const settings = (() => {
     const choices = {
         hamilton: { name: "Colgate", aliases: ["alpine", "hamilton ny", "colgate university", "default"] },
-        japan: { name: "Japan", aliases: ["eink", "kyoto"] },
+        japan: { name: "Kyoto", aliases: ["eink"] },
         newYork: { name: "New York City", aliases: ["matrix", "nyc"] },
         austin: { name: "Austin", aliases: ["amber", "austin tx"] },
         blairstown: { name: "Blairstown", aliases: ["midnight", "blairstown nj"] },

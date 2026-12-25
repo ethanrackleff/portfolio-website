@@ -1,4 +1,4 @@
-# Bikes
+# Bike
 
 A bicycle is one of my favorite ways to think about a legible machine. Follow a brake cable from the lever to the rim and you can trace the whole conversation between a hand and a wheel.
 

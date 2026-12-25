@@ -110,7 +110,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
     width: var(--rail);
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(4, clamp(72px, 12dvh, 124px));
+    grid-template-rows: repeat(5, clamp(72px, 12dvh, 124px));
     grid-auto-flow: column;
     align-content: start;
     padding: clamp(10px, 2.5dvh, 30px) 6px;
@@ -330,7 +330,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         width: var(--mobile-rail);
         height: var(--rail-height);
         flex-shrink: 0;
-        grid-template-columns: repeat(8, minmax(0, 1fr));
+        grid-template-columns: repeat(9, minmax(0, 1fr));
         grid-template-rows: none;
         grid-auto-rows: 1fr;
         grid-auto-flow: row;
@@ -338,7 +338,7 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
         margin-inline: auto;
         padding: 8px 4px;
     }
-    .desk > * { gap: 4px; font-size: clamp(.67rem, 1.42vw, .78rem); justify-content: start; padding-top: 7px; }
+    .desk > * { gap: 3px; font-size: clamp(.67rem, 1.42vw, .78rem); justify-content: start; padding-top: 4px; }
     .desk > * > span:last-child { padding: 2px; }
     .viewer, .viewer.expanded {
         width: min(calc(100% - 28px), 565px);
@@ -365,7 +365,9 @@ svg { fill: currentColor; shape-rendering: crispEdges; }
 }
 @media (max-width: 740px) {
     :root { --rail-height: 158px; --mobile-rail: min(99vw, 464px); --icon-size: 36px; }
-    .desk { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 6px 2px; }
+    .desk { grid-template-columns: repeat(10, minmax(0, 1fr)); padding: 6px 2px; }
+    .desk > * { grid-column: span 2; }
+    .desk > [href="#bike"] { grid-column: 2 / span 2; }
     .desk > * { font-size: clamp(.61rem, 2.8vw, .77rem); padding-top: 4px; gap: 3px; }
 }
 @media (max-height: 650px) and (max-width: 740px) {

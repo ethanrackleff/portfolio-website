@@ -2,7 +2,8 @@ import { execFileSync } from "node:child_process";
 import { readFile, stat, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
-import bikeMounts from "../bikes.js";
+import bikeMounts from "../bike.js";
+import { validateBooks } from "./books.mjs";
 import validateGear from "../gear.js";
 
 const contentDir = fileURLToPath(new URL("../content/", import.meta.url));
@@ -84,7 +85,7 @@ export async function buildDesktop(changes = new Map()) {
         }))),
         Promise.all(catalog.photos.map(readPhoto)),
     ]);
-    const keys = new Set(["blog", "bikes", "routes", "experience", "projects", "home", "notes", "photos", "index", "desktop", "terminal", "help", "theme", "clear", "exit"]);
+    const keys = new Set(["blog", "books", "bike", "bikes", "routes", "experience", "projects", "home", "notes", "photos", "index", "desktop", "terminal", "help", "theme", "clear", "exit"]);
     for (const item of [gear, ...notes, ...posts, ...photos]) {
         const slug = item.label.replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         item.key = slug || encodeURIComponent(item.label);
@@ -97,6 +98,7 @@ export async function buildDesktop(changes = new Map()) {
     validateGear(gear.items);
     if (gear.items.length !== (gear.markdown.match(/^### /gm) ?? []).length) throw Error("Gear notes and models must match");
 
+    const books = validateBooks(JSON.parse(await load("books.json")));
     const bikeParts = JSON.parse(await load("bike-parts.json"));
     const parts = new Set();
     for (const { key, name, title, copy } of bikeParts) {
@@ -107,7 +109,7 @@ export async function buildDesktop(changes = new Map()) {
         parts.add(key);
     }
     const commands = JSON.parse(await load("commands.json"));
-    const builtins = new Set(["help", "blog", "notes", "experience", "projects", "bikes", "routes", "gear", "theme", "clear", "exit", "rm -rf ."]);
+    const builtins = new Set(["help", "blog", "notes", "experience", "projects", "books", "bike", "routes", "gear", "theme", "clear", "exit", "rm -rf ."]);
     for (const { name, body, builtin } of commands) {
         if (typeof body !== "string" || !body.trim()) throw Error("Missing command text for " + name);
         if (builtin === true && builtins.delete(name)) continue;
@@ -115,7 +117,7 @@ export async function buildDesktop(changes = new Map()) {
         keys.add(name);
     }
     if (builtins.size) throw Error("Missing built-in commands: " + [...builtins].join(", "));
-    const data = JSON.stringify({ gear, notes, posts, photos, bikeParts, commands }, null, 4);
+    const data = JSON.stringify({ gear, notes, posts, photos, books, bikeParts, commands }, null, 4);
     return `const desktopData = ${data};\n`;
 }
 
