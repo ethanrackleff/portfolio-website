@@ -29,11 +29,11 @@ const bikeMounts = {
         view: { yaw: -0.29, pitch: 0.21, zoom: 2.53, center: [460,485,0] },
         icon: "M5 6H11L12 9V21H4V9ZM5 3H11M7 2H9M15 6H20L21 9V21H15ZM15 3H20M5 12H11M16 12H20",
     },
-    "garmin-rally-xc": {
+    "garmin-rally-rs110": {
         at: phase => [407+91*Math.cos(phase),614+91*Math.sin(phase),83],
-        view: { yaw: 2.62, pitch: .94, zoom: 5,
+        view: { yaw: 2.75, pitch: 1.06, zoom: 5,
             center: phase => [407-91*Math.cos(phase),614-91*Math.sin(phase),-69] },
-        icon: "M2 12H6M6 8 9 5H18L21 8V16L18 19H9L6 16ZM10 8H17L18 11H9ZM10 16H17L18 13H9Z",
+        icon: "M2 12H6M6 10 10 3H17L21 10V14L18 21H9L6 14ZM6 10H21M6 14H21M10 18H18M10 6H17",
     },
 };
 if (typeof module !== "undefined") module.exports = bikeMounts;
